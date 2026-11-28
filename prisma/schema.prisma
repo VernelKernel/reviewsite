@@ -109,6 +109,7 @@ enum OwnershipContext {
   BORROWED
   REVIEW_COPY
   FREE
+  DEMO
   OTHER
 }
 

@@ -1,0 +1,1 @@
+ALTER TYPE "OwnershipContext" ADD VALUE 'DEMO' BEFORE 'OTHER';

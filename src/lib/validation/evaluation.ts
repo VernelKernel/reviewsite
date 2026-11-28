@@ -29,6 +29,7 @@ export const ownershipSchema = z.enum([
   "BORROWED",
   "REVIEW_COPY",
   "FREE",
+  "DEMO",
   "OTHER",
 ]);
 

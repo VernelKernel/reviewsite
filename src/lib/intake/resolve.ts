@@ -17,7 +17,7 @@ type Resolvable = {
   execution: "POSITIVE" | "MIXED" | "NEGATIVE";
   completion: "JUST_STARTED" | "EARLY" | "SUBSTANTIAL" | "COMPLETED" | "ENDGAME" | "POST_GAME" | "ABANDONED" | "UNKNOWN";
   playtime: "LESS_THAN_ONE_HOUR" | "ONE_TO_FIVE_HOURS" | "FIVE_TO_TEN_HOURS" | "TEN_TO_TWENTY_HOURS" | "TWENTY_TO_FIFTY_HOURS" | "FIFTY_PLUS_HOURS" | "UNKNOWN";
-  ownership: "OWNED" | "GIFTED" | "SUBSCRIPTION" | "BORROWED" | "REVIEW_COPY" | "FREE" | "OTHER" | null;
+  ownership: "OWNED" | "GIFTED" | "SUBSCRIPTION" | "BORROWED" | "REVIEW_COPY" | "FREE" | "DEMO" | "OTHER" | null;
   reviewBody: string | null;
   reviewSections: unknown;
   judgments: unknown;

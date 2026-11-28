@@ -32,6 +32,7 @@ export const ownershipLabel: Record<string, string> = {
   BORROWED: "Borrowed",
   REVIEW_COPY: "Review copy",
   FREE: "Free",
+  DEMO: "Demo",
   OTHER: "Other access",
 };
 
