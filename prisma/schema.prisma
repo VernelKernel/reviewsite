@@ -668,6 +668,7 @@ model Intake {
   execution       Stance?
   draft           Boolean           @default(false)
   completion      CompletionStatus  @default(SUBSTANTIAL)
+  playtime        PlaytimeBucket    @default(UNKNOWN)
   ownership       OwnershipContext?
   reviewBody      String?
   reviewSections  Json              @default("[]")

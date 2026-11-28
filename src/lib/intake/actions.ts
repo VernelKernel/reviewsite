@@ -18,7 +18,7 @@ import { notifyPersonalRecord } from "./notify";
 import { personalRecordNote } from "./personal";
 import { portPersonalReview } from "./port";
 import { isMattered, type MatteredName } from "../evaluations/mattered";
-import { completionSchema, ownershipSchema } from "../validation/evaluation";
+import { completionSchema, ownershipSchema, playtimeSchema } from "../validation/evaluation";
 import { flattenSections, readSectionFields, readStoredSections } from "../reviews/sections";
 
 export type IntakeActionState = { error?: string; sent?: boolean; devLink?: string; draftSaved?: boolean };
@@ -87,6 +87,9 @@ export async function createIntake(_previous: IntakeActionState, formData: FormD
   if (rawGenre.length > 240) return { error: "Choose a platform and genre." };
   const completion = completionSchema.safeParse(formData.get("completion"));
   if (!completion.success) return { error: "Choose how much of the work you experienced." };
+  const playtimeText = String(formData.get("playtime") ?? "").trim();
+  const playtime = playtimeText ? playtimeSchema.safeParse(playtimeText) : null;
+  if (playtime && !playtime.success) return { error: "Choose an approximate time." };
   const ownershipText = String(formData.get("ownership") ?? "").trim();
   const ownership = ownershipText ? ownershipSchema.safeParse(ownershipText) : null;
   if (ownership && !ownership.success) return { error: "Choose how you had access." };
@@ -144,6 +147,7 @@ export async function createIntake(_previous: IntakeActionState, formData: FormD
       execution,
       draft: drafting,
       completion: completion.data,
+      playtime: playtime?.data ?? "UNKNOWN",
       ownership: ownership?.data ?? null,
       reviewBody,
       reviewSections: readStoredSections(reviewSections) as Prisma.InputJsonValue,

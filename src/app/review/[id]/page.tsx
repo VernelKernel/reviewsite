@@ -5,7 +5,7 @@ import { PublishDraft } from "@/components/intake/publish-draft";
 import { PersonalDownload } from "@/components/intake/personal-download";
 import { PersonalShape } from "@/components/intake/personal-shape";
 import { getCurrentUser } from "@/lib/auth/session";
-import { stanceClass, stanceLabel, workHref } from "@/lib/domain/labels";
+import { stanceClass, stanceLabel, workHref, playtimeLabel } from "@/lib/domain/labels";
 import { loadOwnedIntake } from "@/lib/intake/access";
 import { claimPendingIntake } from "@/lib/intake/claim";
 import { readJudgments } from "@/lib/intake/judgments";
@@ -71,6 +71,7 @@ export default async function ReviewChartPage({ params }: { params: Promise<{ id
               <p className="meta">Execution not selected</p>
             )}
             {intake.rawPlatform ? <p className="meta">Platform: {intake.rawPlatform}</p> : null}
+            {intake.playtime !== "UNKNOWN" ? <p className="meta">Approximate time: {playtimeLabel[intake.playtime]}</p> : null}
             {intake.rawGenre ? <p className="meta">Genre: {intake.rawGenre}</p> : null}
           </div>
         </div>

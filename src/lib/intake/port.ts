@@ -49,6 +49,7 @@ export async function portPersonalReview(intakeId: string, workId: string): Prom
         enjoyment: intake.enjoyment!,
         execution: intake.execution!,
         completion: intake.completion,
+        playtime: intake.playtime,
         ownership: intake.ownership,
         platformId: null,
         reviewedOn: new Date(),

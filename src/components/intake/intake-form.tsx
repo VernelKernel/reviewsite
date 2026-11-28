@@ -109,7 +109,7 @@ export function IntakeForm({
   const platformName = library ? (libraryHit?.platforms.find((item) => item.id === platformId)?.name ?? "") : platform;
   const displayTitle = (library ? (libraryHit?.title ?? "") : title).trim();
   const byline = (library ? [platformName] : [platform, ...genresChosen]).map((item) => item.trim()).filter((item) => item && item !== unspecified);
-  const glance = glanceItems({ platform: platformName, playtime: library ? playtime : "", completion, ownership });
+  const glance = glanceItems({ platform: platformName, playtime, completion, ownership });
   const titleMissing = library ? !libraryHit : title.trim().length < 2;
   const platformMissing = !library && (platform.trim().length === 0 || platform === unspecified);
   const genreMissing = !library && genresChosen.every((genre) => genre === unspecified);
@@ -278,16 +278,9 @@ export function IntakeForm({
                       ))}
                     </select>
                   </label>
-                  <label className="field">
-                    <span>Approximate time</span>
-                    <select name="playtime" value={playtime} onChange={(event) => setPlaytime(event.target.value)}>
-                      {playtimes.map((value) => (
-                        <option key={value} value={value}>
-                          {value === "UNKNOWN" ? unspecified : playtimeLabel[value]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  <ApproximateTime value={playtime} onChange={setPlaytime} />
+                  <CompletionField value={completion} onChange={setCompletion} />
+                  <AccessField value={ownership} onChange={setOwnership} />
                 </>
               ) : (
                 <>
@@ -314,29 +307,11 @@ export function IntakeForm({
                       onChange={(next) => setGenresChosen(genreSelection(Array.isArray(next) ? next : []))}
                     />
                   </div>
+                  <CompletionField value={completion} onChange={setCompletion} />
+                  <ApproximateTime value={playtime} onChange={setPlaytime} />
+                  <AccessField value={ownership} onChange={setOwnership} />
                 </>
               )}
-              <label className="field">
-                <span>Completion</span>
-                <select name="completion" value={completion} onChange={(event) => setCompletion(event.target.value)}>
-                  {completions.map((value) => (
-                    <option key={value} value={value}>
-                      {value === "UNKNOWN" ? unspecified : completionLabel[value]}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="field">
-                <span>How you had access</span>
-                <select name="ownership" value={ownership} onChange={(event) => setOwnership(event.target.value)}>
-                  <option value="">{unspecified}</option>
-                  {ownerships.map((value) => (
-                    <option key={value} value={value}>
-                      {ownershipLabel[value]}
-                    </option>
-                  ))}
-                </select>
-              </label>
             </div>
             {library ? null : (
               <label className="record-request">
@@ -430,6 +405,52 @@ export function IntakeForm({
         </IntakePreview>
       </div>
     </form>
+  );
+}
+
+function ApproximateTime({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return (
+    <label className="field">
+      <span>Approximate time</span>
+      <select name="playtime" value={value} onChange={(event) => onChange(event.target.value)}>
+        {playtimes.map((option) => (
+          <option key={option} value={option}>
+            {option === "UNKNOWN" ? unspecified : playtimeLabel[option]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function CompletionField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return (
+    <label className="field">
+      <span>Completion</span>
+      <select name="completion" value={value} onChange={(event) => onChange(event.target.value)}>
+        {completions.map((option) => (
+          <option key={option} value={option}>
+            {option === "UNKNOWN" ? unspecified : completionLabel[option]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function AccessField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return (
+    <label className="field">
+      <span>How you had access</span>
+      <select name="ownership" value={value} onChange={(event) => onChange(event.target.value)}>
+        <option value="">{unspecified}</option>
+        {ownerships.map((option) => (
+          <option key={option} value={option}>
+            {ownershipLabel[option]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 

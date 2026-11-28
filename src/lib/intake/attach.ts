@@ -30,6 +30,7 @@ type AttachIntake = {
   enjoyment: "POSITIVE" | "MIXED" | "NEGATIVE";
   execution: "POSITIVE" | "MIXED" | "NEGATIVE";
   completion: "JUST_STARTED" | "EARLY" | "SUBSTANTIAL" | "COMPLETED" | "ENDGAME" | "POST_GAME" | "ABANDONED" | "UNKNOWN";
+  playtime: "LESS_THAN_ONE_HOUR" | "ONE_TO_FIVE_HOURS" | "FIVE_TO_TEN_HOURS" | "TEN_TO_TWENTY_HOURS" | "TWENTY_TO_FIFTY_HOURS" | "FIFTY_PLUS_HOURS" | "UNKNOWN";
   ownership: "OWNED" | "GIFTED" | "SUBSCRIPTION" | "BORROWED" | "REVIEW_COPY" | "FREE" | "OTHER" | null;
   reviewBody: string | null;
   reviewSections: unknown;
@@ -115,6 +116,7 @@ export async function attachIntakeToWork(intake: AttachIntake, workId: string, r
               enjoyment: intake.enjoyment,
               execution: intake.execution,
               completion: intake.completion,
+              playtime: intake.playtime,
               ownership: intake.ownership,
               platformId: platform?.id ?? existing.platformId,
               reviewedOn: existing.reviewedOn ?? new Date(),
@@ -128,6 +130,7 @@ export async function attachIntakeToWork(intake: AttachIntake, workId: string, r
               enjoyment: intake.enjoyment,
               execution: intake.execution,
               completion: intake.completion,
+              playtime: intake.playtime,
               ownership: intake.ownership,
               platformId: platform?.id ?? null,
               reviewedOn: new Date(),
