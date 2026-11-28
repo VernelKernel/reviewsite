@@ -4750,6 +4750,16 @@ body:has(.mockup-sheet) .page {
   margin-bottom: 0;
 }
 
+.port-review {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.port-review .meta {
+  margin: 0;
+}
+
 .nav-drawer-root {
   position: fixed;
   inset: 0;
@@ -5062,6 +5072,43 @@ body:has(.mockup-sheet) .page {
 
 .builder-switch {
   margin: 0;
+}
+
+.record-path {
+  gap: var(--space-2);
+}
+
+.record-path label,
+.record-request {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-text-primary);
+  font-size: var(--text-meta);
+  cursor: pointer;
+}
+
+.record-path input,
+.record-request input {
+  margin-top: 0.2rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.record-path input:focus-visible,
+.record-request input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.record-request input:disabled {
+  cursor: not-allowed;
+}
+
+.builder-fields .field-spacer {
+  min-height: 0;
 }
 
 .builder-work {
@@ -5666,6 +5713,10 @@ body:has(.mockup-sheet) .page {
   .builder-fields,
   .builder-dimensions {
     grid-template-columns: 1fr;
+  }
+
+  .builder-fields .field-spacer {
+    display: none;
   }
 
   .builder-actions .btn {

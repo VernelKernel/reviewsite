@@ -153,6 +153,8 @@ Do not invent a new button class for a new page.
 | Text field, select, textarea | `.field` controls and `.search-form input` | Inherit body type. Evaluation builder fields step down to `--text-meta`. |
 | Choice chip | `.chip` | Metadata size. Current chip uses an accent border. |
 | Segmented control | `.shape-segment button` | Metadata size. The checked segment is accent. |
+| Library or personal record | `.record-path` | Plain radios in the review builder. Metadata size. Accent on the control. |
+| Library request | `.record-request` | The same treatment, as a checkbox under the personal-record fields. |
 | Tabs on a record | `.record-tabs a` | Text link with an accent underline on the current page. Not a button. |
 | Work and evaluation nav | `.evaluation-nav a`, `.work-nav-action` | `--text-meta`, with the icon at 1em. Current item mixes accent into the surface. |
 | Dialog | `.share-card-dialog` | Uses `--shadow-modal` and the strong border. |

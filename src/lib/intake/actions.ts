@@ -5,20 +5,50 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { Prisma } from "@/generated/prisma/client";
-import { hashToken, ensureReviewerProfile, getCurrentUser } from "../auth/session";
+import { hashToken, getCurrentUser } from "../auth/session";
 import { prisma } from "../db/client";
 import { DomainError } from "../domain/relations";
+import { saveEvaluation } from "../evaluation/actions";
 import { assertSubmissionRate } from "../evaluation/rate-limit";
 import { loadOwnedIntake } from "./access";
 import { writeIntakeSecret } from "./cookie";
+import { readJudgments } from "./judgments";
 import { normalizeTitle } from "./normalize";
+import { notifyPersonalRecord } from "./notify";
+import { personalRecordNote } from "./personal";
+import { portPersonalReview } from "./port";
 import { isMattered, type MatteredName } from "../evaluations/mattered";
 import { completionSchema, ownershipSchema } from "../validation/evaluation";
 import { flattenSections, readSectionFields, readStoredSections } from "../reviews/sections";
-import { readJudgments } from "./judgments";
-import { resolveIntake } from "./resolve";
 
-export type IntakeActionState = { error?: string; sent?: boolean; devLink?: string };
+export type IntakeActionState = { error?: string; sent?: boolean; devLink?: string; draftSaved?: boolean };
+
+export async function submitReview(previous: IntakeActionState, formData: FormData): Promise<IntakeActionState> {
+  if (formData.get("record") !== "library") return createIntake(previous, formData);
+  const workType = formData.get("workType") === "MOVIE" ? "MOVIE" : formData.get("workType") === "GAME" ? "GAME" : null;
+  if (!workType) return { error: "Choose games or movies." };
+  const slug = String(formData.get("workSlug") ?? "").trim();
+  if (!slug) return { error: "Choose a title from the library." };
+  return saveEvaluation(workType, slug, previous, formData);
+}
+
+export async function portPersonalReviewAction(_previous: IntakeActionState, formData: FormData): Promise<IntakeActionState> {
+  try {
+    const href = await portPersonalReview(String(formData.get("intakeId") ?? ""), String(formData.get("workId") ?? ""));
+    revalidatePath("/dashboard");
+    revalidatePath(href);
+    revalidatePath(href.replace(/\/reviews\/[^/]+$/, ""));
+    revalidatePath("/");
+    revalidatePath("/discover");
+    revalidatePath("/games");
+    redirect(href);
+  } catch (error) {
+    if (error instanceof DomainError) return { error: error.message };
+    if (typeof error === "object" && error && "digest" in error) throw error;
+    console.error(error);
+    return { error: "This review could not be moved onto that title." };
+  }
+}
 
 const STANCES = new Set(["POSITIVE", "MIXED", "NEGATIVE"]);
 const TITLE_MAX = 140;
@@ -101,6 +131,7 @@ export async function createIntake(_previous: IntakeActionState, formData: FormD
 
   const user = await getCurrentUser();
   const secret = randomBytes(32).toString("base64url");
+  const inclusionRequested = formData.get("inclusionRequest") === "yes";
   const intake = await prisma.intake.create({
     data: {
       secretHash: hashToken(secret),
@@ -117,18 +148,20 @@ export async function createIntake(_previous: IntakeActionState, formData: FormD
       reviewBody,
       reviewSections: readStoredSections(reviewSections) as Prisma.InputJsonValue,
       judgments: judgments as Prisma.InputJsonValue,
+      matchStatus: "UNMATCHED",
+      matchNote: personalRecordNote(inclusionRequested),
+      inclusionRequested,
       userId: user?.id ?? null,
       expiresAt: user ? null : new Date(Date.now() + ANONYMOUS_MS),
     },
     select: { id: true },
   });
   await writeIntakeSecret(secret);
-  if (user?.emailVerified && !drafting) {
-    if (!user.profile) await ensureReviewerProfile(user.id, reviewerName(user.email));
+  if (user && !drafting) {
     try {
-      await resolveIntake(intake.id);
+      await notifyPersonalRecord(intake.id);
     } catch (error) {
-      console.error(`Resolve after publish failed: ${error instanceof Error ? error.message : "resolve failed"}`);
+      console.error(`Library request mail failed: ${error instanceof Error ? error.message : "send failed"}`);
     }
   }
   if (!user) redirect(`/login?next=${encodeURIComponent(`/review/${intake.id}`)}`);
@@ -156,20 +189,22 @@ export async function publishIntakeDraft(intakeId: string, _previous: IntakeActi
   const judgedWork = judgments.filter((judgment) => workIds.has(judgment.dimensionId)).length;
   if (judgedEnjoyment < 3 || judgedWork < 3) return { error: "At least three dimensions are required." };
 
-  await prisma.intake.update({ where: { id: intake.id }, data: { draft: false } });
+  await prisma.intake.update({
+    where: { id: intake.id },
+    data: {
+      draft: false,
+      matchStatus: intake.matchStatus === "PENDING" ? "UNMATCHED" : intake.matchStatus,
+      matchNote: intake.matchNote ?? personalRecordNote(intake.inclusionRequested),
+    },
+  });
   try {
-    await resolveIntake(intake.id);
+    await notifyPersonalRecord(intake.id);
   } catch (error) {
-    console.error(`Resolve after publishing a draft failed: ${error instanceof Error ? error.message : "resolve failed"}`);
+    console.error(`Library request mail failed: ${error instanceof Error ? error.message : "send failed"}`);
   }
   revalidatePath("/dashboard");
   revalidatePath(`/review/${intake.id}`);
   redirect(`/review/${intake.id}`);
-}
-
-function reviewerName(email: string): string {
-  const local = email.split("@")[0]?.replace(/[^a-zA-Z0-9]+/g, " ").trim() ?? "";
-  return local.length >= 2 ? local.slice(0, 48) : "Reviewer";
 }
 
 function stanceOf(value: FormDataEntryValue | null): "POSITIVE" | "MIXED" | "NEGATIVE" | null {

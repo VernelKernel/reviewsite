@@ -11,8 +11,10 @@ import type { PersonalAxis } from "@/components/intake/personal-shape";
 import { SearchableSelect, type CatalogOption } from "@/components/intake/searchable-select";
 import { completionLabel, ownershipLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
-import { createIntake, type IntakeActionState } from "@/lib/intake/actions";
+import { LibraryTitleField } from "@/components/intake/library-title-field";
+import { submitReview, type IntakeActionState } from "@/lib/intake/actions";
 import { judgedDimensions, rememberJudgment } from "@/lib/reviews/sections";
+import type { LibraryTitleHit } from "@/lib/works/library-title";
 
 const unspecified = "Not specified";
 const completions = ["JUST_STARTED", "EARLY", "SUBSTANTIAL", "COMPLETED", "ENDGAME", "POST_GAME", "ABANDONED", "UNKNOWN"];
@@ -36,9 +38,12 @@ export function IntakeForm({
   platforms: CatalogOption[];
   genres: CatalogOption[];
 }) {
-  const [state, action] = useActionState(createIntake, {} as IntakeActionState);
+  const [state, action] = useActionState(submitReview, {} as IntakeActionState);
   const [active, setActive] = useState("basics");
   const [stickyTop, setStickyTop] = useState(88);
+  const [record, setRecord] = useState<"library" | "personal">("library");
+  const [libraryHit, setLibraryHit] = useState<LibraryTitleHit | null>(null);
+  const [platformId, setPlatformId] = useState("");
   const [title, setTitle] = useState("");
   const [platform, setPlatform] = useState(unspecified);
   const [genresChosen, setGenresChosen] = useState<string[]>([unspecified]);
@@ -54,10 +59,10 @@ export function IntakeForm({
   const otherLabel = workType === "MOVIE" ? "games" : "movies";
 
   useEffect(() => {
-    if (!state.error) return;
+    if (!state.error && !state.draftSaved) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById("builder-feedback")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
-  }, [state.error]);
+  }, [state.error, state.draftSaved]);
 
   useEffect(() => {
     const header = document.querySelector(".site-header");
@@ -97,13 +102,18 @@ export function IntakeForm({
   );
   const current = steps.find((step) => step.id === active) ?? steps[0];
   const currentIndex = steps.findIndex((step) => step.id === current.id) + 1;
-  const byline = [platform, ...genresChosen].map((item) => item.trim()).filter((item) => item && item !== unspecified);
-  const glance = glanceItems({ platform, completion, ownership });
-  const titleMissing = title.trim().length < 2;
-  const platformMissing = platform.trim().length === 0 || platform === unspecified;
-  const genreMissing = genresChosen.every((genre) => genre === unspecified);
+  const library = record === "library";
+  const noun = workType === "MOVIE" ? "movie" : "game";
+  const platformName = library ? (libraryHit?.platforms.find((item) => item.id === platformId)?.name ?? "") : platform;
+  const displayTitle = (library ? (libraryHit?.title ?? "") : title).trim();
+  const byline = (library ? [platformName] : [platform, ...genresChosen]).map((item) => item.trim()).filter((item) => item && item !== unspecified);
+  const glance = glanceItems({ platform: platformName, completion, ownership });
+  const titleMissing = library ? !libraryHit : title.trim().length < 2;
+  const platformMissing = !library && (platform.trim().length === 0 || platform === unspecified);
+  const genreMissing = !library && genresChosen.every((genre) => genre === unspecified);
   const basicsMissing = titleMissing || platformMissing || genreMissing;
   const requirementMessage = chartRequirementMessage({
+    library,
     titleMissing,
     platformMissing,
     genreMissing,
@@ -118,7 +128,7 @@ export function IntakeForm({
   function onCreateChart(event: FormEvent<HTMLFormElement>) {
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
     const intent = submitter instanceof HTMLButtonElement ? submitter.value : "publish";
-    if (intent === "draft") {
+    if (intent === "draft" && !library) {
       if (title.trim().length >= 2) {
         setChartFeedback(null);
         return;
@@ -174,7 +184,7 @@ export function IntakeForm({
       </nav>
 
       <div className="builder-sticky" style={{ top: stickyTop }} aria-hidden="true">
-        <strong>{title.trim() || "Your review"}</strong>
+        <strong>{displayTitle || "Untitled"}</strong>
         <p>
           <span>Enjoyment {isStance(enjoyment) ? stanceLabel[enjoyment] : "open"}</span>
           <span>Execution {isStance(execution) ? stanceLabel[execution] : "open"}</span>
@@ -186,6 +196,11 @@ export function IntakeForm({
           {state.error ? (
             <p className="form-error" id="builder-feedback" role="alert">
               {state.error}
+            </p>
+          ) : null}
+          {state.draftSaved ? (
+            <p className="builder-status" id="builder-feedback" role="status">
+              Draft saved. It is listed on your account and stays off the work page until you publish.
             </p>
           ) : null}
           <input type="hidden" name="workType" value={workType} />
@@ -201,43 +216,95 @@ export function IntakeForm({
               </span>
               <h2 id="intake-basics">Media</h2>
             </header>
-            <label className="field">
-              <span>Title</span>
-              <input
-                name="title"
-                required
-                minLength={2}
-                maxLength={140}
-                autoComplete="off"
-                aria-invalid={showRequirements && titleMissing ? true : undefined}
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-              />
-            </label>
+            <fieldset className="record-path">
+              <legend className="sr-only">Where this review belongs</legend>
+              <label>
+                <input type="radio" name="record" value="library" checked={library} onChange={() => setRecord("library")} />
+                Review for existing title in library
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="record"
+                  value="personal"
+                  checked={!library}
+                  onChange={() => setRecord("personal")}
+                />
+                No {noun} found? Review for personal record
+              </label>
+            </fieldset>
+            {library ? (
+              <div className="field">
+                <span>Title</span>
+                <LibraryTitleField
+                  workType={workType}
+                  value={libraryHit}
+                  invalid={showRequirements && titleMissing}
+                  onChange={(hit) => {
+                    setLibraryHit(hit);
+                    setPlatformId((current) => (hit?.platforms.some((item) => item.id === current) ? current : ""));
+                  }}
+                />
+              </div>
+            ) : (
+              <label className="field">
+                <span>Title</span>
+                <input
+                  name="title"
+                  required
+                  minLength={2}
+                  maxLength={140}
+                  autoComplete="off"
+                  placeholder="Write title..."
+                  aria-invalid={showRequirements && titleMissing ? true : undefined}
+                  value={title}
+                  onChange={(event) => setTitle(event.target.value)}
+                />
+              </label>
+            )}
             <div className="builder-fields">
-              <div className="field">
-                <span>Platform</span>
-                <SearchableSelect
-                  label="Platform"
-                  name="platform"
-                  options={[{ slug: "", name: unspecified }, ...platforms]}
-                  value={platform}
-                  invalid={showRequirements && platformMissing}
-                  onChange={(next) => setPlatform(typeof next === "string" && next ? next : unspecified)}
-                />
-              </div>
-              <div className="field">
-                <span>Genre</span>
-                <SearchableSelect
-                  label="Genre"
-                  name="genre"
-                  options={[{ slug: "", name: unspecified }, ...genres]}
-                  multiple
-                  value={genresChosen}
-                  invalid={showRequirements && genreMissing}
-                  onChange={(next) => setGenresChosen(genreSelection(Array.isArray(next) ? next : []))}
-                />
-              </div>
+              {library ? (
+                <>
+                  <label className="field">
+                    <span>Platform</span>
+                    <select name="platformId" value={platformId} onChange={(event) => setPlatformId(event.target.value)}>
+                      <option value="">{unspecified}</option>
+                      {(libraryHit?.platforms ?? []).map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <div className="field-spacer" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  <div className="field">
+                    <span>Platform</span>
+                    <SearchableSelect
+                      label="Platform"
+                      name="platform"
+                      options={[{ slug: "", name: unspecified }, ...platforms]}
+                      value={platform}
+                      invalid={showRequirements && platformMissing}
+                      onChange={(next) => setPlatform(typeof next === "string" && next ? next : unspecified)}
+                    />
+                  </div>
+                  <div className="field">
+                    <span>Genre</span>
+                    <SearchableSelect
+                      label="Genre"
+                      name="genre"
+                      options={[{ slug: "", name: unspecified }, ...genres]}
+                      multiple
+                      value={genresChosen}
+                      invalid={showRequirements && genreMissing}
+                      onChange={(next) => setGenresChosen(genreSelection(Array.isArray(next) ? next : []))}
+                    />
+                  </div>
+                </>
+              )}
               <label className="field">
                 <span>Completion</span>
                 <select name="completion" value={completion} onChange={(event) => setCompletion(event.target.value)}>
@@ -260,6 +327,12 @@ export function IntakeForm({
                 </select>
               </label>
             </div>
+            {library ? null : (
+              <label className="record-request">
+                <input type="checkbox" name="inclusionRequest" value="yes" />
+                Send request to include this title in the system
+              </label>
+            )}
           </section>
 
           <section className="panel builder-section" id="enjoyment" aria-labelledby="intake-enjoyment">
@@ -272,7 +345,7 @@ export function IntakeForm({
             <fieldset aria-labelledby="intake-enjoyment">
               <StancePills name="enjoyment" value={enjoyment} onChange={setEnjoyment} />
             </fieldset>
-            <p className="meta">At least three dimensions are required.</p>
+            {library ? null : <p className="meta">At least three dimensions are required.</p>}
             {isStance(enjoyment) ? (
               <div className="dimension-group">
                 <DimensionChoices
@@ -300,7 +373,7 @@ export function IntakeForm({
               <legend className="legend">Was it well executed?</legend>
               <StancePills name="execution" value={execution} onChange={setExecution} />
             </fieldset>
-            <p className="meta">At least three dimensions are required.</p>
+            {library ? null : <p className="meta">At least three dimensions are required.</p>}
             {isStance(execution) ? (
               <div className="dimension-group">
                 <DimensionChoices
@@ -332,7 +405,7 @@ export function IntakeForm({
         </div>
 
         <IntakePreview
-          title={title.trim() || "Untitled"}
+          title={displayTitle || "Untitled"}
           byline={byline}
           enjoyment={enjoyment}
           execution={execution}
@@ -396,6 +469,7 @@ function isStance(value: string): value is PersonalAxis["stance"] {
 }
 
 function chartRequirementMessage({
+  library,
   titleMissing,
   platformMissing,
   genreMissing,
@@ -405,6 +479,7 @@ function chartRequirementMessage({
   judgedEnjoyment,
   judgedExecution,
 }: {
+  library: boolean;
   titleMissing: boolean;
   platformMissing: boolean;
   genreMissing: boolean;
@@ -415,14 +490,15 @@ function chartRequirementMessage({
   judgedExecution: number;
 }): string | null {
   const missing: string[] = [];
-  const fields = [titleMissing ? "Title" : null, platformMissing ? "Platform" : null, genreMissing ? "Genre" : null].filter(
+  if (library && titleMissing) missing.push("Choose a title from the library.");
+  const fields = [!library && titleMissing ? "Title" : null, platformMissing ? "Platform" : null, genreMissing ? "Genre" : null].filter(
     (field): field is string => Boolean(field),
   );
   if (fields.length === 1) missing.push(`${fields[0]} is required.`);
   if (fields.length > 1) missing.push(`${fields.slice(0, -1).join(", ")} and ${fields[fields.length - 1]} are required.`);
   if (!isStance(enjoyment) || !isStance(execution)) missing.push("Answer enjoyment and execution.");
   if (matteredGap) missing.push("Say how much each judged dimension mattered.");
-  if (judgedEnjoyment < 3 || judgedExecution < 3) missing.push("At least three dimensions are required.");
+  if (!library && (judgedEnjoyment < 3 || judgedExecution < 3)) missing.push("At least three dimensions are required.");
   return missing.length > 0 ? missing.join(" ") : null;
 }
 

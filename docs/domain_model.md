@@ -1182,6 +1182,8 @@ It may include:
 
 An anonymous intake carries the same shape: flattened prose in `reviewBody`, and the section list in `reviewSections`, until the intake is attached to an evaluation.
 
+A personal record is an intake the reviewer keeps on their account. It stays out of the community tally. When they move it onto a library title, the enjoyment, execution, judgments, and written review copy onto an evaluation of that work. The work's title, platforms, and genres stay the library's.
+
 The Review is subordinate to Evaluation conceptually.
 
 It should never become the only representation of an Evaluation.

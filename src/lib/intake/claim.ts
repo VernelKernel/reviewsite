@@ -1,6 +1,7 @@
 import { prisma } from "../db/client";
 import { hashToken } from "../auth/session";
 import { clearIntakeSecret, readIntakeSecret } from "./cookie";
+import { notifyPersonalRecord } from "./notify";
 import { resolveIntake } from "./resolve";
 
 function intakeIdFromReturnPath(returnPath: string | null): string | null {
@@ -28,6 +29,7 @@ export async function claimPendingIntake(userId: string): Promise<void> {
     where: { id: userId },
     select: { emailVerified: true, profile: { select: { id: true } } },
   });
+  await notifyPersonalRecord(intake.id);
   if (!user?.emailVerified || !user.profile) return;
   if (!intake.draft) await resolveOwnedIntake(intake.id);
   await clearIntakeSecret();

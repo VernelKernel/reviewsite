@@ -676,7 +676,9 @@ model Intake {
   matchNote       String?
   workId          String?
   userId          String?
-  evaluationId    String?           @unique
+  evaluationId       String?   @unique
+  inclusionRequested Boolean   @default(false)
+  inclusionMailedAt  DateTime?
   expiresAt       DateTime?
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt

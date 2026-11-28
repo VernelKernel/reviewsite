@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
+import { PortReview } from "@/components/account/port-review";
 import { evaluateHref, reviewHref, reviewerCompareHref, reviewerHref, workHref } from "@/lib/domain/labels";
 
 export const metadata: Metadata = {
@@ -33,7 +34,14 @@ export default async function DashboardPage() {
     prisma.intake.findMany({
       where: { userId: user.id, evaluationId: null },
       orderBy: { updatedAt: "desc" },
-      select: { id: true, rawTitle: true, draft: true, updatedAt: true },
+      select: {
+        id: true,
+        rawTitle: true,
+        draft: true,
+        workType: true,
+        updatedAt: true,
+        inclusionRequested: true,
+      },
     }),
     prisma.followedReviewer.findMany({
       where: { userId: user.id },
@@ -54,13 +62,15 @@ export default async function DashboardPage() {
             ? reviewHref(evaluation.work.workType, evaluation.work.slug, user.profile.slug)
             : workHref(evaluation.work.workType, evaluation.work.slug),
       updatedAt: evaluation.updatedAt.getTime(),
+      port: null,
     })),
     ...intakes.map((intake) => ({
       id: intake.id,
       title: intake.rawTitle,
-      state: intake.draft ? "Draft" : "Published",
+      state: intake.draft ? "Draft" : "Personal record",
       href: `/review/${intake.id}`,
       updatedAt: intake.updatedAt.getTime(),
+      port: intake.draft ? null : { workType: intake.workType, requested: intake.inclusionRequested },
     })),
   ].sort((left, right) => right.updatedAt - left.updatedAt);
 
@@ -95,6 +105,9 @@ export default async function DashboardPage() {
                     </a>
                     <span className="meta">{review.state}</span>
                   </header>
+                  {review.port ? (
+                    <PortReview intakeId={review.id} workType={review.port.workType} requested={review.port.requested} />
+                  ) : null}
                 </article>
               ))}
             </div>

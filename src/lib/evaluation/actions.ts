@@ -8,6 +8,7 @@ import { prisma } from "../db/client";
 import { DomainError } from "../domain/relations";
 import { evaluateHref, reviewHref, workHref } from "../domain/labels";
 import { parseEvaluationForm } from "../validation/evaluation";
+import { sendReviewCreatedEmail, siteOrigin } from "../mail/send";
 import { assertSubmissionRate } from "./rate-limit";
 
 export type ActionState = { error?: string; draftSaved?: boolean };
@@ -143,11 +144,23 @@ export async function saveEvaluation(
     if (!publishing) return { draftSaved: true };
 
     revalidatePath(workHref(work.workType, work.slug));
-    revalidatePath(reviewHref(work.workType, work.slug, reviewer.slug));
+    const reviewPath = reviewHref(work.workType, work.slug, reviewer.slug);
+    revalidatePath(reviewPath);
     revalidatePath("/");
     revalidatePath("/discover");
     revalidatePath("/games");
-    redirect(reviewHref(work.workType, work.slug, reviewer.slug) + "?saved=1");
+    if (existing?.status !== "PUBLISHED") {
+      try {
+        await sendReviewCreatedEmail({
+          to: user.email,
+          title: work.title,
+          reviewUrl: `${siteOrigin()}${reviewPath}`,
+        });
+      } catch (mailError) {
+        console.error(`Review confirmation mail failed: ${mailError instanceof Error ? mailError.message : "send failed"}`);
+      }
+    }
+    redirect(reviewPath + "?saved=1");
   } catch (error) {
     if (error instanceof DomainError) return { error: error.message };
     if (typeof error === "object" && error && "digest" in error) throw error;
