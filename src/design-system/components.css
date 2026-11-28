@@ -5107,9 +5107,6 @@ body:has(.mockup-sheet) .page {
   cursor: not-allowed;
 }
 
-.builder-fields .field-spacer {
-  min-height: 0;
-}
 
 .builder-work {
   display: grid;
@@ -5713,10 +5710,6 @@ body:has(.mockup-sheet) .page {
   .builder-fields,
   .builder-dimensions {
     grid-template-columns: 1fr;
-  }
-
-  .builder-fields .field-spacer {
-    display: none;
   }
 
   .builder-actions .btn {

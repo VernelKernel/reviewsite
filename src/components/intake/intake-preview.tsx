@@ -7,7 +7,7 @@ import { isStance } from "@/components/evaluations/evaluation-preview";
 import type { PersonalAxis } from "@/components/intake/personal-shape";
 import { stanceClass, stanceLabel } from "@/lib/domain/labels";
 
-export type IntakeGlanceItem = { value: string; label: string; icon: "gamepad" | "replay" | "lock" };
+export type IntakeGlanceItem = { value: string; label: string; icon: "gamepad" | "clock" | "replay" | "lock" };
 
 export function IntakePreview({
   title,

@@ -9,7 +9,7 @@ import { ReviewComposer } from "@/components/evaluations/review-composer";
 import { IntakePreview, type IntakeGlanceItem } from "@/components/intake/intake-preview";
 import type { PersonalAxis } from "@/components/intake/personal-shape";
 import { SearchableSelect, type CatalogOption } from "@/components/intake/searchable-select";
-import { completionLabel, ownershipLabel, stanceLabel } from "@/lib/domain/labels";
+import { completionLabel, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
 import { LibraryTitleField } from "@/components/intake/library-title-field";
 import { submitReview, type IntakeActionState } from "@/lib/intake/actions";
@@ -18,6 +18,7 @@ import type { LibraryTitleHit } from "@/lib/works/library-title";
 
 const unspecified = "Not specified";
 const completions = ["JUST_STARTED", "EARLY", "SUBSTANTIAL", "COMPLETED", "ENDGAME", "POST_GAME", "ABANDONED", "UNKNOWN"];
+const playtimes = ["LESS_THAN_ONE_HOUR", "ONE_TO_FIVE_HOURS", "FIVE_TO_TEN_HOURS", "TEN_TO_TWENTY_HOURS", "TWENTY_TO_FIFTY_HOURS", "FIFTY_PLUS_HOURS", "UNKNOWN"];
 const ownerships = ["OWNED", "SUBSCRIPTION", "BORROWED", "GIFTED", "REVIEW_COPY", "FREE", "OTHER"];
 
 const steps = [
@@ -44,6 +45,7 @@ export function IntakeForm({
   const [record, setRecord] = useState<"library" | "personal">("library");
   const [libraryHit, setLibraryHit] = useState<LibraryTitleHit | null>(null);
   const [platformId, setPlatformId] = useState("");
+  const [playtime, setPlaytime] = useState("UNKNOWN");
   const [title, setTitle] = useState("");
   const [platform, setPlatform] = useState(unspecified);
   const [genresChosen, setGenresChosen] = useState<string[]>([unspecified]);
@@ -107,7 +109,7 @@ export function IntakeForm({
   const platformName = library ? (libraryHit?.platforms.find((item) => item.id === platformId)?.name ?? "") : platform;
   const displayTitle = (library ? (libraryHit?.title ?? "") : title).trim();
   const byline = (library ? [platformName] : [platform, ...genresChosen]).map((item) => item.trim()).filter((item) => item && item !== unspecified);
-  const glance = glanceItems({ platform: platformName, completion, ownership });
+  const glance = glanceItems({ platform: platformName, playtime: library ? playtime : "", completion, ownership });
   const titleMissing = library ? !libraryHit : title.trim().length < 2;
   const platformMissing = !library && (platform.trim().length === 0 || platform === unspecified);
   const genreMissing = !library && genresChosen.every((genre) => genre === unspecified);
@@ -276,7 +278,16 @@ export function IntakeForm({
                       ))}
                     </select>
                   </label>
-                  <div className="field-spacer" aria-hidden="true" />
+                  <label className="field">
+                    <span>Approximate time</span>
+                    <select name="playtime" value={playtime} onChange={(event) => setPlaytime(event.target.value)}>
+                      {playtimes.map((value) => (
+                        <option key={value} value={value}>
+                          {value === "UNKNOWN" ? unspecified : playtimeLabel[value]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </>
               ) : (
                 <>
@@ -424,15 +435,18 @@ export function IntakeForm({
 
 function glanceItems({
   platform,
+  playtime,
   completion,
   ownership,
 }: {
   platform: string;
+  playtime: string;
   completion: string;
   ownership: string;
 }): IntakeGlanceItem[] {
   const items: IntakeGlanceItem[] = [];
   if (platform && platform !== unspecified) items.push({ value: platform, label: "Platform", icon: "gamepad" });
+  if (playtime && playtime !== "UNKNOWN") items.push({ value: playtimeLabel[playtime] ?? playtime, label: "Playtime", icon: "clock" });
   if (completion && completion !== "UNKNOWN") items.push({ value: completionLabel[completion] ?? completion, label: "Completion", icon: "replay" });
   if (ownership) items.push({ value: ownershipLabel[ownership] ?? ownership, label: "Access", icon: "lock" });
   return items;
