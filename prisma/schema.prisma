@@ -438,8 +438,8 @@ model Evaluation {
   updatedAt  DateTime  @updatedAt
   reviewedOn DateTime?
 
-  enjoyment Stance
-  execution Stance
+  enjoyment Stance?
+  execution Stance?
 
   completion CompletionStatus
   playtime   PlaytimeBucket    @default(UNKNOWN)

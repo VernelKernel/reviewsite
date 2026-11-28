@@ -46,9 +46,16 @@ export function workArt(media: { kind: string; src: string; alt: string; isPrima
   return { wide: pick(wideKinds), tall: pick(tallKinds) };
 }
 
+export function requireStances<T extends { enjoyment: string | null; execution: string | null }>(evaluation: T) {
+  if (!evaluation.enjoyment || !evaluation.execution) {
+    throw new Error("A published evaluation is missing enjoyment or execution.");
+  }
+  return evaluation as T & { enjoyment: string; execution: string };
+}
+
 export function toLandscapeInput(evaluation: {
-  enjoyment: LandscapeEvaluation["enjoyment"];
-  execution: LandscapeEvaluation["execution"];
+  enjoyment: LandscapeEvaluation["enjoyment"] | null;
+  execution: LandscapeEvaluation["execution"] | null;
   completion: string;
   population?: Population | string;
   outletName?: string | null;
@@ -57,7 +64,8 @@ export function toLandscapeInput(evaluation: {
     stance: LandscapeEvaluation["judgments"][number]["stance"];
     dimension: { slug: string; name: string; sortOrder?: number; family?: "WORK" | "ENJOYMENT" };
   }[];
-}): LandscapeEvaluation & { population: Population } {
+}): (LandscapeEvaluation & { population: Population }) | null {
+  if (!evaluation.enjoyment || !evaluation.execution) return null;
   return {
     population: evaluation.population === "CRITIC" ? "CRITIC" : "AUDIENCE",
     outletName: evaluation.outletName ?? evaluation.review?.importSourceName ?? null,
@@ -75,7 +83,10 @@ export function toLandscapeInput(evaluation: {
 }
 
 export function landscapesFor(work: { evaluations: Parameters<typeof toLandscapeInput>[0][] }): PairedLandscapes {
-  return splitLandscapes(work.evaluations.map(toLandscapeInput));
+  return splitLandscapes(work.evaluations.flatMap((evaluation) => {
+    const row = toLandscapeInput(evaluation);
+    return row ? [row] : [];
+  }));
 }
 
 /** Audience landscape. Discovery shelves compare audience evaluations with each other. */

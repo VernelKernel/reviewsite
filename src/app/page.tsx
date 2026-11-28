@@ -1,6 +1,6 @@
 import { HomeReviewStrip, type HomeReviewCard } from "@/components/home/review-strip";
 import { reviewHref, workTypeLabel } from "@/lib/domain/labels";
-import { releaseYear, workArt } from "@/lib/works/present";
+import { releaseYear, requireStances, workArt } from "@/lib/works/present";
 import { homeRecentEvaluations } from "@/lib/works/queries";
 
 const heroHref = "/games/darwin-s-paradox/reviews/ign";
@@ -8,6 +8,7 @@ const heroHref = "/games/darwin-s-paradox/reviews/ign";
 export default async function HomePage() {
   const evaluations = await homeRecentEvaluations(12);
   const reviews: HomeReviewCard[] = evaluations.map((evaluation) => {
+    const stated = requireStances(evaluation);
     const art = workArt(evaluation.work.media);
     const image = art.wide ?? art.tall;
     return {
@@ -17,8 +18,8 @@ export default async function HomePage() {
       year: releaseYear(evaluation.work.releases),
       reviewerName: evaluation.reviewer.displayName,
       artSrc: image?.src ?? null,
-      enjoyment: evaluation.enjoyment,
-      execution: evaluation.execution,
+      enjoyment: stated.enjoyment,
+      execution: stated.execution,
     };
   });
 

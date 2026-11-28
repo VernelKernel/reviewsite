@@ -4,12 +4,12 @@ import { GapCallouts } from "@/components/comparison/gap-callouts";
 import { CriticReading } from "@/components/evaluations/critic-reading";
 import { CountTip, DistributionBar } from "@/components/evaluations/distribution-bar";
 import { ReviewCard, type ReviewCardModel } from "@/components/reviews/review-card";
-import { criticCoverage, splitLandscapes } from "@/lib/aggregation/landscape";
+import { criticCoverage, type ReviewLandscape } from "@/lib/aggregation/landscape";
 import { audienceHref, criticsHref, detailsHref, workHref } from "@/lib/domain/labels";
 import { filterEvaluations } from "@/lib/works/filter-evaluations";
 import { getWork } from "@/lib/works/queries";
 import { ArtImage } from "@/components/works/work-art";
-import { formatDate, releaseYear, roleName, toLandscapeInput, workArt } from "@/lib/works/present";
+import { formatDate, landscapesFor, releaseYear, requireStances, roleName, workArt } from "@/lib/works/present";
 
 export type RecordView = "critics" | "audience" | "details";
 
@@ -37,7 +37,7 @@ export async function WorkRecordPage({
   const platform = platformOptions.find((item) => item.slug === one(searchParams.platform))?.slug;
   const population = view === "details" ? undefined : view === "critics" ? "CRITIC" : "AUDIENCE";
   const filtered = filterEvaluations(work.evaluations, { platform, population });
-  const landscape = splitLandscapes(filtered.map(toLandscapeInput));
+  const landscape = landscapesFor({ evaluations: filtered });
   const art = workArt(work.media);
   const base = view === "critics" ? criticsHref(work.workType, work.slug) : audienceHref(work.workType, work.slug);
   const reviews = filtered.map((evaluation) => toReview(work.workType, work.slug, evaluation));
@@ -97,8 +97,8 @@ function RecordList({
 }: {
   view: "critics" | "audience";
   reviews: ReviewCardModel[];
-  critics: ReturnType<typeof splitLandscapes>["critics"];
-  audience: ReturnType<typeof splitLandscapes>["audience"];
+  critics: ReviewLandscape;
+  audience: ReviewLandscape;
   base: string;
   platform?: string;
   platforms: { slug: string; name: string }[];
@@ -233,13 +233,14 @@ export function toReview(
   workSlug: string,
   evaluation: NonNullable<Awaited<ReturnType<typeof getWork>>>["evaluations"][number],
 ): ReviewCardModel {
+  const stated = requireStances(evaluation);
   return {
     workType,
     workSlug,
     reviewerName: evaluation.reviewer.displayName,
     reviewerSlug: evaluation.reviewer.slug,
-    enjoyment: evaluation.enjoyment,
-    execution: evaluation.execution,
+    enjoyment: stated.enjoyment,
+    execution: stated.execution,
     completion: evaluation.completion,
     playtime: evaluation.playtime,
     ownership: evaluation.ownership,

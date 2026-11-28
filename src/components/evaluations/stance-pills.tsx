@@ -2,9 +2,19 @@ import { stanceLabel } from "@/lib/domain/labels";
 
 const stances = ["POSITIVE", "MIXED", "NEGATIVE"] as const;
 
-export function StancePills({ name, value, onChange }: { name: string; value: string; onChange: (value: string) => void }) {
+export function StancePills({
+  name,
+  value,
+  onChange,
+  invalid = false,
+}: {
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+  invalid?: boolean;
+}) {
   return (
-    <div className="stance-pills">
+    <div className="stance-pills" data-invalid={invalid ? "true" : undefined}>
       {stances.map((stance) => (
         <label className={`stance-pill stance-pill-${stance.toLowerCase()}`} key={stance}>
           <input type="radio" name={name} value={stance} required checked={value === stance} onChange={() => onChange(stance)} />

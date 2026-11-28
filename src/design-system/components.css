@@ -2769,6 +2769,11 @@ button.chip[aria-pressed="true"] {
   max-width: var(--measure);
   display: grid;
   gap: var(--space-4);
+  font-size: var(--text-meta);
+}
+
+.page > .prose {
+  margin-top: var(--space-5);
 }
 
 .prose p {
@@ -2854,6 +2859,24 @@ fieldset {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
+  font-size: var(--text-meta);
+}
+
+.field-missing {
+  margin: 0;
+  color: var(--color-negative);
+  font-size: var(--text-meta);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.search-select > input[aria-invalid="true"] {
+  border-color: var(--color-negative);
+}
+
+.stance-pills[data-invalid="true"] .stance-pill {
+  border-color: var(--color-negative);
 }
 
 .dimension-row {
@@ -3389,6 +3412,7 @@ html[data-compare="open"] .scroll-top {
   padding: var(--space-5);
   border: var(--border-width) dashed var(--color-border-strong);
   border-radius: var(--radius-md);
+  font-size: var(--text-meta);
 }
 
 .home-page {
@@ -4201,6 +4225,7 @@ body:has(.mockup-sheet) .page {
   min-height: 12rem;
   margin: 0;
   color: var(--color-chart-grid);
+  font-size: var(--text-meta);
   text-align: center;
 }
 
@@ -4741,9 +4766,18 @@ body:has(.mockup-sheet) .page {
   margin-top: var(--space-4);
 }
 
-.account-section h2,
+.account-section h2 {
+  font-size: var(--text-meta);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
 .confirm-dialog h2 {
   font-size: var(--text-h3);
+}
+
+.account-block .reviewer-link {
+  font-size: var(--text-meta);
 }
 
 .account-review header {
@@ -5034,6 +5068,7 @@ body:has(.mockup-sheet) .page {
 .builder-track-compact,
 .builder-sticky {
   display: none;
+  font-size: var(--text-meta);
 }
 
 .builder-index {
@@ -5414,6 +5449,7 @@ body:has(.mockup-sheet) .page {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+  font-size: var(--text-meta);
 }
 
 .builder-preview-scroll {

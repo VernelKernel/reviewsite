@@ -70,6 +70,16 @@ describe("evaluation validation", () => {
     if (result.ok) expect(result.intent).toBe("draft");
   });
 
+  it("accepts a draft that only names the selected title", () => {
+    const result = parseEvaluationForm(form({ intent: "draft", completion: "UNKNOWN", enjoyment: "", execution: "", reviewBody: "Not yet" }));
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.data.enjoyment).toBeUndefined();
+      expect(result.data.execution).toBeUndefined();
+      expect(result.data.reviewBody).toBe("Not yet");
+    }
+  });
+
   it("builds the review from dimension sections and drops empty blocks", () => {
     const result = parseEvaluationForm(
       form({ ...base, reviewBody: "", reviewMode: "sections" }, (data) => {

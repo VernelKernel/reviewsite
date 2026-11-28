@@ -8,7 +8,6 @@ import { HeroArt } from "@/components/works/work-art";
 import { WorkNav } from "@/components/works/work-nav";
 import { WorkReading } from "@/components/works/work-reading";
 import { toReview } from "@/components/works/work-record";
-import { splitLandscapes } from "@/lib/aggregation/landscape";
 import { alignCritics, type CriticEvaluation } from "@/lib/comparison/critic-alignment";
 import { placeAudience, type PlacementEvaluation } from "@/lib/comparison/placement";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -23,11 +22,12 @@ import {
 import { filterEvaluations } from "@/lib/works/filter-evaluations";
 import { getWork, worksSharingCreator, type FullWork } from "@/lib/works/queries";
 import {
+  landscapesFor,
   relatedLinks,
   releaseYear,
+  requireStances,
   roleName,
   snapshotPeriod,
-  toLandscapeInput,
   workArt,
 } from "@/lib/works/present";
 
@@ -54,7 +54,7 @@ export async function WorkPage({
     .sort((left, right) => left.name.localeCompare(right.name));
   const platform = platformOptions.find((item) => item.slug === one(searchParams.platform))?.slug;
   const filtered = filterEvaluations(work.evaluations, { completion, platform });
-  const landscape = splitLandscapes(filtered.map(toLandscapeInput));
+  const landscape = landscapesFor({ evaluations: filtered });
   const art = workArt(work.media);
   const year = releaseYear(work.releases);
   const developerIds = work.creators.filter((creator) => creator.role === "DEVELOPER").map((creator) => creator.creatorId);
@@ -120,15 +120,18 @@ export async function WorkPage({
     : new Set<string>();
   const followedHere = work.evaluations
     .filter((evaluation) => followedIds.has(evaluation.reviewer.id))
-    .map((evaluation) => ({
-      reviewerSlug: evaluation.reviewer.slug,
-      displayName: evaluation.reviewer.displayName,
-      workType: work.workType,
-      workSlug: work.slug,
-      enjoyment: evaluation.enjoyment,
-      execution: evaluation.execution,
-      completion: evaluation.completion,
-    }))
+    .map((evaluation) => {
+      const stated = requireStances(evaluation);
+      return {
+        reviewerSlug: evaluation.reviewer.slug,
+        displayName: evaluation.reviewer.displayName,
+        workType: work.workType,
+        workSlug: work.slug,
+        enjoyment: stated.enjoyment,
+        execution: stated.execution,
+        completion: evaluation.completion,
+      };
+    })
     .sort((left, right) => left.displayName.localeCompare(right.displayName));
   const jsonLd = {
     "@context": "https://schema.org",
@@ -248,10 +251,11 @@ export async function WorkPage({
 }
 
 function toPlacement(evaluation: FullWork["evaluations"][number]): PlacementEvaluation {
+  const stated = requireStances(evaluation);
   return {
     reviewerId: evaluation.reviewer.id,
-    enjoyment: evaluation.enjoyment,
-    execution: evaluation.execution,
+    enjoyment: stated.enjoyment,
+    execution: stated.execution,
     judgments: [...evaluation.judgments]
       .sort((left, right) => left.dimension.sortOrder - right.dimension.sortOrder)
       .map((judgment) => ({
@@ -263,12 +267,13 @@ function toPlacement(evaluation: FullWork["evaluations"][number]): PlacementEval
 }
 
 function toCritic(evaluation: FullWork["evaluations"][number]): CriticEvaluation {
+  const stated = requireStances(evaluation);
   const imported = evaluation.review?.importSourceName?.trim();
   return {
     outlet: imported || evaluation.reviewer.displayName,
     reviewerName: evaluation.reviewer.displayName,
-    enjoyment: evaluation.enjoyment,
-    execution: evaluation.execution,
+    enjoyment: stated.enjoyment,
+    execution: stated.execution,
     judgments: [...evaluation.judgments]
       .sort((left, right) => left.dimension.sortOrder - right.dimension.sortOrder)
       .map((judgment) => ({

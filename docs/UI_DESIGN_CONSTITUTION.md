@@ -49,7 +49,7 @@ Sizes, Core light, at a 16px root:
 | `--text-h1` | 2.5rem (40px) | Page title. The work title, the record title, the evaluation title, and ordinary `h1` elements. |
 | `--text-h2` | 1.85rem (29.6px) | Editorial section title. `h2` inside a normal page, such as Related works. |
 | `--text-h3` | 1.35rem (21.6px) | Subheading and the wordmark size. Default `h3`. |
-| `--text-body` | 1.0625rem (17px) | Body copy, including the about essay and form fields that inherit `font: inherit`. |
+| `--text-body` | 1.0625rem (17px) | Form fields that inherit `font: inherit`. Not common page content. |
 | `--text-meta` | 0.875rem (14px) | Metadata, labels, review comments, the work synopsis, the one-line impression, fact values, navigation, buttons, chips. |
 | `--text-micro` | 0.75rem (12px) | Kickers, captions, and uppercase panel labels. |
 
@@ -62,7 +62,7 @@ Use the class. Do not restyle the content in the page.
 | Role | Class | Size | Color | Notes |
 | --- | --- | --- | --- | --- |
 | Page title | `h1` | `--text-h1` | primary | Display font, weight 560. |
-| Display statement | `h1.display` or `.display` | `--text-display` | primary | About and the new-review entry. Shrinks to 2.3rem below 860px. |
+| Display statement | `h1.display` or `.display` | `--text-display` | primary | The homepage and the new-review entry. Shrinks to 2.3rem below 860px. |
 | Editorial section | `h2` | `--text-h2` | primary | Related works, discover shelves, compare page sections. |
 | Panel label | `h2` inside `.evaluation-panel`, `.note-card`, `.evaluation-details`, `.evaluation-related` | `--text-micro` | muted | Uppercase, weight 650, letter-spacing 0.08em. This `h2` is a label, not a title. |
 | Column title | `.column-head h2` | `--text-h3` | primary | Critics and Audience on the overview. |
@@ -73,6 +73,10 @@ Use the class. Do not restyle the content in the page.
 | Review comment, supporting | `.review-list .prose`, `.excerpt-body` | `--text-meta` | muted | The same comment in the audience list and in the overview excerpt. |
 | Review section heading inside a comment | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. |
 | Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels. |
+| Common message | `.form-error`, `.builder-status`, `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Validation, save failures, draft-saved notes, empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
+| About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
+| Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
+| Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
 | Fact value | `.fact-card .fact-list dd`, `.record-facts dd` | `--text-meta` | primary | Released, creators, publisher, genres, platforms. Same size as the label, primary color so the value reads as the content. |
 | Kicker | `.kicker` | `--text-micro` | muted | Uppercase, letter-spacing 0.12em. Work type, record back-link, account label. |
 | Button label | `.btn` | `--text-meta` | depends on variant | See section 6. |

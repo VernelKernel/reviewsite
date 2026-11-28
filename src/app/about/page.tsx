@@ -9,8 +9,8 @@ export default function AboutPage() {
   return (
     <main className="page shell">
       <p className="kicker">About</p>
-      <h1 className="display">A review should show the judgment, not only the conclusion.</h1>
-      <div className="prose" style={{ marginTop: "1.5rem" }}>
+      <h1>A review should show the judgment, not only the conclusion.</h1>
+      <div className="prose">
         <p>
           One person can say a game is buggy, awkward, and badly taught, and still have been moved by it. Another can praise the music and the story and not want to play it again. Conventional scores often file both under a recommendation.
         </p>

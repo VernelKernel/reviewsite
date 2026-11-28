@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { compareReviewers, type OverlapEvaluation } from "@/lib/comparison/overlap";
 import { prisma } from "@/lib/db/client";
 import { reviewHref, reviewerHref, workHref } from "@/lib/domain/labels";
+import { requireStances } from "@/lib/works/present";
 
 type Params = { slug: string };
 
@@ -114,15 +115,17 @@ async function loadEvaluations(reviewerId: string): Promise<OverlapEvaluation[]>
       judgments: { include: { dimension: true } },
     },
   });
-  return rows.map((row) => ({
+  return rows.map((row) => {
+    const stated = requireStances(row);
+    return {
     reviewerId,
     workId: row.work.id,
     title: row.work.title,
     workType: row.work.workType,
     workSlug: row.work.slug,
     reviewerSlug: row.reviewer.slug,
-    enjoyment: row.enjoyment,
-    execution: row.execution,
+    enjoyment: stated.enjoyment,
+    execution: stated.execution,
     judgments: [...row.judgments]
       .sort((left, right) => left.dimension.sortOrder - right.dimension.sortOrder)
       .map((judgment) => ({
@@ -130,6 +133,7 @@ async function loadEvaluations(reviewerId: string): Promise<OverlapEvaluation[]>
         name: judgment.dimension.name,
         stance: judgment.stance,
       })),
-  }));
+    };
+  });
 }
 

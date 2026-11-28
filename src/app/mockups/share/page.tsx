@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { splitLandscapes } from "@/lib/aggregation/landscape";
 import { workHref, workTypeLabel } from "@/lib/domain/labels";
-import { snapshotPeriod, toLandscapeInput, workArt } from "@/lib/works/present";
+import { landscapesFor, snapshotPeriod, workArt } from "@/lib/works/present";
 import { getWork } from "@/lib/works/queries";
 import { ShareCardSample } from "./share-card-sample";
 
@@ -15,7 +14,7 @@ export default async function ShareMockupPage() {
   const work = await getWork("GAME", "castlevania-belmont-s-curse");
   if (!work) notFound();
   const art = workArt(work.media);
-  const landscape = splitLandscapes(work.evaluations.map(toLandscapeInput));
+  const landscape = landscapesFor(work);
   return (
     <main className="page shell mockup-sheet">
       <h1 className="sr-only">{work.title}</h1>

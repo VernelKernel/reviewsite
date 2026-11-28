@@ -79,7 +79,7 @@ export default async function DashboardPage() {
       <div className="account-block account-block-wide">
         <p className="kicker">Account</p>
         <h1>{user.profile?.displayName ?? "Your account"}</h1>
-        <p className="lede">{user.email}</p>
+        <p className="meta">{user.email}</p>
         <div className="hero-actions">
           {user.profile ? (
             <a className="btn btn-secondary" href={reviewerHref(user.profile.slug)}>

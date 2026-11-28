@@ -65,8 +65,8 @@ export async function saveEvaluation(
     const reviewedOn = publishing ? (existing?.reviewedOn ?? new Date()) : (existing?.reviewedOn ?? null);
     const savedFields = {
       status,
-      enjoyment: input.enjoyment,
-      execution: input.execution,
+      enjoyment: input.enjoyment ?? null,
+      execution: input.execution ?? null,
       completion: input.completion,
       playtime: input.playtime ?? "UNKNOWN",
       ownership: input.ownership ?? null,
@@ -165,7 +165,12 @@ export async function saveEvaluation(
     if (error instanceof DomainError) return { error: error.message };
     if (typeof error === "object" && error && "digest" in error) throw error;
     console.error(error);
-    return { error: publishing ? "We couldn't save this review. Nothing was published." : "We couldn't save this draft. Nothing was saved." };
+    const detail = process.env.NODE_ENV === "development" && error instanceof Error ? ` ${error.message}` : "";
+    return {
+      error:
+        (publishing ? "We couldn't save this review. Nothing was published." : "We couldn't save this draft. Nothing was saved.") +
+        detail,
+    };
   }
 }
 

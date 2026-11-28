@@ -40,6 +40,8 @@ const emptyToUndefined = (value: unknown) => {
   return trimmed === "" ? undefined : trimmed;
 };
 
+const optionalStance = z.preprocess(emptyToUndefined, stanceSchema.optional());
+
 const evaluationShape = {
   enjoyment: stanceSchema,
   execution: stanceSchema,
@@ -64,6 +66,7 @@ const evaluationShape = {
 function refineEvaluation(
   value: { judgments: { dimensionId: string }[]; sections: StoredSection[]; reviewBody?: string },
   context: z.RefinementCtx,
+  requireReviewLength = true,
 ) {
   const dimensionIds = value.judgments.map((judgment) => judgment.dimensionId);
   if (new Set(dimensionIds).size !== dimensionIds.length) {
@@ -81,7 +84,7 @@ function refineEvaluation(
       path: ["sections"],
     });
   }
-  if (value.reviewBody && value.reviewBody.length < 20) {
+  if (requireReviewLength && value.reviewBody && value.reviewBody.length < 20) {
     context.addIssue({
       code: z.ZodIssueCode.custom,
       message: "If you write a review, give it enough room to say what worked and what did not.",
@@ -90,9 +93,15 @@ function refineEvaluation(
   }
 }
 
-export const evaluationInputSchema = z.object(evaluationShape).superRefine(refineEvaluation);
+export const evaluationInputSchema = z.object(evaluationShape).superRefine((value, context) => refineEvaluation(value, context));
 
-export const evaluationDraftSchema = z.object(evaluationShape).superRefine(refineEvaluation);
+export const evaluationDraftSchema = z
+  .object({
+    ...evaluationShape,
+    enjoyment: optionalStance,
+    execution: optionalStance,
+  })
+  .superRefine((value, context) => refineEvaluation(value, context, false));
 
 export type EvaluationInput = z.infer<typeof evaluationInputSchema>;
 export type EvaluationDraftInput = z.infer<typeof evaluationDraftSchema>;
@@ -109,11 +118,12 @@ export function parseEvaluationForm(formData: FormData) {
         mattered: String(formData.get(`mattered:${dimensionId}`) ?? ""),
       };
     });
-  if (judgments.some((judgment) => !matteredSchema.safeParse(judgment.mattered).success)) {
+  const intent: EvaluationIntent = formData.get("intent") === "draft" ? "draft" : "publish";
+  const keptJudgments =
+    intent === "draft" ? judgments.filter((judgment) => matteredSchema.safeParse(judgment.mattered).success) : judgments;
+  if (intent !== "draft" && keptJudgments.some((judgment) => !matteredSchema.safeParse(judgment.mattered).success)) {
     return { ok: false as const, message: "Say how much each judged dimension mattered." };
   }
-
-  const intent: EvaluationIntent = formData.get("intent") === "draft" ? "draft" : "publish";
   const schema = intent === "draft" ? evaluationDraftSchema : evaluationInputSchema;
   const sectional = formData.get("reviewMode") === "sections";
   const sections = sectional ? readSectionFields(formData) : [];
@@ -128,7 +138,7 @@ export function parseEvaluationForm(formData: FormData) {
     reviewTitle: formData.get("reviewTitle"),
     impression: formData.get("impression"),
     reviewBody: sectional ? flattened : formData.get("reviewBody"),
-    judgments,
+    judgments: keptJudgments,
     sections,
   });
 

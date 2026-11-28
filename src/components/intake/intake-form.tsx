@@ -56,15 +56,10 @@ export function IntakeForm({
   const [judgments, setJudgments] = useState<Record<string, string>>({});
   const [mattered, setMattered] = useState<Record<string, string>>({});
   const [judgedOrder, setJudgedOrder] = useState<string[]>([]);
-  const [chartFeedback, setChartFeedback] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState<"draft" | "publish" | null>(null);
+  const [attemptNonce, setAttemptNonce] = useState(0);
   const otherHref = workType === "MOVIE" ? "/review/new?type=game" : "/review/new?type=movie";
   const otherLabel = workType === "MOVIE" ? "games" : "movies";
-
-  useEffect(() => {
-    if (!state.error && !state.draftSaved) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("builder-feedback")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
-  }, [state.error, state.draftSaved]);
 
   useEffect(() => {
     const header = document.querySelector(".site-header");
@@ -99,9 +94,6 @@ export function IntakeForm({
   const workDimensions = dimensions.filter((dimension) => dimension.family !== "ENJOYMENT");
   const workAxes = axesFor(workDimensions, judgments, mattered);
   const enjoymentAxes = axesFor(enjoymentDimensions, judgments, mattered);
-  const matteredGap = [enjoymentDimensions, workDimensions].some((group) =>
-    group.some((dimension) => isStance(judgments[dimension.id] ?? "") && !isMattered(mattered[dimension.id] ?? "")),
-  );
   const current = steps.find((step) => step.id === active) ?? steps[0];
   const currentIndex = steps.findIndex((step) => step.id === current.id) + 1;
   const library = record === "library";
@@ -113,43 +105,58 @@ export function IntakeForm({
   const titleMissing = library ? !libraryHit : title.trim().length < 2;
   const platformMissing = !library && (platform.trim().length === 0 || platform === unspecified);
   const genreMissing = !library && genresChosen.every((genre) => genre === unspecified);
-  const basicsMissing = titleMissing || platformMissing || genreMissing;
-  const requirementMessage = chartRequirementMessage({
+  const enjoymentMattered = groupMatteredGap(enjoymentDimensions, judgments, mattered);
+  const executionMattered = groupMatteredGap(workDimensions, judgments, mattered);
+  const missing = missingFields({
+    attempt,
     library,
     titleMissing,
     platformMissing,
     genreMissing,
     enjoyment,
     execution,
-    matteredGap,
+    enjoymentMattered,
+    executionMattered,
     judgedEnjoyment: enjoymentAxes.length,
     judgedExecution: workAxes.length,
+    serverError: state.error,
   });
-  const showRequirements = chartFeedback !== null && requirementMessage !== null;
+  const requirementMessage = missing.length > 0 ? [...new Set(missing.map((field) => fieldMessage(field, library)))].join(" ") : null;
+
+  useEffect(() => {
+    if (!state.error && !state.draftSaved && attemptNonce === 0) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = reduce ? "auto" : "smooth";
+    const field = missing[0];
+    const target = state.draftSaved ? "builder-feedback" : field ? fieldAnchor[field] : "builder-feedback";
+    document.getElementById(target)?.scrollIntoView({ behavior, block: field ? "center" : "nearest" });
+  }, [state.error, state.draftSaved, attemptNonce]);
 
   function onCreateChart(event: FormEvent<HTMLFormElement>) {
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
     const intent = submitter instanceof HTMLButtonElement ? submitter.value : "publish";
-    if (intent === "draft" && !library) {
-      if (title.trim().length >= 2) {
-        setChartFeedback(null);
-        return;
-      }
-      event.preventDefault();
-      setChartFeedback("Enter the title of the work.");
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.getElementById("basics")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-      return;
-    }
-    if (!requirementMessage) {
-      setChartFeedback(null);
+    const nextAttempt = intent === "draft" ? "draft" : "publish";
+    const gaps = missingFields({
+      attempt: nextAttempt,
+      library,
+      titleMissing,
+      platformMissing,
+      genreMissing,
+      enjoyment,
+      execution,
+      enjoymentMattered,
+      executionMattered,
+      judgedEnjoyment: enjoymentAxes.length,
+      judgedExecution: workAxes.length,
+      serverError: undefined,
+    });
+    if (gaps.length === 0) {
+      setAttempt(null);
       return;
     }
     event.preventDefault();
-    setChartFeedback(requirementMessage);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targetId = basicsMissing ? "basics" : !isStance(enjoyment) || enjoymentAxes.length < 3 ? "enjoyment" : "execution";
-    document.getElementById(targetId)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setAttempt(nextAttempt);
+    setAttemptNonce((nonce) => nonce + 1);
   }
 
   return (
@@ -199,6 +206,10 @@ export function IntakeForm({
             <p className="form-error" id="builder-feedback" role="alert">
               {state.error}
             </p>
+          ) : requirementMessage ? (
+            <p className="form-error" id="builder-feedback" role="alert">
+              {requirementMessage}
+            </p>
           ) : null}
           {state.draftSaved ? (
             <p className="builder-status" id="builder-feedback" role="status">
@@ -236,20 +247,21 @@ export function IntakeForm({
               </label>
             </fieldset>
             {library ? (
-              <div className="field">
+              <div className="field" id="field-title">
                 <span>Title</span>
                 <LibraryTitleField
                   workType={workType}
                   value={libraryHit}
-                  invalid={showRequirements && titleMissing}
+                  invalid={hasMissing(missing, "title")}
                   onChange={(hit) => {
                     setLibraryHit(hit);
                     setPlatformId((current) => (hit?.platforms.some((item) => item.id === current) ? current : ""));
                   }}
                 />
+                <FieldMissing field="title" missing={missing} library={library} />
               </div>
             ) : (
-              <label className="field">
+              <label className="field" id="field-title">
                 <span>Title</span>
                 <input
                   name="title"
@@ -258,10 +270,11 @@ export function IntakeForm({
                   maxLength={140}
                   autoComplete="off"
                   placeholder="Write title..."
-                  aria-invalid={showRequirements && titleMissing ? true : undefined}
+                  aria-invalid={hasMissing(missing, "title") ? true : undefined}
                   value={title}
                   onChange={(event) => setTitle(event.target.value)}
                 />
+                <FieldMissing field="title" missing={missing} library={library} />
               </label>
             )}
             <div className="builder-fields">
@@ -284,18 +297,19 @@ export function IntakeForm({
                 </>
               ) : (
                 <>
-                  <div className="field">
+                  <div className="field" id="field-platform">
                     <span>Platform</span>
                     <SearchableSelect
                       label="Platform"
                       name="platform"
                       options={[{ slug: "", name: unspecified }, ...platforms]}
                       value={platform}
-                      invalid={showRequirements && platformMissing}
+                      invalid={hasMissing(missing, "platform")}
                       onChange={(next) => setPlatform(typeof next === "string" && next ? next : unspecified)}
                     />
+                    <FieldMissing field="platform" missing={missing} library={library} />
                   </div>
-                  <div className="field">
+                  <div className="field" id="field-genre">
                     <span>Genre</span>
                     <SearchableSelect
                       label="Genre"
@@ -303,9 +317,10 @@ export function IntakeForm({
                       options={[{ slug: "", name: unspecified }, ...genres]}
                       multiple
                       value={genresChosen}
-                      invalid={showRequirements && genreMissing}
+                      invalid={hasMissing(missing, "genre")}
                       onChange={(next) => setGenresChosen(genreSelection(Array.isArray(next) ? next : []))}
                     />
+                    <FieldMissing field="genre" missing={missing} library={library} />
                   </div>
                   <CompletionField value={completion} onChange={setCompletion} />
                   <ApproximateTime value={playtime} onChange={setPlaytime} />
@@ -329,9 +344,14 @@ export function IntakeForm({
               <h2 id="intake-enjoyment">Enjoyment</h2>
             </header>
             <fieldset aria-labelledby="intake-enjoyment">
-              <StancePills name="enjoyment" value={enjoyment} onChange={setEnjoyment} />
+              <StancePills name="enjoyment" value={enjoyment} invalid={hasMissing(missing, "enjoyment")} onChange={setEnjoyment} />
             </fieldset>
-            {library ? null : <p className="meta">At least three dimensions are required.</p>}
+            <FieldMissing field="enjoyment" missing={missing} library={library} />
+            {library ? null : hasMissing(missing, "enjoymentDimensions") ? (
+              <FieldMissing field="enjoymentDimensions" missing={missing} library={library} />
+            ) : (
+              <p className="meta">At least three dimensions are required.</p>
+            )}
             {isStance(enjoyment) ? (
               <div className="dimension-group">
                 <DimensionChoices
@@ -344,6 +364,7 @@ export function IntakeForm({
                   onMattered={(dimensionId, next) => setMattered((current) => ({ ...current, [dimensionId]: next }))}
                   split
                 />
+                <FieldMissing field="enjoymentMattered" missing={missing} library={library} />
               </div>
             ) : null}
           </section>
@@ -357,9 +378,14 @@ export function IntakeForm({
             </header>
             <fieldset>
               <legend className="legend">Was it well executed?</legend>
-              <StancePills name="execution" value={execution} onChange={setExecution} />
+              <StancePills name="execution" value={execution} invalid={hasMissing(missing, "execution")} onChange={setExecution} />
             </fieldset>
-            {library ? null : <p className="meta">At least three dimensions are required.</p>}
+            <FieldMissing field="execution" missing={missing} library={library} />
+            {library ? null : hasMissing(missing, "executionDimensions") ? (
+              <FieldMissing field="executionDimensions" missing={missing} library={library} />
+            ) : (
+              <p className="meta">At least three dimensions are required.</p>
+            )}
             {isStance(execution) ? (
               <div className="dimension-group">
                 <DimensionChoices
@@ -372,6 +398,7 @@ export function IntakeForm({
                   onMattered={(dimensionId, next) => setMattered((current) => ({ ...current, [dimensionId]: next }))}
                   split
                 />
+                <FieldMissing field="executionMattered" missing={missing} library={library} />
               </div>
             ) : null}
           </section>
@@ -398,7 +425,7 @@ export function IntakeForm({
           workAxes={workAxes}
           enjoymentAxes={enjoymentAxes}
           glance={glance}
-          alert={showRequirements ? chartFeedback : null}
+          alert={requirementMessage}
         >
           <IntentButton intent="draft">Save draft</IntentButton>
           <IntentButton intent="publish">Publish Review</IntentButton>
@@ -503,38 +530,115 @@ function isStance(value: string): value is PersonalAxis["stance"] {
   return value === "POSITIVE" || value === "MIXED" || value === "NEGATIVE";
 }
 
-function chartRequirementMessage({
+type ReviewField =
+  | "title"
+  | "platform"
+  | "genre"
+  | "enjoyment"
+  | "execution"
+  | "enjoymentDimensions"
+  | "executionDimensions"
+  | "enjoymentMattered"
+  | "executionMattered";
+
+const fieldAnchor: Record<ReviewField, string> = {
+  title: "field-title",
+  platform: "field-platform",
+  genre: "field-genre",
+  enjoyment: "enjoyment",
+  execution: "execution",
+  enjoymentDimensions: "enjoyment",
+  executionDimensions: "execution",
+  enjoymentMattered: "enjoyment",
+  executionMattered: "execution",
+};
+
+function FieldMissing({ field, missing, library }: { field: ReviewField; missing: ReviewField[]; library: boolean }) {
+  if (!missing.includes(field)) return null;
+  return <p className="field-missing">{fieldMessage(field, library)}</p>;
+}
+
+function hasMissing(missing: ReviewField[], field: ReviewField) {
+  return missing.includes(field);
+}
+
+function fieldMessage(field: ReviewField, library: boolean) {
+  if (field === "title") return library ? "Choose a title from the library." : "Enter the title of the work.";
+  if (field === "platform") return "Choose a platform.";
+  if (field === "genre") return "Choose a genre.";
+  if (field === "enjoyment") return "Enjoyment is required.";
+  if (field === "execution") return "Execution is required.";
+  if (field === "enjoymentDimensions" || field === "executionDimensions") return "At least three dimensions are required.";
+  return "Say how much each judged dimension mattered.";
+}
+
+function missingFields({
+  attempt,
   library,
   titleMissing,
   platformMissing,
   genreMissing,
   enjoyment,
   execution,
-  matteredGap,
+  enjoymentMattered,
+  executionMattered,
   judgedEnjoyment,
   judgedExecution,
+  serverError,
 }: {
+  attempt: "draft" | "publish" | null;
   library: boolean;
   titleMissing: boolean;
   platformMissing: boolean;
   genreMissing: boolean;
   enjoyment: string;
   execution: string;
-  matteredGap: boolean;
+  enjoymentMattered: boolean;
+  executionMattered: boolean;
   judgedEnjoyment: number;
   judgedExecution: number;
-}): string | null {
-  const missing: string[] = [];
-  if (library && titleMissing) missing.push("Choose a title from the library.");
-  const fields = [!library && titleMissing ? "Title" : null, platformMissing ? "Platform" : null, genreMissing ? "Genre" : null].filter(
-    (field): field is string => Boolean(field),
-  );
-  if (fields.length === 1) missing.push(`${fields[0]} is required.`);
-  if (fields.length > 1) missing.push(`${fields.slice(0, -1).join(", ")} and ${fields[fields.length - 1]} are required.`);
-  if (!isStance(enjoyment) || !isStance(execution)) missing.push("Answer enjoyment and execution.");
-  if (matteredGap) missing.push("Say how much each judged dimension mattered.");
-  if (!library && (judgedEnjoyment < 3 || judgedExecution < 3)) missing.push("At least three dimensions are required.");
-  return missing.length > 0 ? missing.join(" ") : null;
+  serverError: string | undefined;
+}): ReviewField[] {
+  const missing: ReviewField[] = [];
+  if (attempt === "draft") {
+    if (titleMissing) missing.push("title");
+  }
+  if (attempt === "publish") {
+    if (titleMissing) missing.push("title");
+    if (platformMissing) missing.push("platform");
+    if (genreMissing) missing.push("genre");
+    if (!isStance(enjoyment)) missing.push("enjoyment");
+    if (!isStance(execution)) missing.push("execution");
+    if (enjoymentMattered) missing.push("enjoymentMattered");
+    if (executionMattered) missing.push("executionMattered");
+    if (!library && judgedEnjoyment < 3) missing.push("enjoymentDimensions");
+    if (!library && judgedExecution < 3) missing.push("executionDimensions");
+  }
+  for (const field of fieldsFromServer(serverError, { enjoyment, execution })) {
+    if (!missing.includes(field)) missing.push(field);
+  }
+  return missing;
+}
+
+function fieldsFromServer(
+  error: string | undefined,
+  stances: { enjoyment: string; execution: string },
+): ReviewField[] {
+  if (!error) return [];
+  if (error === "Choose a title from the library." || error === "Enter the title of the work.") return ["title"];
+  if (error === "Choose a platform and genre.") return ["platform", "genre"];
+  if (error === "Say how much each judged dimension mattered.") return ["enjoymentMattered", "executionMattered"];
+  if (error === "At least three dimensions are required.") return ["enjoymentDimensions", "executionDimensions"];
+  if (error === "Answer enjoyment and execution.") {
+    return [!isStance(stances.enjoyment) ? "enjoyment" : null, !isStance(stances.execution) ? "execution" : null].filter(
+      (field): field is ReviewField => Boolean(field),
+    );
+  }
+  return [];
+}
+
+function groupMatteredGap(dimensions: DimensionOption[], judgments: Record<string, string>, mattered: Record<string, string>) {
+  return dimensions.some((dimension) => isStance(judgments[dimension.id] ?? "") && !isMattered(mattered[dimension.id] ?? ""));
 }
 
 function scrollToStep(id: string) {
