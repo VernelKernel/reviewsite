@@ -31,6 +31,12 @@ export type ColorTokens = {
   positiveSoft: string;
   cautionSoft: string;
   negativeSoft: string;
+  /** Substantial-to-completion pill and the Audience overall toggle. */
+  experienceSubstantial: string;
+  experienceSubstantialSoft: string;
+  /** Limited-completion pill. */
+  experienceLimited: string;
+  experienceLimitedSoft: string;
   chartStage: string;
   chartStageEnd: string;
   chartGrid: string;

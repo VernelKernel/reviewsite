@@ -9,6 +9,8 @@ import { ReviewComposer } from "@/components/evaluations/review-composer";
 import { IntakePreview, type IntakeGlanceItem } from "@/components/intake/intake-preview";
 import type { PersonalAxis } from "@/components/intake/personal-shape";
 import { SearchableSelect, type CatalogOption } from "@/components/intake/searchable-select";
+import { PlacementStatus } from "@/components/evaluations/placement-status";
+import { completionChoices } from "@/lib/catalog/evaluation-fields";
 import { completionLabel, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
 import { LibraryTitleField } from "@/components/intake/library-title-field";
@@ -17,7 +19,6 @@ import { judgedDimensions, rememberJudgment } from "@/lib/reviews/sections";
 import type { LibraryTitleHit } from "@/lib/works/library-title";
 
 const unspecified = "Not specified";
-const completions = ["JUST_STARTED", "EARLY", "SUBSTANTIAL", "COMPLETED", "ENDGAME", "POST_GAME", "ABANDONED", "UNKNOWN"];
 const playtimes = ["LESS_THAN_ONE_HOUR", "ONE_TO_FIVE_HOURS", "FIVE_TO_TEN_HOURS", "TEN_TO_TWENTY_HOURS", "TWENTY_TO_FIFTY_HOURS", "FIFTY_PLUS_HOURS", "UNKNOWN"];
 const ownerships = ["OWNED", "SUBSCRIPTION", "BORROWED", "GIFTED", "REVIEW_COPY", "FREE", "DEMO", "OTHER"];
 
@@ -212,9 +213,7 @@ export function IntakeForm({
             </p>
           ) : null}
           {state.draftSaved ? (
-            <p className="builder-status" id="builder-feedback" role="status">
-              Draft saved
-            </p>
+            <PlacementStatus id="builder-feedback" lead="Draft saved" completion={completion} ownership={ownership} />
           ) : null}
           <input type="hidden" name="workType" value={workType} />
 
@@ -455,7 +454,7 @@ function CompletionField({ value, onChange }: { value: string; onChange: (value:
     <label className="field">
       <span>Completion</span>
       <select name="completion" value={value} onChange={(event) => onChange(event.target.value)}>
-        {completions.map((option) => (
+        {completionChoices(value).map((option) => (
           <option key={option} value={option}>
             {option === "UNKNOWN" ? unspecified : completionLabel[option]}
           </option>

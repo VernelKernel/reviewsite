@@ -18,6 +18,7 @@ import {
   type ShapePoint,
 } from "@/lib/aggregation/landscape";
 import { fieldModelFrom, guideRings, paintField, type FieldPalette } from "@/lib/evaluations/field";
+import { audienceDescriptor, audienceToggleLabel, type AudienceOverall } from "@/lib/evaluation/experience";
 import { radarPoint } from "@/lib/evaluations/radar";
 
 export type Focus = "critics" | "audience";
@@ -49,6 +50,7 @@ export function DimensionShape({
   share,
   vertexPoints,
   onVertexPoints,
+  audienceExperience,
 }: {
   critics: ReviewLandscape;
   audience: ReviewLandscape;
@@ -58,6 +60,7 @@ export function DimensionShape({
   share?: { title: string; path: string };
   vertexPoints: VertexPointSettings;
   onVertexPoints: (next: VertexPointSettings) => void;
+  audienceExperience?: { overall: AudienceOverall; onToggle: () => void };
 }) {
   const points = useMemo(() => {
     const work = pairedDimensions(critics, audience);
@@ -91,7 +94,11 @@ export function DimensionShape({
                 })
               }
             />
-            <GapPanel population={population} landscape={landscape} />
+            <GapPanel
+              population={population}
+              landscape={landscape}
+              audienceExperience={population === "audience" ? audienceExperience : undefined}
+            />
           </div>
         );
       })}
@@ -324,14 +331,32 @@ function ShapeChart({ points, label, showPoints }: { points: ShapePoint[]; label
   );
 }
 
-function GapPanel({ population, landscape }: { population: Focus; landscape: ReviewLandscape }) {
+function GapPanel({
+  population,
+  landscape,
+  audienceExperience,
+}: {
+  population: Focus;
+  landscape: ReviewLandscape;
+  audienceExperience?: { overall: AudienceOverall; onToggle: () => void };
+}) {
   const unit = population === "critics" ? "outlet" : "judgment";
   const executionDimensions = ordered(landscape.dimensions);
   const enjoymentDimensions = ordered(landscape.enjoymentDimensions);
   const headingId = `${population}-reading`;
   return (
     <section className="panel shape-gap" aria-labelledby={headingId}>
-      <h3 id={headingId}>{`${NAMES[population].toUpperCase()} OVERALL`}</h3>
+      <div className="shape-gap-head">
+        <div>
+          <h3 id={headingId}>{`${NAMES[population].toUpperCase()} OVERALL`}</h3>
+          {audienceExperience ? <p className="shape-gap-descriptor">{audienceDescriptor(audienceExperience.overall)}</p> : null}
+        </div>
+        {audienceExperience ? (
+          <button type="button" className="experience-toggle" onClick={audienceExperience.onToggle}>
+            {audienceToggleLabel(audienceExperience.overall)}
+          </button>
+        ) : null}
+      </div>
       <div className="shape-gap-mark">
         <CriticNestEmblem compact decorative execution={landscape.execution} enjoyment={landscape.enjoyment} />
       </div>

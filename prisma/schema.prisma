@@ -84,11 +84,13 @@ enum DimensionFamily {
 enum CompletionStatus {
   JUST_STARTED
   EARLY
+  DECENT_AMOUNT
   SUBSTANTIAL
   COMPLETED
   ENDGAME
   POST_GAME
   ABANDONED
+  NOT_PLAYED
   UNKNOWN
 }
 

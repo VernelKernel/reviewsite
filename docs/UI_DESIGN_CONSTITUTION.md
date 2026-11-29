@@ -74,7 +74,7 @@ Use the class. Do not restyle the content in the page.
 | Review section heading inside a comment | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. |
 | Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels. |
 | Failure banner | `.form-error` | `--text-meta` | `--color-negative` | A failed save or a missing requirement. Red border, pink fill (`--color-negative-soft`), red text. |
-| Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. |
+| Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published. This page is the evaluation.” Both add the review-experience placement sentence. |
 | Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
 | About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
 | Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
@@ -84,6 +84,7 @@ Use the class. Do not restyle the content in the page.
 | Button label | `.btn` | `--text-meta` | depends on variant | See section 6. |
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
 | Chip | `.chip` | `--text-meta` | secondary | |
+| Experience pill | `.experience-pill` | `--text-meta` | `--color-experience-substantial` or `--color-experience-limited` | Dashboard label only. Substantial to Completion is a blue border, light blue fill, and blue text. Limited Completion is a gold border, light yellow fill, and gold text. Not a button. |
 | Compact card title | `.work-card h2`, `.work-card h3`, `.compare-column-body h2` | 1.15rem | primary | Dense catalog and compare cards. Not the page title. |
 | Home strip title | `.home-review-body h3` | 1.05rem | primary | Denser than a catalog card. Intentional. |
 | Reviewer name on a card | `.reviewer-link` | 1.2rem | primary | Display font. Same class on the overview excerpt and the audience card. |
@@ -109,6 +110,10 @@ Tokens are semantic. Core light is listed. Dark mode and other moods replace the
 | `--color-caution` | `#9A6700` | A mixed stance. |
 | `--color-negative` | `#B42318` | A negative stance. |
 | `--color-divided` | `#FFF200` | A reading with no majority. Same yellow in every mood. |
+| `--color-experience-substantial` | `#2F5BD0` | Substantial-to-completion pill text and border, and the Audience overall toggle. |
+| `--color-experience-substantial-soft` | `#E7EEFB` | Substantial-to-completion pill fill. |
+| `--color-experience-limited` | `#8A6A12` | Limited-completion pill text and border. |
+| `--color-experience-limited-soft` | `#FBF6DE` | Limited-completion pill fill. |
 
 Stance text uses `.stance-positive`, `.stance-mixed`, and `.stance-negative`. Those classes are the only place evaluation color is applied to words. Do not color a heading or a button with them.
 

@@ -8,6 +8,8 @@ import { EvaluationPreview, isStance } from "@/components/evaluations/evaluation
 import { ReviewComposer } from "@/components/evaluations/review-composer";
 import { ArtImage } from "@/components/works/work-art";
 import { saveEvaluation, type ActionState } from "@/lib/evaluation/actions";
+import { completionChoices } from "@/lib/catalog/evaluation-fields";
+import { PlacementStatus } from "@/components/evaluations/placement-status";
 import { completionLabel, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
 import type { RadarAxis } from "@/lib/evaluations/radar";
@@ -18,7 +20,6 @@ type Option = { id: string; name: string };
 type Judgment = { dimensionId: string; stance: string; mattered?: string | null };
 type Genre = { name: string; slug: string };
 
-const completions = ["JUST_STARTED", "EARLY", "SUBSTANTIAL", "COMPLETED", "ENDGAME", "POST_GAME", "ABANDONED", "UNKNOWN"];
 const playtimes = ["LESS_THAN_ONE_HOUR", "ONE_TO_FIVE_HOURS", "FIVE_TO_TEN_HOURS", "TEN_TO_TWENTY_HOURS", "TWENTY_TO_FIFTY_HOURS", "FIFTY_PLUS_HOURS", "UNKNOWN"];
 const ownerships = ["OWNED", "SUBSCRIPTION", "BORROWED", "GIFTED", "REVIEW_COPY", "FREE", "DEMO", "OTHER"];
 const steps = [
@@ -184,9 +185,7 @@ export function EvaluationForm({
           </p>
         ) : null}
         {state.draftSaved ? (
-          <p className="builder-status" id="builder-feedback" role="status">
-            Draft saved
-          </p>
+          <PlacementStatus id="builder-feedback" lead="Draft saved" completion={completion} ownership={ownership} />
         ) : null}
         <section className="panel builder-section" id="basics" aria-labelledby="builder-basics">
           <header className="builder-section-head">
@@ -237,7 +236,7 @@ export function EvaluationForm({
             <label className="field">
               <span>Completion</span>
               <select name="completion" value={completion} onChange={(event) => setCompletion(event.target.value)}>
-                {completions.map((value) => (
+                {completionChoices(completion).map((value) => (
                   <option key={value} value={value}>
                     {value === "UNKNOWN" ? "Not specified" : completionLabel[value]}
                   </option>

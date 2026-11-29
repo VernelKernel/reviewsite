@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { type ReviewLandscape, type ShapeMode } from "@/lib/aggregation/landscape";
 import { completionLabel } from "@/lib/domain/labels";
+import type { AudienceOverall } from "@/lib/evaluation/experience";
 import { DimensionShape, type Focus, type VertexPointSettings } from "./dimension-shape";
 import { PopulationSegment } from "./population-segment";
 
@@ -20,6 +21,8 @@ export function ReviewLandscapeView({
   share,
   vertexPoints,
   onVertexPoints,
+  audienceReady = false,
+  audienceExperience,
 }: {
   critics: ReviewLandscape;
   audience: ReviewLandscape;
@@ -35,13 +38,16 @@ export function ReviewLandscapeView({
   share?: { title: string; path: string };
   vertexPoints: VertexPointSettings;
   onVertexPoints: (next: VertexPointSettings) => void;
+  /** Either audience band has reviews, even when the band on screen is empty. */
+  audienceReady?: boolean;
+  audienceExperience?: { overall: AudienceOverall; onToggle: () => void };
 }) {
   const showCritics = mode !== "audience";
   const showAudience = mode !== "critics";
   const rows: Focus[] = [];
   if (showCritics && critics.sampleSize > 0) rows.push("critics");
-  if (showAudience && audience.sampleSize > 0) rows.push("audience");
-  const empty = critics.sampleSize === 0 && audience.sampleSize === 0;
+  if (showAudience && (audience.sampleSize > 0 || audienceReady)) rows.push("audience");
+  const empty = critics.sampleSize === 0 && audience.sampleSize === 0 && !audienceReady;
 
   return (
     <section id="overview" className="landscape-section" aria-labelledby="landscape-heading">
@@ -54,7 +60,7 @@ export function ReviewLandscapeView({
             mode={mode}
             onMode={onMode}
             criticsAvailable={critics.sampleSize > 0}
-            audienceAvailable={audience.sampleSize > 0}
+            audienceAvailable={audienceReady || audience.sampleSize > 0}
           />
           {toolbar}
         </div>
@@ -84,6 +90,7 @@ export function ReviewLandscapeView({
             share={share}
             vertexPoints={vertexPoints}
             onVertexPoints={onVertexPoints}
+            audienceExperience={audienceExperience}
           />
           {showAudience && audience.sampleSize > 0 ? (
             <ExperienceList

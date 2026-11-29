@@ -1,18 +1,10 @@
 import { z } from "zod";
+import { COMPLETIONS } from "../catalog/evaluation-fields";
 import { flattenSections, readSectionFields, type StoredSection } from "../reviews/sections";
 
 export const stanceSchema = z.enum(["POSITIVE", "MIXED", "NEGATIVE"]);
 export const matteredSchema = z.enum(["A_LITTLE", "QUITE_A_BIT", "MATTERS_A_LOT"]);
-export const completionSchema = z.enum([
-  "JUST_STARTED",
-  "EARLY",
-  "SUBSTANTIAL",
-  "COMPLETED",
-  "ENDGAME",
-  "POST_GAME",
-  "ABANDONED",
-  "UNKNOWN",
-]);
+export const completionSchema = z.enum(COMPLETIONS);
 export const playtimeSchema = z.enum([
   "LESS_THAN_ONE_HOUR",
   "ONE_TO_FIVE_HOURS",

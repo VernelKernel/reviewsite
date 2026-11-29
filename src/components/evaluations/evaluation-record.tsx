@@ -1,4 +1,5 @@
 import { DimensionReading } from "@/components/evaluations/dimension-reading";
+import { PlacementStatus } from "@/components/evaluations/placement-status";
 import { EvaluationGraph } from "@/components/evaluations/evaluation-graph";
 import { EvaluationNav } from "@/components/evaluations/evaluation-nav";
 import { EvaluationShare } from "@/components/evaluations/evaluation-share";
@@ -56,7 +57,13 @@ export function EvaluationRecord({
 
   return (
     <main className="page shell evaluation-page">
-      {saved ? <p className="builder-status">Published. This page is the evaluation.</p> : null}
+      {saved ? (
+        <PlacementStatus
+          lead="Published. This page is the evaluation."
+          completion={evaluation.completion}
+          ownership={evaluation.ownership}
+        />
+      ) : null}
       <header className="evaluation-hero">
         <HeroArt art={art} className="evaluation-poster" />
         <div className="evaluation-hero-copy">

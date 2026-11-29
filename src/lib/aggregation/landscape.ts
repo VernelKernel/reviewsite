@@ -50,7 +50,7 @@ export type ReviewLandscape = {
   sampleNote: string;
 };
 
-const EARLY = new Set(["JUST_STARTED", "EARLY", "ABANDONED"]);
+const EARLY = new Set(["JUST_STARTED", "EARLY"]);
 const COMPLETED = new Set(["COMPLETED", "ENDGAME", "POST_GAME"]);
 
 export function emptyDistribution(): Distribution {

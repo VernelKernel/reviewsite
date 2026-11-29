@@ -8,6 +8,17 @@ import type { ReviewCardModel } from "@/components/reviews/review-card";
 import { ShareBanner } from "@/components/share/share-banner";
 import { ReceptionColumns } from "@/components/works/reception-columns";
 import type { ReviewLandscape, ShapeMode } from "@/lib/aggregation/landscape";
+import {
+  chooseAudienceList,
+  defaultAudienceExperience,
+  toggleAudienceOverall,
+  type AudienceOverall,
+} from "@/lib/evaluation/experience";
+
+export type AudienceExperience = {
+  landscapes: Record<AudienceOverall, ReviewLandscape>;
+  reviews: Record<"all" | AudienceOverall, ReviewCardModel[]>;
+};
 
 export function WorkReading({
   critics,
@@ -23,6 +34,7 @@ export function WorkReading({
   criticHref,
   audienceHref,
   children,
+  experience,
 }: {
   critics: ReviewLandscape;
   audience: ReviewLandscape;
@@ -37,26 +49,41 @@ export function WorkReading({
   criticHref: string;
   audienceHref: string;
   children?: ReactNode;
+  /** Game pages pass banded audience data. Movies leave this unset. */
+  experience?: AudienceExperience;
 }) {
   const [requestedMode, setMode] = useState<ShapeMode>("both");
   const [requestedFocus, setFocus] = useState<Focus | null>(null);
   const [vertexPoints, setVertexPoints] = useState<VertexPointSettings>(hiddenVertexPoints);
+  const [experienceState, setExperienceState] = useState(defaultAudienceExperience);
+  const shownAudience = experience ? experience.landscapes[experienceState.overall] : audience;
+  const shownAudienceReviews = experience ? experience.reviews[experienceState.list] : audienceReviews;
+  const audienceReady = experience
+    ? experience.landscapes.limited.sampleSize + experience.landscapes.substantial.sampleSize > 0
+    : false;
   const mode: ShapeMode =
-    (requestedMode === "critics" && critics.sampleSize === 0) || (requestedMode === "audience" && audience.sampleSize === 0)
+    (requestedMode === "critics" && critics.sampleSize === 0) ||
+    (requestedMode === "audience" && shownAudience.sampleSize === 0 && !audienceReady)
       ? "both"
       : requestedMode;
-  const twoRows = mode === "both" && critics.sampleSize > 0 && audience.sampleSize > 0;
+  const twoRows = mode === "both" && critics.sampleSize > 0 && (shownAudience.sampleSize > 0 || audienceReady);
   const focus = twoRows ? requestedFocus : null;
   const scope: ShapeMode = focus ?? mode;
-  const hasEvaluations = critics.sampleSize + audience.sampleSize > 0;
-  const cardPopulations = landscapeCardPopulations(scope, critics, audience);
+  const hasEvaluations = critics.sampleSize + shownAudience.sampleSize > 0 || audienceReady;
+  const cardPopulations = landscapeCardPopulations(scope, critics, shownAudience);
   const singleLabel = cardPopulations.length === 1 ? scopeLabel(cardPopulations[0]) : null;
 
   return (
     <>
       <ReviewLandscapeView
         critics={critics}
-        audience={audience}
+        audience={shownAudience}
+        audienceReady={audienceReady}
+        audienceExperience={
+          experience
+            ? { overall: experienceState.overall, onToggle: () => setExperienceState((current) => toggleAudienceOverall(current)) }
+            : undefined
+        }
         mode={mode}
         onMode={(next) => {
           setMode(next);
@@ -102,7 +129,7 @@ export function WorkReading({
                   host: window.location.host,
                   scope: population,
                   critics,
-                  audience,
+                  audience: shownAudience,
                   period: card.period,
                   filters: card.filters,
                   coverSrc: card.coverSrc,
@@ -117,10 +144,15 @@ export function WorkReading({
       {children}
       <ReceptionColumns
         critics={criticReviews}
-        audience={audienceReviews}
+        audience={shownAudienceReviews}
         criticHref={criticHref}
         audienceHref={audienceHref}
         show={scope}
+        audienceList={
+          experience
+            ? { value: experienceState.list, onChange: (value) => setExperienceState((current) => chooseAudienceList(current, value)) }
+            : undefined
+        }
       />
     </>
   );

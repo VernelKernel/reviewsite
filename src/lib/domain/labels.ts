@@ -5,9 +5,11 @@ export const stanceLabel: Record<string, string> = {
 };
 
 export const completionLabel: Record<string, string> = {
+  NOT_PLAYED: "Not Played",
   JUST_STARTED: "Just started",
-  EARLY: "Early portion",
-  SUBSTANTIAL: "Substantial portion",
+  EARLY: "Limited Amount",
+  DECENT_AMOUNT: "Decent Amount",
+  SUBSTANTIAL: "Substantial Amount",
   COMPLETED: "Completed",
   ENDGAME: "Endgame",
   POST_GAME: "Post-game",

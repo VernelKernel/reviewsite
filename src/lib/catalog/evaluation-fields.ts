@@ -1,7 +1,9 @@
 export const STANCES = ["POSITIVE", "MIXED", "NEGATIVE"] as const;
 export const COMPLETIONS = [
+  "NOT_PLAYED",
   "JUST_STARTED",
   "EARLY",
+  "DECENT_AMOUNT",
   "SUBSTANTIAL",
   "COMPLETED",
   "ENDGAME",
@@ -9,6 +11,51 @@ export const COMPLETIONS = [
   "ABANDONED",
   "UNKNOWN",
 ] as const;
+
+/** New reviews. Abandoned stays available only when a stored review already has it. */
+export const SELECTABLE_COMPLETIONS = [
+  "NOT_PLAYED",
+  "JUST_STARTED",
+  "EARLY",
+  "DECENT_AMOUNT",
+  "SUBSTANTIAL",
+  "COMPLETED",
+  "ENDGAME",
+  "POST_GAME",
+  "UNKNOWN",
+] as const;
+
+/** Stored values a work page can filter, including legacy Abandoned. Not specified is the empty filter. */
+export const FILTER_COMPLETIONS = [
+  "NOT_PLAYED",
+  "JUST_STARTED",
+  "EARLY",
+  "DECENT_AMOUNT",
+  "SUBSTANTIAL",
+  "COMPLETED",
+  "ENDGAME",
+  "POST_GAME",
+  "ABANDONED",
+] as const;
+
+export function completionChoices(current?: string | null): readonly Completion[] {
+  if (current === "ABANDONED") {
+    return [
+      "NOT_PLAYED",
+      "JUST_STARTED",
+      "EARLY",
+      "DECENT_AMOUNT",
+      "SUBSTANTIAL",
+      "COMPLETED",
+      "ENDGAME",
+      "POST_GAME",
+      "ABANDONED",
+      "UNKNOWN",
+    ];
+  }
+  return SELECTABLE_COMPLETIONS;
+}
+
 export const PLAYTIME_BUCKETS = [
   "LESS_THAN_ONE_HOUR",
   "ONE_TO_FIVE_HOURS",

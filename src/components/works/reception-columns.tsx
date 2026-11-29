@@ -2,7 +2,14 @@ import { CriticReading } from "@/components/evaluations/critic-reading";
 import { StanceLine } from "@/components/evaluations/stance-line";
 import type { ReviewCardModel } from "@/components/reviews/review-card";
 import { reviewHref, reviewerHref } from "@/lib/domain/labels";
+import type { AudienceList } from "@/lib/evaluation/experience";
 import { formatDate } from "@/lib/works/present";
+
+const AUDIENCE_LISTS: { value: AudienceList; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "limited", label: "Limited Completion" },
+  { value: "substantial", label: "Substantial to Completion" },
+];
 
 const PREVIEW_LIMIT = 3;
 
@@ -12,12 +19,14 @@ export function ReceptionColumns({
   criticHref,
   audienceHref,
   show = "both",
+  audienceList,
 }: {
   critics: ReviewCardModel[];
   audience: ReviewCardModel[];
   criticHref: string;
   audienceHref: string;
   show?: "both" | "critics" | "audience";
+  audienceList?: { value: AudienceList; onChange: (value: AudienceList) => void };
 }) {
   return (
     <section
@@ -41,6 +50,7 @@ export function ReceptionColumns({
           reviews={recent(audience)}
           empty="No audience evaluations in this view yet."
           kind="audience"
+          list={audienceList}
         />
       ) : null}
     </section>
@@ -53,12 +63,14 @@ function ReviewColumn({
   reviews,
   empty,
   kind,
+  list,
 }: {
   title: string;
   href: string;
   reviews: ReviewCardModel[];
   empty: string;
   kind: "critic" | "audience";
+  list?: { value: AudienceList; onChange: (value: AudienceList) => void };
 }) {
   const shown = reviews.slice(0, PREVIEW_LIMIT);
 
@@ -70,6 +82,21 @@ function ReviewColumn({
           View all
         </a>
       </div>
+      {list ? (
+        <div className="audience-list-filter" role="group" aria-label="Audience reviews">
+          {AUDIENCE_LISTS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              className="chip"
+              aria-pressed={list.value === option.value}
+              onClick={() => list.onChange(option.value)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {shown.length === 0 ? (
         <p className="empty">{empty}</p>
       ) : (

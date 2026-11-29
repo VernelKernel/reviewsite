@@ -1,0 +1,2 @@
+ALTER TYPE "CompletionStatus" ADD VALUE 'DECENT_AMOUNT';
+ALTER TYPE "CompletionStatus" ADD VALUE 'NOT_PLAYED';

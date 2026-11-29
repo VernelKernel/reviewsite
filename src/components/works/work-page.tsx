@@ -6,12 +6,13 @@ import { FollowedOnWork } from "@/components/comparison/followed-on-work";
 import { FilterForm, type FilterGroup } from "@/components/works/filter-form";
 import { HeroArt } from "@/components/works/work-art";
 import { WorkNav } from "@/components/works/work-nav";
-import { WorkReading } from "@/components/works/work-reading";
+import { WorkReading, type AudienceExperience } from "@/components/works/work-reading";
 import { toReview } from "@/components/works/work-record";
 import { alignCritics, type CriticEvaluation } from "@/lib/comparison/critic-alignment";
 import { placeAudience, type PlacementEvaluation } from "@/lib/comparison/placement";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
+import { FILTER_COMPLETIONS } from "@/lib/catalog/evaluation-fields";
 import {
   audienceHref,
   completionLabel,
@@ -19,6 +20,7 @@ import {
   evaluateHref,
   workTypeLabel,
 } from "@/lib/domain/labels";
+import { splitByExperience } from "@/lib/evaluation/experience";
 import { filterEvaluations } from "@/lib/works/filter-evaluations";
 import { getWork, worksSharingCreator, type FullWork } from "@/lib/works/queries";
 import {
@@ -31,7 +33,7 @@ import {
   workArt,
 } from "@/lib/works/present";
 
-const completions = ["JUST_STARTED", "EARLY", "SUBSTANTIAL", "COMPLETED", "ENDGAME", "POST_GAME", "ABANDONED"] as const;
+const completions = FILTER_COMPLETIONS;
 function one(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
@@ -55,6 +57,7 @@ export async function WorkPage({
   const platform = platformOptions.find((item) => item.slug === one(searchParams.platform))?.slug;
   const filtered = filterEvaluations(work.evaluations, { completion, platform });
   const landscape = landscapesFor({ evaluations: filtered });
+  const gameExperience = work.workType === "GAME" ? audienceExperience(filtered, work.workType, work.slug) : undefined;
   const art = workArt(work.media);
   const year = releaseYear(work.releases);
   const developerIds = work.creators.filter((creator) => creator.role === "DEVELOPER").map((creator) => creator.creatorId);
@@ -219,6 +222,7 @@ export async function WorkPage({
             }}
             criticReviews={reviews.filter((review) => review.population === "CRITIC")}
             audienceReviews={reviews.filter((review) => review.population !== "CRITIC")}
+            experience={gameExperience}
             criticHref={criticsHref(work.workType, work.slug)}
             audienceHref={audienceHref(work.workType, work.slug)}
           >
@@ -248,6 +252,28 @@ export async function WorkPage({
       </div>
     </article>
   );
+}
+
+function audienceExperience(
+  evaluations: FullWork["evaluations"],
+  workType: WorkType,
+  slug: string,
+): AudienceExperience {
+  const audience = evaluations.filter((evaluation) => evaluation.population !== "CRITIC");
+  const reviews = audience.map((evaluation) => toReview(workType, slug, evaluation));
+  const byEvaluation = splitByExperience(audience);
+  const byReview = splitByExperience(reviews);
+  return {
+    landscapes: {
+      limited: landscapesFor({ evaluations: byEvaluation.limited }).audience,
+      substantial: landscapesFor({ evaluations: byEvaluation.substantial }).audience,
+    },
+    reviews: {
+      all: byReview.all,
+      limited: byReview.limited,
+      substantial: byReview.substantial,
+    },
+  };
 }
 
 function toPlacement(evaluation: FullWork["evaluations"][number]): PlacementEvaluation {

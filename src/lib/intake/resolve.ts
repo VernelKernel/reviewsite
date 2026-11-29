@@ -1,4 +1,5 @@
 import type { WorkType } from "@/generated/prisma/client";
+import type { Completion, PlaytimeBucket } from "../catalog/evaluation-fields";
 import { parseSteamTitleHits } from "../catalog/parse";
 import { SteamLookupError, fetchSteamSearch } from "../catalog/steam-title";
 import { prisma } from "../db/client";
@@ -15,8 +16,8 @@ type Resolvable = {
   rawGenre: string | null;
   enjoyment: "POSITIVE" | "MIXED" | "NEGATIVE";
   execution: "POSITIVE" | "MIXED" | "NEGATIVE";
-  completion: "JUST_STARTED" | "EARLY" | "SUBSTANTIAL" | "COMPLETED" | "ENDGAME" | "POST_GAME" | "ABANDONED" | "UNKNOWN";
-  playtime: "LESS_THAN_ONE_HOUR" | "ONE_TO_FIVE_HOURS" | "FIVE_TO_TEN_HOURS" | "TEN_TO_TWENTY_HOURS" | "TWENTY_TO_FIFTY_HOURS" | "FIFTY_PLUS_HOURS" | "UNKNOWN";
+  completion: Completion;
+  playtime: PlaytimeBucket;
   ownership: "OWNED" | "GIFTED" | "SUBSCRIPTION" | "BORROWED" | "REVIEW_COPY" | "FREE" | "DEMO" | "OTHER" | null;
   reviewBody: string | null;
   reviewSections: unknown;

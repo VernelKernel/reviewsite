@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
 import { PortReview } from "@/components/account/port-review";
+import { ExperiencePill } from "@/components/evaluations/experience-pill";
 import { evaluateHref, reviewHref, reviewerCompareHref, reviewerHref, workHref } from "@/lib/domain/labels";
 
 export const metadata: Metadata = {
@@ -26,6 +27,8 @@ export default async function DashboardPage() {
           select: {
             id: true,
             status: true,
+            completion: true,
+            ownership: true,
             updatedAt: true,
             work: { select: { title: true, slug: true, workType: true } },
           },
@@ -39,6 +42,8 @@ export default async function DashboardPage() {
         rawTitle: true,
         draft: true,
         workType: true,
+        completion: true,
+        ownership: true,
         updatedAt: true,
         inclusionRequested: true,
       },
@@ -62,6 +67,8 @@ export default async function DashboardPage() {
             ? reviewHref(evaluation.work.workType, evaluation.work.slug, user.profile.slug)
             : workHref(evaluation.work.workType, evaluation.work.slug),
       updatedAt: evaluation.updatedAt.getTime(),
+      completion: evaluation.completion,
+      ownership: evaluation.ownership,
       port: null,
     })),
     ...intakes.map((intake) => ({
@@ -70,6 +77,8 @@ export default async function DashboardPage() {
       state: intake.draft ? "Draft" : "Personal record",
       href: `/review/${intake.id}`,
       updatedAt: intake.updatedAt.getTime(),
+      completion: intake.completion,
+      ownership: intake.ownership,
       port: intake.draft ? null : { workType: intake.workType, requested: intake.inclusionRequested },
     })),
   ].sort((left, right) => right.updatedAt - left.updatedAt);
@@ -103,7 +112,10 @@ export default async function DashboardPage() {
                     <a className="reviewer-link" href={review.href}>
                       {review.title}
                     </a>
-                    <span className="meta">{review.state}</span>
+                    <span className="account-review-status">
+                      <ExperiencePill completion={review.completion} ownership={review.ownership} />
+                      <span className="meta">{review.state}</span>
+                    </span>
                   </header>
                   {review.port ? (
                     <PortReview intakeId={review.id} workType={review.port.workType} requested={review.port.requested} />
