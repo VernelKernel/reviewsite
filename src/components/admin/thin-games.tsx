@@ -88,9 +88,9 @@ function SubmitButton({ label }: { label: string }) {
 }
 
 function Status({ message, error }: { message: string | null; error?: string }) {
-  if (error) return <p className="lede">{error}</p>;
+  if (error) return <p className="form-error">{error}</p>;
   if (!message) return null;
-  return <p className="lede">{message}</p>;
+  return <p className="builder-status">{message}</p>;
 }
 
 function enableMessage(state: EnableState): string | null {

@@ -45,7 +45,7 @@ export default async function ReviewChartPage({ params }: { params: Promise<{ id
       <section className="personal-chart" aria-labelledby={headingId}>
         <p className="kicker">Your evaluation</p>
         <h1 id={headingId}>{intake.rawTitle}</h1>
-        {intake.draft ? <p className="lede">Saved as a draft.</p> : null}
+        {intake.draft ? <p className="meta">Saved as a draft.</p> : null}
         <div className="personal-layout">
           <div>
             <PersonalShape axes={axes} labelledBy={headingId} />

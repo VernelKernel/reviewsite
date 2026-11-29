@@ -15,7 +15,7 @@ body {
   background: var(--color-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: var(--text-meta);
   line-height: var(--leading-body);
   text-rendering: optimizeLegibility;
 }
@@ -74,8 +74,32 @@ h3 {
   letter-spacing: -0.015em;
 }
 
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
 p {
   margin: 0;
+}
+
+p,
+li,
+dt,
+dd,
+label,
+legend,
+figcaption,
+td,
+th,
+caption,
+blockquote {
+  font-size: var(--text-meta);
 }
 
 .skip-link {
@@ -187,7 +211,8 @@ p {
 .field input,
 .field select,
 .field textarea {
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--text-body);
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border-strong);
@@ -580,6 +605,7 @@ p {
 }
 
 .list-four-label {
+  font-size: var(--text-meta);
   font-weight: 560;
 }
 
@@ -993,7 +1019,7 @@ p {
 .paired-heading {
   display: block;
   text-align: center;
-  font-size: var(--text-body);
+  font-size: var(--text-meta);
   font-weight: 620;
   line-height: 1.2;
   color: var(--color-text-primary);
@@ -1546,7 +1572,7 @@ p {
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text-primary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   cursor: pointer;
 }
@@ -1811,6 +1837,7 @@ button.population-chip[aria-pressed="true"] {
   justify-content: space-between;
   gap: var(--space-3);
   color: var(--color-chart-label);
+  font-size: var(--text-meta);
   font-weight: 600;
 }
 
@@ -1822,7 +1849,7 @@ button.population-chip[aria-pressed="true"] {
 
 .shape-gap h3,
 .landscape .split h3 {
-  font-size: var(--text-body);
+  font-size: var(--text-meta);
   margin-bottom: var(--space-3);
 }
 
@@ -2803,6 +2830,7 @@ button.chip[aria-pressed="true"] {
 
 .review-platform {
   margin: 0 0 var(--space-3);
+  font-size: var(--text-meta);
 }
 
 .context-line {
@@ -2982,7 +3010,7 @@ fieldset {
 }
 
 .dimension-row select {
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   appearance: none;
   background-color: var(--color-surface);
@@ -3100,8 +3128,10 @@ fieldset {
   font-size: var(--text-micro);
 }
 
-.mattered-legend p {
+.mattered-legend p,
+.mattered-legend li {
   margin: 0;
+  font-size: var(--text-micro);
 }
 
 .mattered-legend ul {
@@ -3468,7 +3498,8 @@ html[data-compare="open"] .scroll-top {
 }
 
 .appearance-panel select {
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--text-meta);
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: var(--border-width) solid var(--color-border-strong);
@@ -3576,6 +3607,7 @@ html[data-compare="open"] .scroll-top {
 
 .home-note {
   margin: 0;
+  font-size: var(--text-meta);
 }
 
 .home-links {
@@ -3584,10 +3616,12 @@ html[data-compare="open"] .scroll-top {
   align-items: center;
   gap: var(--space-3);
   margin: 0;
+  font-size: var(--text-meta);
 }
 
 .home-links a {
   color: var(--color-accent);
+  font-size: var(--text-meta);
   font-weight: 620;
   text-decoration: none;
 }
@@ -4309,7 +4343,7 @@ body:has(.mockup-sheet) .page {
 }
 
 .evaluation-chart .radar-label {
-  font-size: 18px;
+  font-size: var(--text-meta);
 }
 
 .evaluation-stage-label {
@@ -4427,6 +4461,7 @@ body:has(.mockup-sheet) .page {
   margin: 0;
   padding: 0;
   list-style: none;
+  font-size: var(--text-meta);
 }
 
 .dimension-breakdown li {
@@ -4845,10 +4880,13 @@ body:has(.mockup-sheet) .page {
   margin-top: var(--space-4);
 }
 
-.account-section h2 {
+.account-section h2,
+.experience-list h3 {
+  font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 650;
   letter-spacing: 0.04em;
+  line-height: var(--leading-body);
 }
 
 .confirm-dialog h2 {
@@ -5358,7 +5396,7 @@ body:has(.mockup-sheet) .page {
   border-radius: 0;
   background: transparent;
   color: var(--color-text-primary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
 }
 

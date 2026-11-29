@@ -62,7 +62,7 @@ export default async function ReviewerPage({ params }: { params: Promise<{ slug:
         </p>
       ) : null}
       {bio ? (
-        <p className="lede" style={{ marginTop: "1rem" }}>
+        <p className="meta" style={{ marginTop: "1rem" }}>
           {bio}
         </p>
       ) : null}

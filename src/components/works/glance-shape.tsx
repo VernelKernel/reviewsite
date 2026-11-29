@@ -96,7 +96,6 @@ export function GlanceShape({
               className="list-four-label"
               x={at.x}
               y={at.y}
-              fontSize="16"
               textAnchor={anchor}
               dominantBaseline="middle"
             >

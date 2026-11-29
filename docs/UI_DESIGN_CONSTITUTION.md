@@ -49,11 +49,19 @@ Sizes, Core light, at a 16px root:
 | `--text-h1` | 2.5rem (40px) | Page title. The work title, the record title, the evaluation title, and ordinary `h1` elements. |
 | `--text-h2` | 1.85rem (29.6px) | Editorial section title. `h2` inside a normal page, such as Related works. |
 | `--text-h3` | 1.35rem (21.6px) | Subheading and the wordmark size. Default `h3`. |
-| `--text-body` | 1.0625rem (17px) | Form fields that inherit `font: inherit`. Not common page content. |
+| `--text-body` | 1.0625rem (17px) | Text fields, selects, and textareas only. The control sets this size itself. |
 | `--text-meta` | 0.875rem (14px) | Metadata, labels, review comments, the work synopsis, the one-line impression, fact values, navigation, buttons, chips. |
 | `--text-micro` | 0.75rem (12px) | Kickers, captions, and uppercase panel labels. |
 
 `--text-lede` does not exist. The page introduction is the class `.lede` at `1.15rem` with `--color-text-secondary`. That size is part of the shared class, not a per-page choice. Do not set a different font size on `.lede`.
+
+### Size is declared
+
+The page default is `--text-meta`. That is the backstop, not a role. A visible role sets `font-size` on its own class. It does not inherit a size from `body`, and it does not inherit a size from a wrapper.
+
+Do not set `font: inherit` on text or on a control. The `font` shorthand discards `font-size`, and the element then takes whatever size wraps it. Set `font-family: inherit` when the family should follow the theme, and set `font-size` to the role's token on the next line.
+
+`--text-body` is declared on `.search-form input` and on `.field` controls. Evaluation builder fields declare `--text-meta`. No other role uses `--text-body`.
 
 ### Roles
 
@@ -66,21 +74,25 @@ Use the class. Do not restyle the content in the page.
 | Editorial section | `h2` | `--text-h2` | primary | Related works, discover shelves, compare page sections. |
 | Panel label | `h2` inside `.evaluation-panel`, `.note-card`, `.evaluation-details`, `.evaluation-related` | `--text-micro` | muted | Uppercase, weight 650, letter-spacing 0.08em. This `h2` is a label, not a title. |
 | Column title | `.column-head h2` | `--text-h3` | primary | Critics and Audience on the overview. |
+| Landscape label | `.shape-gap h3`, `.landscape .split h3`, `.paired-heading` | `--text-meta` | primary | Enjoyment and Execution labels inside a landscape. A label, not an editorial heading. |
 | Page introduction | `.lede` | 1.15rem | secondary | Instructions under a page title: sign in, discover, compare, settings, errors. Not a work synopsis. |
 | Work synopsis | `.synopsis` | `--text-meta` | secondary | The same synopsis on the overview and on details. Overview removes the measure cap so the column can use its own width. |
 | Review impression | `.impression-line` | `--text-meta` | primary | Display font, weight 560. The one-line summation on a review card. It is not a heading. |
 | Review comment, primary reading | `.evaluation-details .prose` | `--text-meta` | primary | The written review on the evaluation page, where the comment is the subject. |
 | Review comment, supporting | `.review-list .prose`, `.excerpt-body` | `--text-meta` | muted | The same comment in the audience list and in the overview excerpt. |
 | Review section heading inside a comment | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. |
-| Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels. |
+| Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note`, `.review-platform` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels, and the reviewer biography or source note. A reviewer note is not a page introduction. |
 | Failure banner | `.form-error` | `--text-meta` | `--color-negative` | A failed save or a missing requirement. Red border, pink fill (`--color-negative-soft`), red text. |
 | Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published. This page is the evaluation.” Both add the review-experience placement sentence. |
 | Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
 | About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
 | Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
+| Experience list label | `.experience-list h3` | `--text-meta` | primary | “How much critics experienced” and the same list for the audience. A list label, not a subheading. |
+| Dialog title | `.confirm-dialog h2` | `--text-h3` | primary | The title inside a confirmation dialog. |
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
 | Fact value | `.fact-card .fact-list dd`, `.record-facts dd` | `--text-meta` | primary | Released, creators, publisher, genres, platforms. Same size as the label, primary color so the value reads as the content. |
 | Kicker | `.kicker` | `--text-micro` | muted | Uppercase, letter-spacing 0.12em. Work type, record back-link, account label. |
+| Card label | `h4`, `h5`, `h6` | `--text-meta` | primary | Critics and Audience labels on a catalog card. Not a section heading. |
 | Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
 | Chip | `.chip` | `--text-meta` | secondary | |
@@ -164,7 +176,7 @@ Do not invent a new button class for a new page.
 
 | Element | Class | Rule |
 | --- | --- | --- |
-| Text field, select, textarea | `.field` controls and `.search-form input` | Inherit body type. Evaluation builder fields step down to `--text-meta`. |
+| Text field, select, textarea | `.field` controls and `.search-form input` | Declare `--text-body`. Evaluation builder fields declare `--text-meta`. |
 | Choice chip | `.chip` | Metadata size. Current chip uses an accent border. |
 | Segmented control | `.shape-segment button` | Metadata size. The checked segment is accent. |
 | Library or personal record | `.record-path` | Plain radios in the review builder. Metadata size. Accent on the control. |
@@ -267,7 +279,8 @@ These are allowed to differ. They are not unfinished cleanup.
 | Compact card titles (1.15rem) and the home strip title (1.05rem) are below `--text-h3`. | Browse objects, not page titles. The home strip is denser than a catalog card. |
 | `.lede` is 1.15rem and is not a theme token. | It is the page-introduction class. Pages must not override it. A mood that needs its own introduction size must add `--text-lede` to every theme first. |
 | `.reviewer-link` is 1.2rem. | One shared size for the name on every review card and excerpt. It sits between body and `h3` so the name leads the card without becoming a section heading. |
-| Radar tick labels are 11px. Radar axis labels are 13px. Population-stage axis labels use `--text-meta`. | Tick and axis labels are drawn inside a fixed SVG. They are not page text. |
+| The gap arrow is `0.85em` of the score beside it. | The arrow stays in proportion with that number. It is not a text role. |
+| Radar tick labels are 11px. Overview radar axis labels are 13px. The evaluation chart, the glance labels, and population-stage axis labels use `--text-meta`. | Tick and axis labels are drawn inside a fixed SVG. They are not page text. The evaluation chart and the glance are large enough to use the normal size. |
 | Share-card and Open Graph images set their own pixel sizes. | They are exported images, not the page. |
 | Sample game lists may use denser cards than the catalog. | They are layout studies. They still consume tokens. |
 | `.btn-large` exists only for the home hero. | Wider padding on the entry actions. The label stays `--text-meta`, the same size as every other button. |

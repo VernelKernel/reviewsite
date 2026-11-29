@@ -107,7 +107,7 @@ export function ReviewLandscapeView({
 
 function ExperienceList({ title, landscape }: { title: string; landscape: ReviewLandscape }) {
   return (
-    <div className="reading-measure">
+    <div className="reading-measure experience-list">
       <h3>{title}</h3>
       <ul className="evidence-list">
         {landscape.completions.map((item) => (

@@ -4,7 +4,11 @@ These rules apply to every page, component, and message. `AGENTS.md` points here
 
 ## Content size
 
-Common content and messages use the normal size, `--text-meta`. That includes form errors, status notes, empty states, labels, and other short copy. Do not set that copy in a heading size, a display size, `.lede`, or body type. Page titles stay `h1`. Editorial section titles stay `h2`.
+Common content and messages use the normal size, `--text-meta`. That includes form errors, status notes, empty states, labels, reviewer notes, and other short copy. Do not set that copy in a heading size, a display size, `.lede`, or body type. Page titles stay `h1`. Editorial section titles stay `h2`.
+
+The page default is `--text-meta`. A role does not take its size by inheriting that default, and it does not take a size from whatever wraps it. Each role sets `font-size` on its own class. Do not set `font: inherit` on text or on a control. That shorthand throws the size away.
+
+`--text-body` belongs only to text fields, selects, and textareas. Those controls set it themselves. Evaluation builder fields set `--text-meta`. A reviewer biography or source note is `.meta`, not `.lede`.
 
 ## Buttons
 
