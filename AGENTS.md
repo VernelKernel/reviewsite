@@ -2,7 +2,7 @@
 
 ## Mandates
 
-Follow `docs/AGENT_MANDATES.md` before adding or restyling a page, component, or message. That file is the mandate for content size and for success and failure banners.
+Follow `docs/AGENT_MANDATES.md` before adding or restyling a page, component, or message. That file is the mandate for content size, for buttons, and for success and failure banners.
 
 ## Global UI guide
 

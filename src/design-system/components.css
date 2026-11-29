@@ -20,6 +20,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+button {
+  font-family: inherit;
+  font-size: var(--text-meta);
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -1264,7 +1269,7 @@ p {
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-text-secondary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   text-align: left;
   cursor: pointer;
@@ -1386,7 +1391,7 @@ p {
   appearance: none;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-sm);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   line-height: 1.2;
   padding: 0.7rem 0.95rem;
@@ -1665,8 +1670,8 @@ p {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-chart-label);
-  font: inherit;
-  font-size: var(--text-micro);
+  font-family: inherit;
+  font-size: var(--text-meta);
   font-weight: 620;
   line-height: 1.3;
   cursor: pointer;
@@ -1749,7 +1754,7 @@ p {
   border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text-primary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   font-weight: 650;
 }
@@ -1844,7 +1849,7 @@ button.population-chip[aria-pressed="true"] {
   border: 0;
   background: transparent;
   color: var(--color-experience-substantial);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   text-align: right;
   text-decoration: none;
@@ -1930,7 +1935,7 @@ button.population-chip[aria-pressed="true"] {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   cursor: pointer;
 }
@@ -2019,7 +2024,7 @@ button.population-chip[aria-pressed="true"] {
   border-right: var(--border-width) solid var(--color-border);
   background: transparent;
   color: var(--color-text-secondary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   padding: 0.4rem 0.8rem;
   cursor: pointer;
@@ -2245,7 +2250,7 @@ button.population-chip[aria-pressed="true"] {
   border: 0;
   background: transparent;
   color: var(--color-text-primary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   line-height: 1.3;
   text-align: left;
@@ -2353,7 +2358,8 @@ a.dist-tip-wrap:focus-visible {
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--text-meta);
   font-weight: inherit;
   letter-spacing: inherit;
   text-align: inherit;
@@ -2653,7 +2659,8 @@ a.dist-tip-wrap:focus-visible {
 }
 
 button.chip {
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--text-meta);
 }
 
 button.chip:active {
@@ -3788,7 +3795,6 @@ html[data-compare="open"] .scroll-top {
 .btn-large {
   min-width: 9rem;
   padding: 0.95rem 1.4rem;
-  font-size: var(--text-body);
 }
 
 .personal-layout {
@@ -5118,7 +5124,7 @@ body:has(.mockup-sheet) .page {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-secondary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   cursor: pointer;
 }
@@ -5424,7 +5430,7 @@ body:has(.mockup-sheet) .page {
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--color-text-primary);
-  font: inherit;
+  font-family: inherit;
   font-size: var(--text-meta);
   text-align: left;
   cursor: pointer;

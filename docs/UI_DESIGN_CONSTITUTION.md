@@ -81,7 +81,7 @@ Use the class. Do not restyle the content in the page.
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
 | Fact value | `.fact-card .fact-list dd`, `.record-facts dd` | `--text-meta` | primary | Released, creators, publisher, genres, platforms. Same size as the label, primary color so the value reads as the content. |
 | Kicker | `.kicker` | `--text-micro` | muted | Uppercase, letter-spacing 0.12em. Work type, record back-link, account label. |
-| Button label | `.btn` | `--text-meta` | depends on variant | See section 6. |
+| Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
 | Chip | `.chip` | `--text-meta` | secondary | |
 | Experience pill | `.experience-pill` | `--text-meta` | `--color-experience-substantial` or `--color-experience-limited` | Dashboard label only. Substantial to Completion is a blue border, light blue fill, and blue text. Limited Completion is a gold border, light yellow fill, and gold text. Not a button. |
@@ -144,15 +144,18 @@ Below 860px, multi-column layouts stack. The fact list on a record stacks to one
 
 ### Buttons
 
-Every button or button-like link uses `.btn` plus one variant.
+Every button is `--text-meta`, including a button that does not use `.btn`. A button-like link uses `.btn` plus one variant, and that link is the same size.
+
+A button must not throw away its font size. Do not set `font: inherit` on a button. The `font` shorthand discards `font-size`, and the control then adopts the page body size. Set `font-family: inherit` and keep `font-size: var(--text-meta)`.
 
 | Class | Treatment |
 | --- | --- |
+| `button` | Metadata size. The base rule. A later rule must not replace it with the page body size. |
 | `.btn` | Metadata size, `--radius-sm`, padding `0.7rem 0.95rem`, pointer, hover, active press, disabled and `aria-busy`. |
 | `.btn-primary` | Accent fill, accent-contrast text. The page's main action. |
 | `.btn-secondary` | Surface fill, strong border, primary text. Hover border becomes accent. |
 | `.btn-ghost` | No border, secondary text, tighter inline padding. |
-| `.btn-large` | Body size and wider padding. The home hero action only. |
+| `.btn-large` | Wider padding only. The home hero action. The label stays `--text-meta`. |
 | `.share-banner-action` | Still a `.btn`. Surface fill on the share banner, because that banner is already accent. |
 
 Do not invent a new button class for a new page.
@@ -267,7 +270,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | Radar tick labels are 11px. Radar axis labels are 13px. Population-stage axis labels use `--text-meta`. | Tick and axis labels are drawn inside a fixed SVG. They are not page text. |
 | Share-card and Open Graph images set their own pixel sizes. | They are exported images, not the page. |
 | Sample game lists may use denser cards than the catalog. | They are layout studies. They still consume tokens. |
-| `.btn-large` exists only for the home hero. | One larger action on the entry page. Other primary actions stay `.btn-primary`. |
+| `.btn-large` exists only for the home hero. | Wider padding on the entry actions. The label stays `--text-meta`, the same size as every other button. |
 
 ### Known leftovers
 

@@ -6,6 +6,12 @@ These rules apply to every page, component, and message. `AGENTS.md` points here
 
 Common content and messages use the normal size, `--text-meta`. That includes form errors, status notes, empty states, labels, and other short copy. Do not set that copy in a heading size, a display size, `.lede`, or body type. Page titles stay `h1`. Editorial section titles stay `h2`.
 
+## Buttons
+
+Every button is `--text-meta`. On Core that is 14px. That includes `.btn`, chips, segmented controls, filters, toggles, menu items, and any other `<button>`. A wider hero action (`.btn-large`) may use wider padding. Its label stays `--text-meta`.
+
+A button must not throw away its font size. Do not set `font: inherit` on a button. That shorthand discards `font-size` and the control then adopts the page body size, `--text-body`. Use `font-family: inherit` and keep `font-size: var(--text-meta)`. Do not leave a button to inherit the blanket page size.
+
 ## Status banners
 
 A success uses `.builder-status`. A failure uses `.form-error`. Both stay `--text-meta`.
