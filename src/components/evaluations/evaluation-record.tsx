@@ -44,7 +44,7 @@ export function EvaluationRecord({
     .map((judgment) => ({ name: judgment.dimension.name, stance: judgment.stance as StanceName, mattered: judgment.mattered }));
   const genres = [...work.genres].sort((left, right) => Number(right.isPrimary) - Number(left.isPrimary));
   const glance = glanceItems(evaluation);
-  const related = work.evaluations.filter((item) => item.id !== evaluation.id);
+  const related = work.evaluations.filter((item) => item.id !== evaluation.id).slice(0, 4);
   const body = evaluation.review?.body?.trim() ?? "";
   const card: Omit<EvaluationCardInput, "host"> = {
     title: work.title,
@@ -147,10 +147,12 @@ export function EvaluationRecord({
                 ) : null}
               </p>
             ) : null}
-            {evaluation.reviewedOn ? <p className="provenance">{formatDate(evaluation.reviewedOn)}</p> : null}
           </section>
 
+          <EvaluationShare card={card} />
+
           <section id="related" className="evaluation-related">
+            {evaluation.reviewedOn ? <p className="provenance">{formatDate(evaluation.reviewedOn)}</p> : null}
             <h2>Related reviews</h2>
             {related.length > 0 ? (
               <ul className="related-list">
@@ -167,7 +169,6 @@ export function EvaluationRecord({
 
         </div>
       </div>
-      <EvaluationShare card={card} />
     </main>
   );
 }

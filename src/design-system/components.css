@@ -4255,7 +4255,8 @@ body:has(.mockup-sheet) .page {
 
 .evaluation-cards,
 .evaluation-details,
-.evaluation-related {
+.evaluation-related,
+.evaluation-main > .share-banner {
   max-width: min(76%, 58rem);
 }
 
@@ -4286,6 +4287,10 @@ body:has(.mockup-sheet) .page {
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.evaluation-related > .provenance {
+  margin-top: 0;
 }
 
 .evaluation-stage {
@@ -5053,7 +5058,8 @@ body:has(.mockup-sheet) .page {
 
   .evaluation-cards,
   .evaluation-details,
-  .evaluation-related {
+  .evaluation-related,
+  .evaluation-main > .share-banner {
     max-width: none;
   }
 }
