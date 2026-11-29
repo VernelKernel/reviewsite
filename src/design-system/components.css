@@ -4039,7 +4039,7 @@ body:has(.mockup-sheet) .page {
 .evaluation-byline {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2) calc(var(--space-4) / 2);
   margin-top: var(--space-3);
   color: var(--color-text-secondary);
   font-size: var(--text-meta);
@@ -4047,7 +4047,7 @@ body:has(.mockup-sheet) .page {
 
 .evaluation-byline span + span::before {
   content: "·";
-  margin-right: var(--space-4);
+  margin-right: calc(var(--space-4) / 2);
   color: var(--color-text-muted);
 }
 
@@ -5734,13 +5734,13 @@ body:has(.mockup-sheet) .page {
   .builder-sticky p {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-3);
+    gap: var(--space-2) calc(var(--space-3) / 2);
     margin: 0;
   }
 
   .builder-sticky p span + span::before {
     content: "·";
-    margin-right: var(--space-3);
+    margin-right: calc(var(--space-3) / 2);
     color: var(--color-text-muted);
   }
 
