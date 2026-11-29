@@ -9,7 +9,11 @@ Source:
 - `src/components/evaluations/evaluation-record.tsx`
 - `src/components/evaluations/evaluation-nav.tsx`
 - `src/components/evaluations/evaluation-graph.tsx`
-- `src/design-system/components.css` (`.evaluation-page`, `.evaluation-hero`, `.evaluation-board`, `.evaluation-overview`)
+- `src/components/evaluations/diamond-reading.tsx`
+- `src/lib/evaluations/diamond-reading.ts`
+- `src/design-system/components.css` (`.evaluation-page`, `.evaluation-hero`, `.evaluation-board`, `.evaluation-overview`, `.diamond-reading`)
+
+The right-hand diamond card is specified in `docs/evaluation-diamond-reading.md`. This layout doc does not restate that blend.
 
 ## Width system
 
@@ -64,8 +68,8 @@ Current item comes from the hash. Empty hash means Overview.
 
 `.evaluation-overview` is `minmax(0, 1.45fr)` and `minmax(15rem, 0.8fr)`, `align-items: start`. The work overview's `.dimension-shape` uses this same ratio.
 
-- Column 1: one chart stage (`#graph`), then the "At a glance" card (platform, playtime, completion, lens, access). Glance is omitted when nothing qualifies. The stage holds two charts. Execution is on the left and plots judged work dimensions. Enjoyment is on the right and plots judged enjoyment dimensions. Each title carries that headline stance. On a single review, distance is how much that dimension mattered: the inner ring is "A little bit", the middle ring is "Quite a bit", and the outer ring is "Matters a lot". Color stays the stance. Community shapes are unchanged. A family with fewer than three judgments keeps its points and does not close a shape. A family with none says so.
-- Column 2: `.evaluation-side` spans both rows. "Execution breakdown" lists each judged work dimension and its stance. "Enjoyment breakdown" lists each judged enjoyment dimension and its stance. The side column is as tall as those panels. It does not stretch into an empty card beside the graph. Work dimensions stay off the enjoyment chart. Enjoyment dimensions stay off the execution chart.
+- Column 1: one chart stage (`#graph`), then the "At a glance" card (platform, playtime, completion, lens, access). Glance is omitted when nothing qualifies. The stage holds two charts. Execution is on the left and plots judged work dimensions. Enjoyment is on the right and plots judged enjoyment dimensions. The visible titles are "Execution Break Down" and "Enjoyment Break Down". They do not name the headline stance. On a single review, distance is how much that dimension mattered: the inner ring is "A little bit", the middle ring is "Quite a bit", and the outer ring is "Matters a lot". Color stays the stance. Community shapes are unchanged. A family with fewer than three judgments keeps its points and does not close a shape. A family with none says so.
+- Column 2: `.evaluation-side` spans both rows and holds one diamond card. The rule for that card is `docs/evaluation-diamond-reading.md`. The side column is only as tall as the card. It does not stretch into an empty card beside the graph. Work dimensions stay off the enjoyment chart. Enjoyment dimensions stay off the execution chart.
 
 ### Narrow text
 
@@ -100,5 +104,6 @@ Do not let these run the full main column. The graph is the wide object. The wri
 
 - Do not make the hero, the writing, and the share banner one shared width.
 - Do not stretch the side panels to the graph.
+- Do not put the headline stance back on the chart titles, and do not turn the side column back into dimension lists. The diamond card in `docs/evaluation-diamond-reading.md` is the side column.
 - Do not move the share banner into the rail column.
 - Do not duplicate this page per theme. Poster shape comes from `--hero-ratio`. Focus width comes from `--content-focus`.

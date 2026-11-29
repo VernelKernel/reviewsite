@@ -4047,7 +4047,8 @@ body:has(.mockup-sheet) .page {
   --emblem-scale: 0.4;
 }
 
-.nest-emblem-canvas {
+.nest-emblem-canvas,
+.diamond-pair-canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -4486,6 +4487,72 @@ body:has(.mockup-sheet) .page {
   font-family: var(--font-body);
   font-weight: 650;
   line-height: var(--leading-body);
+}
+
+.diamond-reading {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.diamond-reading-pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.diamond-reading-pair {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.diamond-reading-pair h2 {
+  justify-self: start;
+  width: 100%;
+}
+
+.diamond-pair-art {
+  width: min(100%, 7.5rem);
+  aspect-ratio: 1;
+}
+
+.diamond-reading-legend {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.diamond-reading-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.diamond-key {
+  flex: none;
+  display: block;
+}
+
+.diamond-key-solid {
+  width: 0.55rem;
+  height: 0.55rem;
+  fill: var(--color-text-primary);
+}
+
+.diamond-key-outline {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
 }
 
 .evaluation-side .dimension-breakdown {

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MatteredLegend } from "@/components/evaluations/dimension-reading";
 import { stanceLabel } from "@/lib/domain/labels";
 import { MATTERED_LABEL } from "@/lib/evaluations/mattered";
+import { breakDownTitle } from "@/lib/evaluations/diamond-reading";
 import { fieldModel, guideRings, paintField, type FieldPalette } from "@/lib/evaluations/field";
 import { axisDistance, radarPoint, type RadarAxis, type StanceName } from "@/lib/evaluations/radar";
 
@@ -54,9 +55,9 @@ function RadarField({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { axes } = field;
   const closed = axes.length >= 3;
-  const title = field.stance ? `${field.label}: ${stanceLabel[field.stance]}` : field.label;
+  const title = breakDownTitle(field.label);
   const summary = [
-    title,
+    field.stance ? `${title}. Headline ${stanceLabel[field.stance]}` : title,
     axes.length > 0
       ? axes.map((axis) => `${axis.name} ${stanceLabel[axis.stance]}${axis.mattered ? `, ${MATTERED_LABEL[axis.mattered]}` : ""}`).join(", ")
       : "No dimensions judged",

@@ -214,7 +214,11 @@ The outer diamond is execution. The inner diamond is enjoyment. A nest that is n
 
 On the sample game list, each diamond and `.list-six-nest-link` open the work page. The surrounding link is the emblem’s square plus `--space-3` on every side, and it stays inside `.list-six-nest`. The gutter does not navigate. Hover still shows the reading. The pointer is a hand on a diamond and on the surrounding link, and an arrow on the gutter. Hover and active lift the emblem. The boundary is not drawn. Keyboard focus uses the focus ring.
 
-On screen, the nest and every glance shape take the shared facet finish: a neutral white-to-black wash, and on the nest a hairline rim. The wash is illumination, clipped to pixels that are already painted, so the gutter stays clear and the stance colors stay the data. Exported images do not take the wash. The canvas shadow is neutral black through `color-mix`, because `--color-text-primary` flips in dark mode and would glow. A mark sitting on artwork (`.emblem-badge`) uses the smaller shadow. Hovering a nest diamond lifts the emblem. Hovering a glance target lifts `.shape-slot`.
+On screen, the nest, every glance shape, and the evaluation diamond card take the shared facet finish: a neutral white-to-black wash, and a hairline rim. The wash is illumination, clipped to pixels that are already painted, so the gutter stays clear and the stance colors stay the data. Exported images do not take the wash. The canvas shadow is neutral black through `color-mix`, because `--color-text-primary` flips in dark mode and would glow. A mark sitting on artwork (`.emblem-badge`) uses the smaller shadow. Hovering a nest diamond lifts the emblem. Hovering a glance target lifts `.shape-slot`.
+
+### Evaluation diamond card
+
+The published evaluation's right-hand card is not the nest. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. On that card the inner diamond is Execution and the outer diamond is Enjoyment. The nest stays the other way: outer execution, inner enjoyment. Do not unify the mapping. The card does use the nest's gutter and the shared facet finish. The colors under that finish come from the review: the headline stances on Overall Impression, and the dimension blend on Overall Break Down. It does not invent a type size. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
 
 ### Glance shape target
 

@@ -1,4 +1,4 @@
-import { DimensionReading } from "@/components/evaluations/dimension-reading";
+import { DiamondReading } from "@/components/evaluations/diamond-reading";
 import { PlacementStatus } from "@/components/evaluations/placement-status";
 import { EvaluationGraph } from "@/components/evaluations/evaluation-graph";
 import { EvaluationNav } from "@/components/evaluations/evaluation-nav";
@@ -101,8 +101,7 @@ export function EvaluationRecord({
               ]}
             />
             <div className="evaluation-side">
-              <DimensionBreakdown id="execution-breakdown" title="Execution breakdown" axes={axes} />
-              <DimensionBreakdown id="enjoyment-breakdown" title="Enjoyment breakdown" axes={enjoymentAxes} />
+              <DiamondReading execution={execution} enjoyment={enjoyment} executionAxes={axes} enjoymentAxes={enjoymentAxes} />
             </div>
             {glance.length > 0 ? (
               <section className="panel note-card glance-card" aria-labelledby="at-a-glance">
@@ -170,25 +169,6 @@ export function EvaluationRecord({
         </div>
       </div>
     </main>
-  );
-}
-
-function DimensionBreakdown({ id, title, axes }: { id: string; title: string; axes: RadarAxis[] }) {
-  return (
-    <section className="panel evaluation-panel" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      {axes.length > 0 ? (
-        <ul className="dimension-breakdown">
-          {axes.map((axis) => (
-            <li key={axis.name}>
-              <DimensionReading name={axis.name} stance={axis.stance} mattered={axis.mattered} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="meta">Dimensions not specified.</p>
-      )}
-    </section>
   );
 }
 

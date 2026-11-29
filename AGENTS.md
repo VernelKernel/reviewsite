@@ -8,6 +8,22 @@ Follow `docs/AGENT_MANDATES.md` before adding or restyling a page, component, or
 
 `docs/UI_DESIGN_CONSTITUTION.md` is the global UI guide for FRAME. Read it before adding or restyling a page, component, or message. Use the role and shared class it names. Do not invent a font size, color, or weight for one page.
 
+## Evaluation diamond reading
+
+The full brief is `docs/evaluation-diamond-reading.md`. Follow it on every published evaluation (`/games/{slug}/reviews/{reviewer}` and the movie equivalent). Do not replace this design.
+
+The left charts are titled **Execution Break Down** and **Enjoyment Break Down**. The visible title does not add Positive, Mixed, or Negative. `EvaluationGraph` owns that title, including the builder and intake previews that reuse it.
+
+The right column is one card, not two dimension lists. **Overall Impression** is the left pair: solid diamonds, only the three stance colors already used on the site (`--color-positive`, `--color-caution`, `--color-negative`). **Overall Break Down** is the right pair: each diamond blends that family's judged dimensions. The inner diamond is Execution. The outer diamond is Enjoyment. That mapping is the opposite of the nest emblem. Do not unify them.
+
+Impression diamonds are solid fills of those stance colors. The outer diamond is a frame and the inner diamond sits inside it. The gap between them is the nest gutter from `nestGeometry`, and it stays clear. A missing headline, and a breakdown family with no judgments, fills that diamond with `--color-border-strong`. That gray is empty data. It is not a stance. After the data is painted, both pairs take the nest's facet finish: `paintFacetSheen`, `paintFacetRim` on the outer edge, the hole, and the inner diamond, and the nest's resting drop shadow. The wash is illumination. It does not change the stance colors and it does not paint the gutter.
+
+Breakdown weight is mattered, not stance: Matters a lot is 3, Quite a bit is 2, A little bit is 1, and a judgment with no mattered value is 1. Positive occupies the top of the diamond, Mixed the middle, Negative the bottom, in proportion to that weight. A single stance is a solid fill. Positive beside Mixed, or Mixed beside Negative, blends across `0.08` of the height. Positive directly beside Negative is a hard edge. Do not blend green into red, do not average the breakdown into one hex, and do not store or print the blend as a score.
+
+The legend sits under both pairs. A solid diamond at `0.55rem` (the same size as `.mattered-ring`, "A little bit") reads **Inner diamond represents Execution**. An unfilled outline diamond at `0.8rem` (the same size as `.mattered-ring-middle`, "Quite a bit") reads **Outer diamond represents Enjoyment**. Both marks use `--color-text-primary`. They are keys, not stances.
+
+The red note on the design mock is not page copy. The nest, the glance shapes, the work overview, and the builder's Key impressions list do not use this card.
+
 ## FRAME review experience classification
 
 The full brief is `docs/FRAME-review-experience-classification.md`.
