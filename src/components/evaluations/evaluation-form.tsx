@@ -185,7 +185,7 @@ export function EvaluationForm({
         ) : null}
         {state.draftSaved ? (
           <p className="builder-status" id="builder-feedback" role="status">
-            Draft saved. It is listed on your account and stays off the work page until you publish.
+            Draft saved
           </p>
         ) : null}
         <section className="panel builder-section" id="basics" aria-labelledby="builder-basics">

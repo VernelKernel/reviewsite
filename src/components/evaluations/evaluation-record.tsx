@@ -56,7 +56,7 @@ export function EvaluationRecord({
 
   return (
     <main className="page shell evaluation-page">
-      {saved ? <p className="form-error">Published. This page is the evaluation.</p> : null}
+      {saved ? <p className="builder-status">Published. This page is the evaluation.</p> : null}
       <header className="evaluation-hero">
         <HeroArt art={art} className="evaluation-poster" />
         <div className="evaluation-hero-copy">

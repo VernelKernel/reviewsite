@@ -73,7 +73,9 @@ Use the class. Do not restyle the content in the page.
 | Review comment, supporting | `.review-list .prose`, `.excerpt-body` | `--text-meta` | muted | The same comment in the audience list and in the overview excerpt. |
 | Review section heading inside a comment | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. |
 | Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels. |
-| Common message | `.form-error`, `.builder-status`, `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Validation, save failures, draft-saved notes, empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
+| Failure banner | `.form-error` | `--text-meta` | `--color-negative` | A failed save or a missing requirement. Red border, pink fill (`--color-negative-soft`), red text. |
+| Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. |
+| Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
 | About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
 | Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
@@ -269,9 +271,7 @@ These are inconsistencies still in the code. Do not copy them.
 | Leftover | Where | What to do next |
 | --- | --- | --- |
 | Inline margins on `.lede` and a few forms | Discover, compare, reviewer pages, search, admin outlets, error, not-found | Move the spacing onto the page or section class. Do not keep adding inline margins. |
-| Account email on the dashboard uses `.lede` | `src/app/dashboard/page.tsx` | That string is metadata, not a page introduction. A later change should use `.meta`. |
 | Wordmark (`.brand-name`) is `1.35rem` rather than `var(--text-h3)` | Header | It matches Core `h3` today and would drift if a mood changes `h3` without a decision. |
-| About prose sets `marginTop` inline | `src/app/about/page.tsx` | The essay is body type inside `.prose`. The offset should be a class. |
 
 ## 13. Audit record
 

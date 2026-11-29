@@ -213,7 +213,7 @@ export function IntakeForm({
           ) : null}
           {state.draftSaved ? (
             <p className="builder-status" id="builder-feedback" role="status">
-              Draft saved. It is listed on your account and stays off the work page until you publish.
+              Draft saved
             </p>
           ) : null}
           <input type="hidden" name="workType" value={workType} />

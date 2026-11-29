@@ -2855,8 +2855,8 @@ fieldset {
 
 .form-error {
   background: var(--color-negative-soft);
-  color: var(--color-text-primary);
-  border: var(--border-width) solid var(--color-border);
+  color: var(--color-negative);
+  border: var(--border-width) solid var(--color-negative);
   border-radius: var(--radius-sm);
   padding: var(--space-3) var(--space-4);
   font-size: var(--text-meta);
@@ -5446,9 +5446,10 @@ body:has(.mockup-sheet) .page {
 .builder-status {
   margin: 0;
   padding: var(--space-3) var(--space-4);
-  border: var(--border-width) solid var(--color-border);
+  border: var(--border-width) solid var(--color-positive);
   border-radius: var(--radius-sm);
-  background: var(--color-surface);
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
   font-size: var(--text-meta);
 }
 
