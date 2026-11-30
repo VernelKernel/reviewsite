@@ -12,6 +12,7 @@ import {
   shapePoints,
   type ShapePoint,
 } from "@/lib/aggregation/landscape";
+import { orderPairedCharts } from "@/lib/evaluations/chart-order";
 import { glanceMaxSpan } from "@/lib/evaluations/glance-frame";
 import { criticsHref, workHref } from "@/lib/domain/labels";
 import { landscapesFor, workArt, type CardWork } from "@/lib/works/present";
@@ -99,8 +100,12 @@ export function GameListSixPanel({ work }: { work: CardWork }) {
         <hr className="list-six-rule" />
         <p className="list-six-cue">Click shapes for in-depth breakdown</p>
         <div className="list-six-shapes">
-          <CriticShape href={breakdown} label="Enjoyment" points={enjoymentPoints} sample={sample} />
-          <CriticShape href={breakdown} label="Execution" points={executionPoints} sample={sample} />
+          {orderPairedCharts([
+            { label: "Enjoyment", points: enjoymentPoints },
+            { label: "Execution", points: executionPoints },
+          ]).map((shape) => (
+            <CriticShape key={shape.label} href={breakdown} label={shape.label} points={shape.points} sample={sample} />
+          ))}
         </div>
         <div className="work-card-actions">
           <CompareButton workType={work.workType} slug={work.slug} title={work.title} />

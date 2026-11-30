@@ -6,6 +6,8 @@ import {
   breakdownReading,
   breakdownShares,
   breakDownTitle,
+  combinedDistributionFill,
+  distributionFill,
   impressionFill,
   impressionReading,
   judgmentWeight,
@@ -16,8 +18,8 @@ describe("evaluation diamond reading", () => {
   it("names the charts and the legend in the standing words", () => {
     expect(breakDownTitle("Execution")).toBe("Execution Break Down");
     expect(breakDownTitle("Enjoyment")).toBe("Enjoyment Break Down");
-    expect(DIAMOND_LEGEND.enjoyment).toBe("Inner diamond = Enjoyment");
-    expect(DIAMOND_LEGEND.execution).toBe("Outer diamond = Execution");
+    expect(DIAMOND_LEGEND.enjoyment).toBe("inner diamond — Enjoyment");
+    expect(DIAMOND_LEGEND.execution).toBe("outer diamond — Execution");
   });
 
   it("keeps the nest gutter between the inner and outer diamonds", () => {
@@ -66,6 +68,23 @@ describe("evaluation diamond reading", () => {
         { stance: "MIXED" },
       ]),
     ).toEqual({ positive: 1 / 3, mixed: 1 / 3, negative: 1 / 3 });
+  });
+
+  it("paints a population distribution as a solid stance, a blend, or empty", () => {
+    expect(distributionFill({ positive: 7, mixed: 0, negative: 0, count: 7 })).toEqual({ kind: "solid", token: "positive" });
+    expect(distributionFill({ positive: 0, mixed: 0, negative: 4, count: 4 })).toEqual({ kind: "solid", token: "negative" });
+    expect(distributionFill({ positive: 3, mixed: 1, negative: 3, count: 7 })).toEqual({
+      kind: "field",
+      weights: { positive: 3 / 7, mixed: 1 / 7, negative: 3 / 7 },
+    });
+    expect(distributionFill({ positive: 0, mixed: 0, negative: 0, count: 0 })).toEqual({ kind: "empty" });
+    expect(
+      combinedDistributionFill([
+        { positive: 2, mixed: 0, negative: 0, count: 2 },
+        { positive: 0, mixed: 0, negative: 2, count: 2 },
+      ]),
+    ).toEqual({ kind: "field", weights: { positive: 0.5, mixed: 0, negative: 0.5 } });
+    expect(combinedDistributionFill([])).toEqual({ kind: "empty" });
   });
 
   it("describes the diamonds without turning the blend into a score", () => {

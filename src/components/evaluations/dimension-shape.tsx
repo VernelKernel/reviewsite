@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CriticNestEmblem } from "@/components/evaluations/critic-nest-emblem";
 import { DistributionBar } from "@/components/evaluations/distribution-bar";
 import { ShapeShare } from "@/components/evaluations/shape-share";
+import { orderPairedCharts } from "@/lib/evaluations/chart-order";
 import {
   criticCoverage,
   distributionLabel,
@@ -143,18 +144,30 @@ function PopulationStage({
       onClick={selectable ? onToggle : undefined}
     >
       <div className="shape-charts">
-        <FamilyChart
-          title={familyTitle("Execution", landscape.execution)}
-          points={execution}
-          showPoints={vertexPoints.execution}
-          onShowPoints={(shown) => onVertexFamily("execution", shown)}
-        />
-        <FamilyChart
-          title={familyTitle("Enjoyment", landscape.enjoyment)}
-          points={enjoyment}
-          showPoints={vertexPoints.enjoyment}
-          onShowPoints={(shown) => onVertexFamily("enjoyment", shown)}
-        />
+        {orderPairedCharts([
+          {
+            label: "Execution",
+            title: familyTitle("Execution", landscape.execution),
+            points: execution,
+            shown: vertexPoints.execution,
+            family: "execution" as const,
+          },
+          {
+            label: "Enjoyment",
+            title: familyTitle("Enjoyment", landscape.enjoyment),
+            points: enjoyment,
+            shown: vertexPoints.enjoyment,
+            family: "enjoyment" as const,
+          },
+        ]).map((chart) => (
+          <FamilyChart
+            key={chart.label}
+            title={chart.title}
+            points={chart.points}
+            showPoints={chart.shown}
+            onShowPoints={(shown) => onVertexFamily(chart.family, shown)}
+          />
+        ))}
       </div>
       <div className="population-stage-foot">
         {selectable ? (

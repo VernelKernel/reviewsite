@@ -112,7 +112,7 @@ export function ShareCardEditor({
   return (
     <dialog ref={dialogRef} className="share-card-dialog" aria-labelledby={headingId} onClose={onClose}>
       <h2 id={headingId}>{heading}</h2>
-      <p className="meta">{note}</p>
+      {note ? <p className="meta">{note}</p> : null}
       {several ? (
         <div className="share-card-choice shape-segment" role="radiogroup" aria-label="Which card to save">
           {cards.map((card) => (

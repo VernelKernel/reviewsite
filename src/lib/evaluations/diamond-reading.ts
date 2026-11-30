@@ -12,8 +12,8 @@ export const BREAKDOWN_TITLE = "Overall Break Down";
 export const BREAK_DOWN_LABEL = "Break Down";
 
 export const DIAMOND_LEGEND = {
-  enjoyment: "Inner diamond = Enjoyment",
-  execution: "Outer diamond = Execution",
+  enjoyment: "inner diamond — Enjoyment",
+  execution: "outer diamond — Execution",
 } as const;
 
 export const BREAKDOWN_WEIGHT: Record<MatteredName, number> = {
@@ -92,8 +92,36 @@ export function impressionFill(stance: StanceName | null): DiamondFill {
 
 export function breakdownFill(axes: WeightedJudgment[]): DiamondFill {
   const weights = breakdownShares(axes);
-  if (!weights) return { kind: "empty" };
+  return weights ? fillFromShares(weights) : { kind: "empty" };
+}
+
+type CountedShare = { positive: number; mixed: number; negative: number; count: number };
+
+/** Headline distribution for a population share card. One stance stays solid. None is empty. */
+export function distributionFill(distribution: CountedShare): DiamondFill {
+  if (distribution.count <= 0) return { kind: "empty" };
+  return fillFromShares({
+    positive: distribution.positive / distribution.count,
+    mixed: distribution.mixed / distribution.count,
+    negative: distribution.negative / distribution.count,
+  });
+}
+
+/** Dimension distributions summed into one breakdown diamond. Each judgment counts once. */
+export function combinedDistributionFill(distributions: CountedShare[]): DiamondFill {
+  const mass: CountedShare = { positive: 0, mixed: 0, negative: 0, count: 0 };
+  for (const item of distributions) {
+    mass.positive += item.positive;
+    mass.mixed += item.mixed;
+    mass.negative += item.negative;
+    mass.count += item.count;
+  }
+  return distributionFill(mass);
+}
+
+function fillFromShares(weights: FieldShare): DiamondFill {
   const present = (["positive", "mixed", "negative"] as const).filter((token) => weights[token] > 0);
+  if (present.length === 0) return { kind: "empty" };
   if (present.length === 1) return { kind: "solid", token: present[0] };
   return { kind: "field", weights };
 }

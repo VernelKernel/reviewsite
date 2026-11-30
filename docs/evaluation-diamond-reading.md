@@ -96,8 +96,8 @@ Under both pairs, centered on the card, two lines. Text is `0.5625rem` (9px) and
 
 | Mark | Copy |
 | --- | --- |
-| Solid diamond | Inner diamond = Enjoyment |
-| Outline diamond, no fill | Outer diamond = Execution |
+| Solid diamond | inner diamond — Enjoyment |
+| Outline diamond, no fill | outer diamond — Execution |
 
 The marks match the mattered rings on the evaluation builder (`/games/{slug}/evaluate`), not a new scale:
 
@@ -136,9 +136,16 @@ A diamond is a square standing on a vertex, the same point-up diamond `radarPoin
 ## Where this does not go
 
 - The nest emblem and the glance shapes keep their own geometry and their own mapping.
-- The work overview landscape is a population chart. It does not grow this card.
+- The work overview page keeps its population charts and its gap panel. Those do not become this card.
 - The builder's Key impressions list keeps its stance meters and its dimension rows. That list is the form preview, not this card.
-- Community shapes do not read Mattered, and they do not use this blend.
+- Community radar shapes do not read Mattered.
+
+## Share images
+
+The share image opens with the cover and title, then this same pair, then the two radar charts in one stage. `renderReadingCard` paints it. A published evaluation and a population reading (critics or audience) share that frame.
+
+- One review uses `impressionFill` and `breakdownFill`, the same fills as the page. Execution is the left chart and Enjoyment is the right chart. The reviewer name stays off the image. At a glance sits under the stage. An amount completion reads with Played after it, as in Substantial Amount Played.
+- A population uses `distributionFill` for the headlines and `combinedDistributionFill` for the dimensions. Each judgment counts once. There is no mattered weight. One stance is still solid, and a family with no judgments is still the empty gray. The stage matches the work page: Enjoyment on the left, Execution on the right, the same titles, and the Show points state from the page. The chip is Critics or Audience, with the sample line.
 
 ## Do not
 

@@ -9,7 +9,7 @@ export function EvaluationShare({ card }: { card: Omit<EvaluationCardInput, "hos
       heading="Share your take"
       body="Turn this evaluation into a card, then send the image."
       dialogHeading="Your share card"
-      dialogNote="The image is ready. Download it, or send it from here."
+      dialogNote=""
       title={card.title}
       path={card.path}
       render={() => renderEvaluationCard({ ...card, host: window.location.host })}

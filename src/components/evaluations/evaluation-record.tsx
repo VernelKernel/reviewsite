@@ -49,10 +49,12 @@ export function EvaluationRecord({
   const card: Omit<EvaluationCardInput, "host"> = {
     title: work.title,
     path,
+    coverSrc: art.tall?.src ?? art.wide?.src ?? null,
     glance,
     enjoyment,
     execution,
     axes,
+    enjoymentAxes,
   };
 
   return (

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { MatteredLegend } from "@/components/evaluations/dimension-reading";
 import { stanceLabel } from "@/lib/domain/labels";
 import { MATTERED_LABEL } from "@/lib/evaluations/mattered";
+import { orderPairedCharts } from "@/lib/evaluations/chart-order";
 import { breakDownTitle } from "@/lib/evaluations/diamond-reading";
 import { fieldModel, guideRings, paintField, type FieldPalette } from "@/lib/evaluations/field";
 import { axisDistance, radarPoint, type RadarAxis, type StanceName } from "@/lib/evaluations/radar";
@@ -22,13 +23,14 @@ export type EvaluationField = {
 
 export function EvaluationGraph({ fields }: { fields: EvaluationField[] }) {
   const [active, setActive] = useState<{ field: number; index: number } | null>(null);
-  const plotted = fields.flatMap((field) => field.axes);
+  const ordered = orderPairedCharts(fields);
+  const plotted = ordered.flatMap((field) => field.axes);
   const showMattered = plotted.length > 0 && plotted.every((axis) => axis.mattered);
 
   return (
     <figure className="evaluation-stage" id="graph">
       <div className="evaluation-charts">
-        {fields.map((field, fieldIndex) => (
+        {ordered.map((field, fieldIndex) => (
           <RadarField
             key={field.label}
             field={field}

@@ -92,7 +92,7 @@ Use the class. Do not restyle the content in the page.
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
 | Fact value | `.fact-card .fact-list dd`, `.record-facts dd` | `--text-meta` | primary | Released, creators, publisher, genres, platforms. Same size as the label, primary color so the value reads as the content. |
 | Kicker | `.kicker` | `--text-micro` | muted | Uppercase, letter-spacing 0.12em. Work type, record back-link, account label. |
-| Diamond legend | `.diamond-reading-legend` | 0.5625rem (9px) | muted | The two key lines under the evaluation diamonds, centered on the card: "Inner diamond = Enjoyment" and "Outer diamond = Execution". The words start together. Not a heading. |
+| Diamond legend | `.diamond-reading-legend` | 0.5625rem (9px) | muted | The two key lines under the evaluation diamonds, centered on the card: "inner diamond — Enjoyment" and "outer diamond — Execution". The words start together. Not a heading. |
 | Card label | `h4`, `h5`, `h6` | `--text-meta` | primary | Critics and Audience labels on a catalog card. Not a section heading. |
 | Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
