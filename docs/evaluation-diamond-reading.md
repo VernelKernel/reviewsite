@@ -92,7 +92,7 @@ A family with no judgments fills that diamond with `--color-border-strong`, the 
 
 ### Legend
 
-Under both pairs, centered on the card, two lines. Text is `0.5625rem` (9px) and `--color-text-muted`. Not a heading, not uppercase. That size is the legend class. Do not restyle it on the page. The two lines of text start at the same place. The solid mark sits in the same `0.8rem` column as the outline mark, centered on it, so the two diamonds share a vertical center.
+Under both pairs, centered on the card, two lines. Text is `0.625rem` (10px) and `--color-text-muted`. Not a heading, not uppercase. That size is the legend class. Do not restyle it on the page. The two lines of text start at the same place. The solid mark sits in the same `0.8rem` column as the outline mark, centered on it, so the two diamonds share a vertical center.
 
 | Mark | Copy |
 | --- | --- |

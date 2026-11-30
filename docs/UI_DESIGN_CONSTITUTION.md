@@ -93,7 +93,7 @@ Use the class. Do not restyle the content in the page.
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
 | Fact value | `.fact-card .fact-list dd`, `.record-facts dd` | `--text-meta` | primary | Released, creators, publisher, genres, platforms. Same size as the label, primary color so the value reads as the content. |
 | Kicker | `.kicker` | `--text-micro` | muted | Uppercase, letter-spacing 0.12em. Work type, record back-link, account label. |
-| Diamond legend | `.diamond-reading-legend` | 0.5625rem (9px) | muted | The two key lines under the evaluation diamonds, centered on the card: "inner diamond — Enjoyment" and "outer diamond — Execution". The words start together. Not a heading. |
+| Diamond legend | `.diamond-reading-legend` | 0.625rem (10px) | muted | The two key lines under the evaluation diamonds, centered on the card: "inner diamond — Enjoyment" and "outer diamond — Execution". The words start together. Not a heading. |
 | Card label | `h4`, `h5`, `h6` | `--text-meta` | primary | Critics and Audience labels on a catalog card. Not a section heading. |
 | Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
@@ -220,7 +220,7 @@ On screen, the nest, every glance shape, and the evaluation diamond card take th
 
 ### Evaluation diamond card
 
-The published evaluation's intro card holds the diamonds beside the cover. The builder and intake previews reuse that same card above the charts, without its own panel, and it updates as the form changes. An unselected headline or an unjudged family stays the empty gray. They use the nest's mapping, gutter, and facet finish. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. The inner diamond is Enjoyment. The outer diamond is Execution. Do not swap them. The colors under that finish come from the review through the color field. Overall Impression is one headline stance at full share, in the field's bright green, lighter red, or gold. Overall Break Down is the dimension blend. The legend text is 0.5625rem (9px) on `.diamond-reading-legend`, centered under the pairs. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
+The published evaluation's intro card holds the diamonds beside the cover. The builder and intake previews reuse that same card above the charts, without its own panel, and it updates as the form changes. An unselected headline or an unjudged family stays the empty gray. They use the nest's mapping, gutter, and facet finish. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. The inner diamond is Enjoyment. The outer diamond is Execution. Do not swap them. The colors under that finish come from the review through the color field. Overall Impression is one headline stance at full share, in the field's bright green, lighter red, or gold. Overall Break Down is the dimension blend. The legend text is 0.625rem (10px) on `.diamond-reading-legend`, centered under the pairs. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
 
 ### Glance shape target
 
@@ -284,7 +284,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | Panel `h2` labels are micro uppercase. Editorial `h2` titles use `--text-h2`. | One is a label inside a chart panel. The other is a section of the page. |
 | Compact card titles (1.15rem) and the home strip title (1.05rem) are below `--text-h3`. | Browse objects, not page titles. The home strip is denser than a catalog card. |
 | `.lede` is 1.15rem and is not a theme token. | It is the page-introduction class. Pages must not override it. A mood that needs its own introduction size must add `--text-lede` to every theme first. |
-| The diamond legend is 0.5625rem (9px). | The two key lines under the evaluation diamonds. Smaller than `--text-micro`. Pages must not override `.diamond-reading-legend`. |
+| The diamond legend is 0.625rem (10px). | The two key lines under the evaluation diamonds. Smaller than `--text-micro`. Pages must not override `.diamond-reading-legend`. |
 | `.reviewer-link` is 1.2rem. | One shared size for the name on every review card and excerpt. It sits between body and `h3` so the name leads the card without becoming a section heading. |
 | `.review-heading` is `calc(var(--text-h3) - 2px)`. | Section titles in the written review. Two pixels under the subheading size. List comments keep the inherited comment size. |
 | The gap arrow is `0.85em` of the score beside it. | The arrow stays in proportion with that number. It is not a text role. |
