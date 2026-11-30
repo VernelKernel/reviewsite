@@ -21,7 +21,7 @@ export function ReviewProse({ body, sections = [] }: { body: string; sections?: 
           Headings
         </button>
         <button type="button" aria-checked={straight} onClick={() => setStraight(true)}>
-          Straight through
+          No Headings
         </button>
       </div>
       {straight ? (
@@ -30,7 +30,7 @@ export function ReviewProse({ body, sections = [] }: { body: string; sections?: 
         <div className="prose">
           {blocks.map((section, index) => (
             <section key={`${section.heading ?? "opening"}-${index}`}>
-              {section.heading ? <h3>{section.heading}</h3> : null}
+              {section.heading ? <h3 className="review-heading">{section.heading}</h3> : null}
               {paragraphs(section.body)}
             </section>
           ))}

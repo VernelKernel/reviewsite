@@ -80,10 +80,11 @@ Use the class. Do not restyle the content in the page.
 | Review impression | `.impression-line` | `--text-meta` | primary | Display font, weight 560. The one-line summation on a review card. It is not a heading. |
 | Review comment, primary reading | `.evaluation-details .prose` | `--text-meta` | primary | The written review on the evaluation page, where the comment is the subject. |
 | Review comment, supporting | `.review-list .prose`, `.excerpt-body` | `--text-meta` | muted | The same comment in the audience list and in the overview excerpt. |
-| Review section heading inside a comment | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. |
+| Review section heading, primary reading | `.review-heading` | `calc(var(--text-h3) - 2px)` | primary | Section titles in the written review, including the review title above them. On Core that is 19.6px, two pixels under the subheading size. |
+| Review section heading, list | `.review-list .prose h3` | inherits the comment size | inherits | Must not jump back up to `--text-h3`. The list rule wins over `.review-heading`. |
 | Metadata and labels | `.meta`, `.context-line`, `.provenance`, `.fact-list dt`, `.sample-note`, `.review-platform` | `--text-meta` | muted | Timestamps, platform, imported-from lines, fact labels, and the reviewer biography or source note. A reviewer note is not a page introduction. |
 | Failure banner | `.form-error` | `--text-meta` | `--color-negative` | A failed save or a missing requirement. Red border, pink fill (`--color-negative-soft`), red text. |
-| Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published. This page is the evaluation.” Both add the review-experience placement sentence. |
+| Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published.” Both add the review-experience placement sentence. |
 | Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
 | About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
 | Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
@@ -285,6 +286,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | `.lede` is 1.15rem and is not a theme token. | It is the page-introduction class. Pages must not override it. A mood that needs its own introduction size must add `--text-lede` to every theme first. |
 | The diamond legend is 0.5625rem (9px). | The two key lines under the evaluation diamonds. Smaller than `--text-micro`. Pages must not override `.diamond-reading-legend`. |
 | `.reviewer-link` is 1.2rem. | One shared size for the name on every review card and excerpt. It sits between body and `h3` so the name leads the card without becoming a section heading. |
+| `.review-heading` is `calc(var(--text-h3) - 2px)`. | Section titles in the written review. Two pixels under the subheading size. List comments keep the inherited comment size. |
 | The gap arrow is `0.85em` of the score beside it. | The arrow stays in proportion with that number. It is not a text role. |
 | Radar tick labels are 11px. Overview radar axis labels are 13px. The evaluation chart, the glance labels, and population-stage axis labels use `--text-meta`. | Tick and axis labels are drawn inside a fixed SVG. They are not page text. The evaluation chart and the glance are large enough to use the normal size. |
 | Share-card and Open Graph images set their own pixel sizes. | They are exported images, not the page. |

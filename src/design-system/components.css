@@ -4296,6 +4296,10 @@ body:has(.mockup-sheet) .page {
   overflow-wrap: break-word;
 }
 
+.review-heading {
+  font-size: calc(var(--text-h3) - 2px);
+}
+
 .evaluation-details > p:not(.provenance):not(.meta) {
   font-size: var(--text-meta);
 }
@@ -5997,4 +6001,10 @@ body:has(.mockup-sheet) .page {
 .review-reading {
   display: grid;
   gap: var(--space-3);
+}
+
+.review-reading > .shape-segment {
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
 }

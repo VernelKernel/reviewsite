@@ -61,7 +61,7 @@ export function EvaluationRecord({
     <main className="page shell evaluation-page">
       {saved ? (
         <PlacementStatus
-          lead="Published. This page is the evaluation."
+          lead="Published."
           completion={evaluation.completion}
           ownership={evaluation.ownership}
         />
@@ -122,7 +122,7 @@ export function EvaluationRecord({
             ) : null}
             <section id="details" className="evaluation-details">
               <h2>Details</h2>
-              {evaluation.review?.title ? <h3>{evaluation.review.title}</h3> : null}
+              {evaluation.review?.title ? <h3 className="review-heading">{evaluation.review.title}</h3> : null}
               {body ? (
                 <ReviewProse
                   body={body}
