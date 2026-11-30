@@ -14,7 +14,7 @@ The full brief is `docs/evaluation-diamond-reading.md`. Follow it on every publi
 
 The left charts are titled **Execution Break Down** and **Enjoyment Break Down**. The visible title does not add Positive, Mixed, or Negative. `EvaluationGraph` owns that title, including the builder and intake previews that reuse it.
 
-The diamonds sit in the intro card, beside the cover, not in a column next to the charts. **Overall Impression** is the left pair: each diamond is one headline stance, painted by `paintInfluenceDiamond` at full share so it stays a single field color. That color is the field standard, not the raw token: bright green, lighter red, and gold. **Overall Break Down** is the right pair: each diamond blends that family's judged dimensions through the same field. The inner diamond is Enjoyment. The outer diamond is Execution. That is the same mapping as the nest. Do not swap them.
+The diamonds sit in the intro card, beside the cover, not in a column next to the charts. The builder and intake previews show the same two pairs above the charts. They update as the form changes. A missing headline, and a breakdown family with no judgments, stays gray. **Overall Impression** is the left pair: each diamond is one headline stance, painted by `paintInfluenceDiamond` at full share so it stays a single field color. That color is the field standard, not the raw token: bright green, lighter red, and gold. **Overall Break Down** is the right pair: each diamond blends that family's judged dimensions through the same field. The inner diamond is Enjoyment. The outer diamond is Execution. That is the same mapping as the nest. Do not swap them.
 
 Impression diamonds are one stance each. The outer diamond is a frame and the inner diamond sits inside it. The gap between them is the nest gutter from `nestGeometry`, and it stays clear. A missing headline, and a breakdown family with no judgments, fills that diamond with `--color-border-strong`. That gray is empty data. It is not a stance. After the data is painted, both pairs take the nest's facet finish: `paintFacetSheen`, `paintFacetRim` on the outer edge, the hole, and the inner diamond, and the nest's resting drop shadow. The wash is illumination. It does not change the stance colors and it does not paint the gutter.
 
@@ -22,7 +22,7 @@ Breakdown weight is mattered, not stance: Matters a lot is 3, Quite a bit is 2, 
 
 The legend sits under both pairs, centered on the card. A solid diamond at `0.55rem` (the same size as `.mattered-ring`, "A little bit") reads **inner diamond — Enjoyment**. An unfilled outline diamond at `0.8rem` (the same size as `.mattered-ring-middle`, "Quite a bit") reads **outer diamond — Execution**. Both marks share one center line, and the two lines of text start at the same place. The lines are `0.5625rem` (9px) and `--color-text-muted`. Both marks use `--color-text-primary`. They are keys, not stances.
 
-The red note on the design mock is not page copy. The nest, the glance shapes, the work overview, and the builder's Key impressions list do not use this card.
+The red note on the design mock is not page copy. The nest, the glance shapes, and the work overview do not use this card. The builder and intake previews do not list Key impressions.
 
 ## FRAME review experience classification
 
