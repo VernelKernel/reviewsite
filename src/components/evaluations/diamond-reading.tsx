@@ -29,15 +29,15 @@ export function DiamondReading({
           titleId="overall-impression"
           title={IMPRESSION_TITLE}
           reading={impressionReading(execution, enjoyment)}
-          outer={impressionFill(enjoyment)}
-          inner={impressionFill(execution)}
+          outer={impressionFill(execution)}
+          inner={impressionFill(enjoyment)}
         />
         <DiamondPair
           titleId="overall-breakdown"
           title={BREAKDOWN_TITLE}
           reading={breakdownReading(executionAxes, enjoymentAxes)}
-          outer={breakdownFill(enjoymentAxes)}
-          inner={breakdownFill(executionAxes)}
+          outer={breakdownFill(executionAxes)}
+          inner={breakdownFill(enjoymentAxes)}
         />
       </div>
       <ul className="diamond-reading-legend">
@@ -45,13 +45,13 @@ export function DiamondReading({
           <svg className="diamond-key diamond-key-solid" viewBox="0 0 12 12" aria-hidden="true">
             <polygon points="6,0.6 11.4,6 6,11.4 0.6,6" />
           </svg>
-          {DIAMOND_LEGEND.execution}
+          {DIAMOND_LEGEND.enjoyment}
         </li>
         <li>
           <svg className="diamond-key diamond-key-outline" viewBox="0 0 12 12" aria-hidden="true">
             <polygon points="6,1.35 10.65,6 6,10.65 1.35,6" />
           </svg>
-          {DIAMOND_LEGEND.enjoyment}
+          {DIAMOND_LEGEND.execution}
         </li>
       </ul>
     </section>

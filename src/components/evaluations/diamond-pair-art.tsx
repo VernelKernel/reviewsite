@@ -49,5 +49,5 @@ export function DiamondPairArt({ outer, inner }: { outer: DiamondFill; inner: Di
 function fillKey(fill: DiamondFill): string {
   if (fill.kind === "empty") return "empty";
   if (fill.kind === "solid") return `solid:${fill.token}`;
-  return `blend:${fill.stops.map((stop) => `${stop.offset}:${stop.token}`).join(",")}`;
+  return `field:${fill.weights.positive},${fill.weights.mixed},${fill.weights.negative}`;
 }

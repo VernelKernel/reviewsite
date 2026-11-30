@@ -45,8 +45,8 @@ The card holds two pairs side by side, then one legend. It is only as tall as it
 
 | Pair | Visible heading | Outer diamond | Inner diamond |
 | --- | --- | --- | --- |
-| Left | Overall Impression | Enjoyment headline, solid | Execution headline, solid |
-| Right | Overall Break Down | Enjoyment dimensions, blended | Execution dimensions, blended |
+| Left | Overall Impression | Execution headline, solid | Enjoyment headline, solid |
+| Right | Overall Break Down | Execution dimensions, blended | Enjoyment dimensions, blended |
 
 Headings use the existing panel label: `.evaluation-panel h2`, micro size, muted, uppercase tracking. The source strings are "Overall Impression" and "Overall Break Down".
 
@@ -54,24 +54,16 @@ Headings use the existing panel label: `.evaluation-panel h2`, micro size, muted
 
 On this card:
 
-- The inner diamond is Execution.
-- The outer diamond is Enjoyment.
+- The inner diamond is Enjoyment.
+- The outer diamond is Execution.
 
-That mapping is the opposite of the nest emblem. The nest stays outer execution, inner enjoyment. Do not "correct" either one to match the other. `docs/UI_DESIGN_CONSTITUTION.md` records the split.
+That is the same mapping as the nest emblem. Do not swap them. `docs/UI_DESIGN_CONSTITUTION.md` records it.
 
 Both pairs use it. The legend is written once and applies to both.
 
 ### Impression fills
 
-A headline is one of the three stances the rest of the site already uses. The diamond is a solid fill of that token:
-
-| Stance | Token | Core light |
-| --- | --- | --- |
-| Positive | `--color-positive` | `#1F7A4D` |
-| Mixed | `--color-caution` | `#9A6700` |
-| Negative | `--color-negative` | `#B42318` |
-
-No second color, and no mix with the dimensions. A missing headline fills that diamond with `--color-border-strong`, the neutral gray. It is not a guessed stance. Do not use `--color-divided`. That yellow is for a population with no majority.
+A headline is one stance. The diamond is that stance at full share through `paintInfluenceDiamond`, the same field as the breakdown and the nest. The field's own color standard is what shows: bright green for Positive, a lighter red for Negative, and gold for Mixed. Do not paint the raw token hex. A headline does not mix in the dimensions. A missing headline fills that diamond with `--color-border-strong`, the neutral gray. It is not a guessed stance. Do not use `--color-divided`. That yellow is for a population with no majority.
 
 The outer diamond is a frame. The inner diamond sits inside it. The band between them is the nest gutter, and it stays clear so the card surface shows through. Do not fill that gap with the outer color.
 
@@ -90,17 +82,9 @@ Weight is how much that dimension mattered. Stance is the color. Do not turn sta
 
 The fallback weight is equal participation. Do not invent a mattered level for a judgment that has none.
 
-The fill runs from the top vertex to the bottom vertex:
+Those weights become shares of the diamond. The paint is `paintInfluenceDiamond`, the same field the nest uses. Positive gathers toward the top, Mixed through the middle, Negative toward the bottom tip. The field blends in the site's color space, so a review that holds more than one stance shows regions of those colors instead of a flat stripe. A stance with no weight is absent. It does not leave a gap and it does not keep a sliver. One stance only stays that solid color, so agreement with the impression pair still reads as the same solid.
 
-1. Sum the weight of each stance.
-2. Positive takes the top band, Mixed the middle, Negative the bottom.
-3. A band's height is that stance's share of the total weight.
-4. A stance with no weight is left out. It does not leave a gap and it does not keep a sliver.
-5. One stance only: the diamond is that solid color. Agreement with the impression pair then reads as the same solid.
-6. Positive beside Mixed, or Mixed beside Negative: blend across `0.08` of the diamond height (`BREAKDOWN_BLEND`), half of that on each side of the boundary, and never more than half of either band.
-7. Positive directly beside Negative, because Mixed has no weight: a hard edge. Do not blend green into red. That pass goes brown, and it would invent a Mixed reading.
-
-Colors are the same three tokens as the impression pair. Other moods and dark mode supply the token values. Do not hard-code a hex in the component. Do not store the blend. Do not print the blend as a percentage or a score.
+Colors are the same three tokens as the impression pair. Other moods and dark mode supply the token values. Do not hard-code a hex in the component. Do not store the blend. Do not print the blend as a percentage or a score. Do not invent a Mixed judgment when the dimensions did not include one. The field only receives the stances those dimensions actually hold.
 
 ### Empty breakdown
 
@@ -112,8 +96,8 @@ Under both pairs, left aligned, two lines. Text is `--text-meta` and `--color-te
 
 | Mark | Copy |
 | --- | --- |
-| Solid diamond | Inner diamond represents Execution |
-| Outline diamond, no fill | Outer diamond represents Enjoyment |
+| Solid diamond | Inner diamond represents Enjoyment |
+| Outline diamond, no fill | Outer diamond represents Execution |
 
 The marks match the mattered rings on the evaluation builder (`/games/{slug}/evaluate`), not a new scale:
 
@@ -129,8 +113,8 @@ The marks are squares in a diamond orientation (point up), the same orientation 
 
 The pictures are `aria-hidden`. A screen-reader line on each pair states the data the color cannot:
 
-- Impression: "Overall Impression. Inner diamond, Execution, {Positive, Mixed, Negative, or not selected}. Outer diamond, Enjoyment, {stance}."
-- Break down: "Overall Break Down. Inner diamond, Execution, {each judged dimension, its stance, and its mattered label, or no dimensions judged}. Outer diamond, Enjoyment, {the same}."
+- Impression: "Overall Impression. Inner diamond, Enjoyment, {Positive, Mixed, Negative, or not selected}. Outer diamond, Execution, {stance}."
+- Break down: "Overall Break Down. Inner diamond, Enjoyment, {each judged dimension, its stance, and its mattered label, or no dimensions judged}. Outer diamond, Execution, {the same}."
 
 List the judgments. Do not describe the gradient as a percentage.
 
@@ -138,8 +122,8 @@ List the judgments. Do not describe the gradient as a percentage.
 
 Both pairs are painted the way the nest is painted.
 
-- Geometry comes from `nestGeometry` through `readingFrame`. The outer radius, the frame, the hole, and the gutter are the nest's. The inner diamond is Execution and the outer frame is Enjoyment. That mapping stays the opposite of the nest.
-- Each layer is filled from this card's data. A solid stance is one token. A breakdown blend runs from that layer's own top vertex to its own bottom vertex, so the inner diamond shows its whole blend and the outer frame shows its own.
+- Geometry comes from `nestGeometry` through `readingFrame`. The outer radius, the frame, the hole, and the gutter are the nest's. The inner diamond is Enjoyment and the outer frame is Execution, the same mapping as the nest.
+- Each layer is filled from this card's data through `paintInfluenceDiamond`. A headline is one stance at full share, so the diamond stays a single field color: bright green, lighter red, or gold. A breakdown with more than one stance uses that family's judged dimensions only: enjoyment in the inner diamond, execution in the outer frame.
 - After the data is painted, `paintFacetSheen` lays the shared white-to-black wash, and `paintFacetRim` traces the outer edge, the hole, and the inner diamond. The wash uses `source-atop`, so it lights only pixels that already have data. The gutter stays clear. White and black in that wash are illumination, not stance colors.
 - The canvas uses the nest's resting shadow: `drop-shadow(0 8px 12px color-mix(in srgb, black 18%, transparent))` on `.diamond-pair-canvas`, the same declaration as `.nest-emblem-canvas`. These diamonds are not controls, so they do not lift on hover.
 
@@ -160,10 +144,10 @@ A diamond is a square standing on a vertex, the same point-up diamond `radarPoin
 
 - Do not put Positive, Mixed, or Negative back on the visible chart titles.
 - Do not restore the right-hand dimension lists on the published evaluation.
-- Do not swap this card's inner and outer mapping to match the nest.
+- Do not swap the mapping. The inner diamond is Enjoyment. The outer diamond is Execution.
 - Do not fill the gutter, and do not replace the facet wash with a flat color.
-- Do not average a breakdown into one mixed hex. Each present stance stays visible in proportion to its weight.
-- Do not blend Positive directly into Negative.
+- Do not average a breakdown into one mixed hex. Each present stance stays visible through the influence field.
+- Do not paint the breakdown as a flat stripe. Use `paintInfluenceDiamond`.
 - Do not hard-code theme colors, and do not branch the component on mood.
 - Do not store a blend, a band height, or a diamond score.
 - Do not add a caption that explains the difference between the two pairs.

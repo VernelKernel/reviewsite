@@ -12,12 +12,9 @@ export const BREAKDOWN_TITLE = "Overall Break Down";
 export const BREAK_DOWN_LABEL = "Break Down";
 
 export const DIAMOND_LEGEND = {
-  execution: "Inner diamond represents Execution",
-  enjoyment: "Outer diamond represents Enjoyment",
+  enjoyment: "Inner diamond represents Enjoyment",
+  execution: "Outer diamond represents Execution",
 } as const;
-
-/** Share of the diamond height used to blend two neighboring stances. */
-export const BREAKDOWN_BLEND = 0.08;
 
 export const BREAKDOWN_WEIGHT: Record<MatteredName, number> = {
   A_LITTLE: 1,
@@ -28,8 +25,6 @@ export const BREAKDOWN_WEIGHT: Record<MatteredName, number> = {
 /** Older judgments have no mattered value. They participate equally. */
 export const MISSING_MATTERED_WEIGHT = 1;
 
-const STANCE_ORDER = ["POSITIVE", "MIXED", "NEGATIVE"] as const;
-
 const TOKEN: Record<StanceName, StanceToken> = {
   POSITIVE: "positive",
   MIXED: "mixed",
@@ -38,17 +33,19 @@ const TOKEN: Record<StanceName, StanceToken> = {
 
 export type StanceToken = "positive" | "mixed" | "negative";
 
-export type BlendStop = {
-  offset: number;
-  token: StanceToken;
+/** Share of a breakdown diamond. Sums to 1. Zero means that stance is absent. */
+export type FieldShare = {
+  positive: number;
+  mixed: number;
+  negative: number;
 };
 
 export type DiamondFill =
   | { kind: "solid"; token: StanceToken }
-  | { kind: "blend"; stops: BlendStop[] }
+  | { kind: "field"; weights: FieldShare }
   | { kind: "empty" };
 
-/** Center-to-vertex frame. The gutter matches the nest. The mapping does not. */
+/** Center-to-vertex frame. The gutter matches the nest. Inner is Enjoyment. Outer is Execution. */
 export type ReadingFrame = {
   cx: number;
   cy: number;
@@ -94,66 +91,32 @@ export function impressionFill(stance: StanceName | null): DiamondFill {
 }
 
 export function breakdownFill(axes: WeightedJudgment[]): DiamondFill {
-  const stops = breakdownStops(axes);
-  if (!stops) return { kind: "empty" };
-  const token = stops[0].token;
-  if (stops.every((stop) => stop.token === token)) return { kind: "solid", token };
-  return { kind: "blend", stops };
+  const weights = breakdownShares(axes);
+  if (!weights) return { kind: "empty" };
+  const present = (["positive", "mixed", "negative"] as const).filter((token) => weights[token] > 0);
+  if (present.length === 1) return { kind: "solid", token: present[0] };
+  return { kind: "field", weights };
 }
 
-export function breakdownStops(axes: WeightedJudgment[]): BlendStop[] | null {
-  const mass: Record<StanceName, number> = { POSITIVE: 0, MIXED: 0, NEGATIVE: 0 };
-  for (const axis of axes) mass[axis.stance] += judgmentWeight(axis.mattered);
-  const total = mass.POSITIVE + mass.MIXED + mass.NEGATIVE;
+/** Mattered weights of the judged dimensions, normalized. Unjudged dimensions are absent. */
+export function breakdownShares(axes: WeightedJudgment[]): FieldShare | null {
+  const mass: FieldShare = { positive: 0, mixed: 0, negative: 0 };
+  for (const axis of axes) mass[TOKEN[axis.stance]] += judgmentWeight(axis.mattered);
+  const total = mass.positive + mass.mixed + mass.negative;
   if (total <= 0) return null;
-
-  const bands = STANCE_ORDER.filter((stance) => mass[stance] > 0).map((stance) => ({
-    token: TOKEN[stance],
-    share: mass[stance] / total,
-  }));
-
-  if (bands.length === 1) {
-    return [
-      { offset: 0, token: bands[0].token },
-      { offset: 1, token: bands[0].token },
-    ];
-  }
-
-  const placed: { token: StanceToken; start: number; end: number }[] = [];
-  let cursor = 0;
-  for (const band of bands) {
-    const start = cursor;
-    cursor += band.share;
-    placed.push({ token: band.token, start, end: cursor });
-  }
-
-  const stops: BlendStop[] = [{ offset: 0, token: placed[0].token }];
-  for (let index = 0; index < placed.length - 1; index += 1) {
-    const band = placed[index];
-    const next = placed[index + 1];
-    const neighbors = Math.abs(tokenIndex(band.token) - tokenIndex(next.token)) === 1;
-    const half = neighbors
-      ? Math.min(BREAKDOWN_BLEND / 2, (band.end - band.start) / 2, (next.end - next.start) / 2)
-      : 0;
-    stops.push({ offset: roundOffset(band.end - half), token: band.token });
-    stops.push({ offset: roundOffset(band.end + half), token: next.token });
-  }
-  stops.push({ offset: 1, token: placed[placed.length - 1].token });
-
-  for (let index = 1; index < stops.length; index += 1) {
-    if (stops[index].offset < stops[index - 1].offset) stops[index].offset = stops[index - 1].offset;
-  }
-  stops[0].offset = 0;
-  stops[stops.length - 1].offset = 1;
-  return stops;
+  return {
+    positive: mass.positive / total,
+    mixed: mass.mixed / total,
+    negative: mass.negative / total,
+  };
 }
 
 export function impressionReading(execution: StanceName | null, enjoyment: StanceName | null): string {
-  return `Overall Impression. Inner diamond, Execution, ${namedStance(execution)}. Outer diamond, Enjoyment, ${namedStance(enjoyment)}.`;
+  return `Overall Impression. Inner diamond, Enjoyment, ${namedStance(enjoyment)}. Outer diamond, Execution, ${namedStance(execution)}.`;
 }
 
 export function breakdownReading(executionAxes: NamedJudgment[], enjoymentAxes: NamedJudgment[]): string {
-  return `Overall Break Down. Inner diamond, Execution, ${axisPhrase(executionAxes)}. Outer diamond, Enjoyment, ${axisPhrase(enjoymentAxes)}.`;
+  return `Overall Break Down. Inner diamond, Enjoyment, ${axisPhrase(enjoymentAxes)}. Outer diamond, Execution, ${axisPhrase(executionAxes)}.`;
 }
 
 function namedStance(stance: StanceName | null): string {
@@ -170,10 +133,3 @@ function axisPhrase(axes: NamedJudgment[]): string {
     .join("; ");
 }
 
-function tokenIndex(token: StanceToken): number {
-  return (["positive", "mixed", "negative"] as const).indexOf(token);
-}
-
-function roundOffset(value: number): number {
-  return Math.round(value * 10000) / 10000;
-}

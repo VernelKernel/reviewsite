@@ -1,4 +1,5 @@
 import { paintFacetRim, paintFacetSheen } from "@/lib/evaluations/facet-depth";
+import { paintInfluenceDiamond } from "@/lib/evaluations/influence-field";
 import type { DiamondFill, ReadingFrame } from "@/lib/evaluations/diamond-reading";
 import { radarPoint } from "@/lib/evaluations/radar";
 
@@ -46,26 +47,26 @@ function paintLayer(
 ) {
   const radius = layer === "ring" ? frame.outerRadius : frame.innerRadius;
   if (radius < 2) return;
-  ctx.save();
-  if (layer === "ring") clipRing(ctx, frame);
-  else clipDiamond(ctx, frame.cx, frame.cy, frame.innerRadius);
-  ctx.fillStyle =
-    fill.kind === "empty" ? palette.empty : fill.kind === "solid" ? palette[fill.token] : blend(ctx, frame, radius, fill, palette);
-  ctx.fillRect(frame.cx - frame.outerRadius, frame.cy - frame.outerRadius, frame.outerRadius * 2, frame.outerRadius * 2);
-  ctx.restore();
+  if (fill.kind === "empty") {
+    ctx.save();
+    if (layer === "ring") clipRing(ctx, frame);
+    else clipDiamond(ctx, frame.cx, frame.cy, frame.innerRadius);
+    ctx.fillStyle = palette.empty;
+    ctx.fillRect(frame.cx - frame.outerRadius, frame.cy - frame.outerRadius, frame.outerRadius * 2, frame.outerRadius * 2);
+    ctx.restore();
+    return;
+  }
+  const hole = layer === "ring" && frame.outerRadius > 0 ? frame.holeRadius / frame.outerRadius : 0;
+  const weights = fill.kind === "field" ? fill.weights : STANCE_SHARE[fill.token];
+  paintInfluenceDiamond(ctx, frame.cx, frame.cy, radius, weights, palette, hole);
 }
 
-function blend(
-  ctx: CanvasRenderingContext2D,
-  frame: ReadingFrame,
-  radius: number,
-  fill: Extract<DiamondFill, { kind: "blend" }>,
-  palette: ReadingPalette,
-) {
-  const gradient = ctx.createLinearGradient(frame.cx, frame.cy - radius, frame.cx, frame.cy + radius);
-  for (const stop of fill.stops) gradient.addColorStop(stop.offset, palette[stop.token]);
-  return gradient;
-}
+/** One stance at full share. The field lifts it to its bright green, lighter red, or gold. */
+const STANCE_SHARE = {
+  positive: { positive: 1, mixed: 0, negative: 0 },
+  mixed: { positive: 0, mixed: 1, negative: 0 },
+  negative: { positive: 0, mixed: 0, negative: 1 },
+} as const;
 
 function clipRing(ctx: CanvasRenderingContext2D, frame: ReadingFrame) {
   ctx.beginPath();
