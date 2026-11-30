@@ -99,6 +99,7 @@ Use the class. Do not restyle the content in the page.
 | Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
 | Chip | `.chip` | `--text-meta` | secondary | |
 | Experience pill | `.experience-pill` | `--text-meta` | `--color-experience-substantial` or `--color-experience-limited` | Dashboard label only. Substantial to Completion is a blue border, light blue fill, and blue text. Limited Completion is a gold border, light yellow fill, and gold text. Not a button. |
+| Publication state | `.state-pill` | `--text-meta` | `--color-experience-substantial` or `--color-positive` | Draft and Published, wherever a review's state is named. `.state-pill-draft` is a blue border, light blue fill (`--color-experience-substantial-soft`), and blue text. `.state-pill-published` is a green border, light green fill (`--color-positive-soft`), and green text. Same shape as `.experience-pill`. A label, not a button. Any other state stays `.meta`. |
 | Compact card title | `.work-card h2`, `.work-card h3`, `.compare-column-body h2` | 1.15rem | primary | Dense catalog and compare cards. Not the page title. |
 | Home strip title | `.home-review-body h3` | 1.05rem | primary | Denser than a catalog card. Intentional. |
 | Reviewer name on a card | `.reviewer-link` | 1.2rem | primary | Display font. Same class on the overview excerpt and the audience card. |
@@ -120,11 +121,11 @@ Tokens are semantic. Core light is listed. Dark mode and other moods replace the
 | `--color-border` | `#D9DCE0` | Hairline dividers and card edges. |
 | `--color-border-strong` | `#B7BCC3` | Fact rule, field borders, secondary button borders. |
 | `--color-accent` | `#3157D5` | Interaction: primary button, current tab mark, focus, link hover. |
-| `--color-positive` | `#1F7A4D` | A positive stance. |
+| `--color-positive` | `#1F7A4D` | A positive stance. Also the Published pill and the success banner: border and text. |
 | `--color-caution` | `#9A6700` | A mixed stance. |
 | `--color-negative` | `#B42318` | A negative stance. |
 | `--color-divided` | `#FFF200` | A reading with no majority. Same yellow in every mood. |
-| `--color-experience-substantial` | `#2F5BD0` | Substantial-to-completion pill text and border, and the Audience overall toggle. |
+| `--color-experience-substantial` | `#2F5BD0` | Substantial-to-completion pill text and border, the Audience overall toggle, and the Draft pill. |
 | `--color-experience-substantial-soft` | `#E7EEFB` | Substantial-to-completion pill fill. |
 | `--color-experience-limited` | `#8A6A12` | Limited-completion pill text and border. |
 | `--color-experience-limited-soft` | `#FBF6DE` | Limited-completion pill fill. |
@@ -180,6 +181,7 @@ Do not invent a new button class for a new page.
 | --- | --- | --- |
 | Text field, select, textarea | `.field` controls and `.search-form input` | Declare `--text-body`. Evaluation builder fields declare `--text-meta`. |
 | Choice chip | `.chip` | Metadata size. Current chip uses an accent border. |
+| Publication state | `.state-pill` | Draft and Published labels. Metadata size, full radius, same padding as `.experience-pill`. Not a button. |
 | Segmented control | `.shape-segment button` | Metadata size. The checked segment is accent. |
 | Library or personal record | `.record-path` | Plain radios in the review builder. Metadata size. Accent on the control. |
 | Library request | `.record-request` | The same treatment, as a checkbox under the personal-record fields. |

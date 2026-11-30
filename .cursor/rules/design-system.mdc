@@ -42,4 +42,4 @@ These are themes, not separate applications.
 20. The default mood is `core`, overridable with `NEXT_PUBLIC_DEFAULT_MOOD`.
 21. `docs/UI_DESIGN_CONSTITUTION.md` is the authority for which token and which shared class a piece of content uses. Read it before adding or restyling a page.
 22. Equivalent content uses the shared class for that role. Do not override its font size, color, or weight on one page.
-23. A work synopsis is `.synopsis`. A page introduction is `.lede`. A one-line review impression is `.impression-line`. A review comment uses `.prose` at `--text-meta`. Buttons use `.btn` and a variant.
+23. A work synopsis is `.synopsis`. A page introduction is `.lede`. A one-line review impression is `.impression-line`. A review comment uses `.prose` at `--text-meta`. Buttons use `.btn` and a variant. A Draft or Published state is `.state-pill` with `.state-pill-draft` or `.state-pill-published`.

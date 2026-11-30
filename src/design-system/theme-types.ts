@@ -23,6 +23,7 @@ export type ColorTokens = {
   accentActive: string;
   accentContrast: string;
   focusRing: string;
+  /** A positive stance. Also the Published pill and the success banner. */
   positive: string;
   caution: string;
   negative: string;
@@ -31,7 +32,7 @@ export type ColorTokens = {
   positiveSoft: string;
   cautionSoft: string;
   negativeSoft: string;
-  /** Substantial-to-completion pill and the Audience overall toggle. */
+  /** Substantial-to-completion pill, the Audience overall toggle, and the Draft pill. */
   experienceSubstantial: string;
   experienceSubstantialSoft: string;
   /** Limited-completion pill. */

@@ -1893,7 +1893,8 @@ button.population-chip[aria-pressed="true"] {
   outline-offset: 2px;
 }
 
-.experience-pill {
+.experience-pill,
+.state-pill {
   display: inline-block;
   border: var(--border-width) solid transparent;
   border-radius: 999px;
@@ -1913,6 +1914,18 @@ button.population-chip[aria-pressed="true"] {
   border-color: var(--color-experience-limited);
   background: var(--color-experience-limited-soft);
   color: var(--color-experience-limited);
+}
+
+.state-pill-draft {
+  border-color: var(--color-experience-substantial);
+  background: var(--color-experience-substantial-soft);
+  color: var(--color-experience-substantial);
+}
+
+.state-pill-published {
+  border-color: var(--color-positive);
+  background: var(--color-positive-soft);
+  color: var(--color-positive);
 }
 
 .account-review-status {
@@ -4989,6 +5002,7 @@ body:has(.mockup-sheet) .page {
 }
 
 .account-review header {
+  align-items: center;
   margin-bottom: 0;
 }
 

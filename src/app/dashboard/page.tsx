@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
 import { PortReview } from "@/components/account/port-review";
+import { PublicationState } from "@/components/account/publication-state";
 import { ExperiencePill } from "@/components/evaluations/experience-pill";
 import { evaluateHref, reviewHref, reviewerCompareHref, reviewerHref, workHref } from "@/lib/domain/labels";
 
@@ -114,7 +115,7 @@ export default async function DashboardPage() {
                     </a>
                     <span className="account-review-status">
                       <ExperiencePill completion={review.completion} ownership={review.ownership} />
-                      <span className="meta">{review.state}</span>
+                      <PublicationState state={review.state} />
                     </span>
                   </header>
                   {review.port ? (

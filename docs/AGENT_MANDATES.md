@@ -28,3 +28,18 @@ A success uses `.builder-status`. A failure uses `.form-error`. Both stay `--tex
 On Core light, success is a green border, a light green fill, and green text. Failure is a red border, a pink fill, and red text. Other moods supply the same tokens. Do not hard-code a green or a red.
 
 The note after a draft saves says **Draft saved**. The note after a review is published says **Published.** Both also include the placement sentence from the review experience classification: the review will appear under **Limited Reviews** or **Substantial to Completion Reviews**. That sentence is the only listing detail these banners may add. Do not add when the review appears on the work page. A review whose completion is **Not Played**, and whose access is not Demo, has no placement sentence.
+
+## Publication state
+
+Draft and Published are pills wherever they name a review's state. Use `.state-pill` and one tone. The pill is a label, not a control. It is `--text-meta`, with the same shape as `.experience-pill`: a full radius, `0.1rem 0.65rem` padding, and no pointer.
+
+| State | Class | Border | Fill | Text |
+| --- | --- | --- | --- | --- |
+| Draft | `.state-pill-draft` | `--color-experience-substantial` | `--color-experience-substantial-soft` | `--color-experience-substantial` |
+| Published | `.state-pill-published` | `--color-positive` | `--color-positive-soft` | `--color-positive` |
+
+On Core light, Draft is a blue border, a light blue fill, and blue text. Published is a green border, a light green fill, and green text. Other moods supply the same tokens. Do not hard-code a blue or a green. The word is always visible, so the color is not the only signal. Published uses the success green. That green still means a positive stance everywhere else, and it is never a brand color.
+
+A state that is not Draft or Published stays ordinary metadata. Personal record is one of those. The words on the pills stay **Draft** and **Published**.
+
+The notes **Draft saved** and **Published.** stay success banners. They are sentences, not these pills.
