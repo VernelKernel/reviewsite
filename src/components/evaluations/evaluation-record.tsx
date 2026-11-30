@@ -64,35 +64,39 @@ export function EvaluationRecord({
           ownership={evaluation.ownership}
         />
       ) : null}
-      <header className="evaluation-hero">
-        <HeroArt art={art} className="evaluation-poster" />
-        <div className="evaluation-hero-copy">
-          <p className="kicker">{workTypeLabel[work.workType]} review</p>
-          <h1>
-            <a href={workHref(work.workType, work.slug)}>{work.title}</a>
-          </h1>
-          <p className="evaluation-reviewer">
-            <a href={reviewerHref(evaluation.reviewer.slug)}>{evaluation.reviewer.displayName}</a>
-          </p>
-        </div>
-        {genres.length > 0 ? (
-          <aside className="impression-card">
-            <ul className="impression-genres">
-              {genres.map((item) => (
-                <li key={item.genre.id}>
-                  <a className="chip" href={`/discover?genre=${item.genre.slug}`}>
-                    {item.genre.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        ) : null}
-      </header>
-
       <div className="evaluation-board">
         <EvaluationNav />
         <div className="evaluation-main">
+          <header className="evaluation-intro">
+            <div className="evaluation-intro-copy">
+              <p className="kicker">{workTypeLabel[work.workType]} review</p>
+              <h1>
+                <a href={workHref(work.workType, work.slug)}>{work.title}</a>
+              </h1>
+            </div>
+            <div className="evaluation-intro-row">
+              <div className="evaluation-identity">
+                <HeroArt art={art} className="evaluation-poster" />
+                <p className="evaluation-reviewer">
+                  <a href={reviewerHref(evaluation.reviewer.slug)}>{evaluation.reviewer.displayName}</a>
+                </p>
+              </div>
+              <DiamondReading execution={execution} enjoyment={enjoyment} executionAxes={axes} enjoymentAxes={enjoymentAxes} />
+            </div>
+          </header>
+          {genres.length > 0 ? (
+            <aside className="impression-card">
+              <ul className="impression-genres">
+                {genres.map((item) => (
+                  <li key={item.genre.id}>
+                    <a className="chip" href={`/discover?genre=${item.genre.slug}`}>
+                      {item.genre.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          ) : null}
           <section id="overview" className="evaluation-overview" aria-label="Overview">
             <EvaluationGraph
               fields={[
@@ -100,9 +104,6 @@ export function EvaluationRecord({
                 { label: "Enjoyment", stance: enjoyment, axes: enjoymentAxes },
               ]}
             />
-            <div className="evaluation-side">
-              <DiamondReading execution={execution} enjoyment={enjoyment} executionAxes={axes} enjoymentAxes={enjoymentAxes} />
-            </div>
             {glance.length > 0 ? (
               <section className="panel note-card glance-card" aria-labelledby="at-a-glance">
                 <h2 id="at-a-glance">At a glance</h2>
@@ -117,35 +118,34 @@ export function EvaluationRecord({
                 </ul>
               </section>
             ) : null}
-          </section>
-
-          <section id="details" className="evaluation-details">
-            <h2>Details</h2>
-            {evaluation.review?.title ? <h3>{evaluation.review.title}</h3> : null}
-            {body ? (
-              <ReviewProse
-                body={body}
-                sections={(evaluation.review?.sections ?? []).map((section) => ({
-                  heading: section.dimension?.name ?? null,
-                  body: section.body,
-                }))}
-              />
-            ) : (
-              <p className="meta">No written review. The stances above are the evaluation.</p>
-            )}
-            {evaluation.review?.source === "IMPORTED" ? (
-              <p className="provenance">
-                Imported{evaluation.review.importSourceName ? ` from ${evaluation.review.importSourceName}` : ""}. This text was not originally written on Frame.
-                {evaluation.review.importSourceUrl ? (
-                  <>
-                    {" "}
-                    <a href={evaluation.review.importSourceUrl} rel="noreferrer noopener">
-                      {evaluation.review.importSourceName === "Steam" ? "View on Steam" : "View source"}
-                    </a>
-                  </>
-                ) : null}
-              </p>
-            ) : null}
+            <section id="details" className="evaluation-details">
+              <h2>Details</h2>
+              {evaluation.review?.title ? <h3>{evaluation.review.title}</h3> : null}
+              {body ? (
+                <ReviewProse
+                  body={body}
+                  sections={(evaluation.review?.sections ?? []).map((section) => ({
+                    heading: section.dimension?.name ?? null,
+                    body: section.body,
+                  }))}
+                />
+              ) : (
+                <p className="meta">No written review. The stances above are the evaluation.</p>
+              )}
+              {evaluation.review?.source === "IMPORTED" ? (
+                <p className="provenance">
+                  Imported{evaluation.review.importSourceName ? ` from ${evaluation.review.importSourceName}` : ""}. This text was not originally written on Frame.
+                  {evaluation.review.importSourceUrl ? (
+                    <>
+                      {" "}
+                      <a href={evaluation.review.importSourceUrl} rel="noreferrer noopener">
+                        {evaluation.review.importSourceName === "Steam" ? "View on Steam" : "View source"}
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+              ) : null}
+            </section>
           </section>
 
           <EvaluationShare card={card} />

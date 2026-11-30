@@ -22,7 +22,7 @@ The paired layout notes are `docs/evaluation-page-layout.md`. The radar field is
 
 ## What the card is for
 
-The left stage keeps the two charts. The right column is one card that shows the same review twice, so a reader can see when the headline and the dimensions disagree.
+The intro card holds the cover, the title, and the diamonds. The charts are the full width of that column underneath. The diamonds show the same review twice, so a reader can see when the headline and the dimensions disagree.
 
 - **Overall Impression** is the headline. Execution is one stance. Enjoyment is one stance. Both diamonds are solid.
 - **Overall Break Down** is the judged dimensions. Each diamond blends those stances. It is not a new score.
@@ -39,7 +39,7 @@ That title format lives in `EvaluationGraph`. The published page and the builder
 
 ## Right card
 
-One `.panel.evaluation-panel.diamond-reading` in `.evaluation-side`. It replaces the two lists that were titled "Execution breakdown" and "Enjoyment breakdown". Do not put those dimension rows back on this page.
+One `.panel.evaluation-panel.diamond-reading` inside `.evaluation-intro`, beside the cover. On that card the diamond block does not draw its own panel. It replaces the two lists that were titled "Execution breakdown" and "Enjoyment breakdown". Do not put those dimension rows back on this page, and do not move the diamonds back beside the chart.
 
 The card holds two pairs side by side, then one legend. It is only as tall as its contents. It does not stretch to the chart.
 

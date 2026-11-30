@@ -219,7 +219,7 @@ On screen, the nest, every glance shape, and the evaluation diamond card take th
 
 ### Evaluation diamond card
 
-The published evaluation's right-hand card uses the nest's mapping, gutter, and facet finish. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. The inner diamond is Enjoyment. The outer diamond is Execution. Do not swap them. The colors under that finish come from the review through the color field. Overall Impression is one headline stance at full share, in the field's bright green, lighter red, or gold. Overall Break Down is the dimension blend. The legend text is 0.5625rem (9px) on `.diamond-reading-legend`, centered under the pairs. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
+The published evaluation's intro card holds the diamonds beside the cover. They use the nest's mapping, gutter, and facet finish. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. The inner diamond is Enjoyment. The outer diamond is Execution. Do not swap them. The colors under that finish come from the review through the color field. Overall Impression is one headline stance at full share, in the field's bright green, lighter red, or gold. Overall Break Down is the dimension blend. The legend text is 0.5625rem (9px) on `.diamond-reading-legend`, centered under the pairs. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
 
 ### Glance shape target
 
