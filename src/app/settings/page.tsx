@@ -22,7 +22,6 @@ export default async function SettingsPage() {
       <div className="account-block">
         <p className="kicker">Account</p>
         <h1>Settings</h1>
-        <p className="lede">The display name and biography appear on your public reviewer page. Email stays on the account.</p>
         <SettingsForm displayName={user.profile?.displayName ?? ""} bio={user.profile?.bio ?? ""} />
         <section className="account-section" aria-labelledby="appearance-heading">
           <h2 id="appearance-heading">Appearance</h2>

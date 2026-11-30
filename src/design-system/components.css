@@ -202,6 +202,11 @@ blockquote {
   gap: var(--space-3);
 }
 
+.header-tools .appearance-panel {
+  left: auto;
+  right: 0;
+}
+
 .search-form {
   display: flex;
   gap: var(--space-2);
@@ -3473,22 +3478,13 @@ html[data-compare="open"] .scroll-top {
 
 .appearance {
   position: relative;
-}
-
-.appearance summary {
-  list-style: none;
-  cursor: pointer;
-  color: var(--color-text-secondary);
-  font-size: var(--text-meta);
-}
-
-.appearance summary::-webkit-details-marker {
-  display: none;
+  justify-self: start;
+  width: max-content;
 }
 
 .appearance-panel {
   position: absolute;
-  right: 0;
+  left: 0;
   top: calc(100% + 0.4rem);
   width: 16rem;
   background: var(--color-surface-elevated);
