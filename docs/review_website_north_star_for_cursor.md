@@ -573,7 +573,7 @@ Solid accent.
 
 Examples:
 - Write a Review
-- Evaluate This Work
+- Create Review
 - Explore Reviews
 
 ### Secondary

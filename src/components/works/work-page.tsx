@@ -162,7 +162,7 @@ export async function WorkPage({
               <h1>{work.title}</h1>
               {work.synopsis ? <p className="synopsis">{work.synopsis}</p> : null}
               <a className="btn btn-primary" href={evaluateHref(work.workType, work.slug)}>
-                Evaluate this work
+                Create Review
               </a>
             </div>
             {hasFacts ? (
