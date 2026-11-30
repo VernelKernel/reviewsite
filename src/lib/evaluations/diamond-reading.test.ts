@@ -16,8 +16,8 @@ describe("evaluation diamond reading", () => {
   it("names the charts and the legend in the standing words", () => {
     expect(breakDownTitle("Execution")).toBe("Execution Break Down");
     expect(breakDownTitle("Enjoyment")).toBe("Enjoyment Break Down");
-    expect(DIAMOND_LEGEND.enjoyment).toBe("Inner diamond represents Enjoyment");
-    expect(DIAMOND_LEGEND.execution).toBe("Outer diamond represents Execution");
+    expect(DIAMOND_LEGEND.enjoyment).toBe("Inner diamond = Enjoyment");
+    expect(DIAMOND_LEGEND.execution).toBe("Outer diamond = Execution");
   });
 
   it("keeps the nest gutter between the inner and outer diamonds", () => {

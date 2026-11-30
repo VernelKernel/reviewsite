@@ -48,7 +48,7 @@ The card holds two pairs side by side, then one legend. It is only as tall as it
 | Left | Overall Impression | Execution headline, solid | Enjoyment headline, solid |
 | Right | Overall Break Down | Execution dimensions, blended | Enjoyment dimensions, blended |
 
-Headings use the existing panel label: `.evaluation-panel h2`, micro size, muted, uppercase tracking. The source strings are "Overall Impression" and "Overall Break Down".
+Headings use the existing panel label: `.evaluation-panel h2`, micro size, muted, uppercase tracking. The source strings are "Overall Impression" and "Overall Break Down". Each heading is centered on the top point of its diamond.
 
 ### Mapping
 
@@ -92,12 +92,12 @@ A family with no judgments fills that diamond with `--color-border-strong`, the 
 
 ### Legend
 
-Under both pairs, left aligned, two lines. Text is `--text-meta` and `--color-text-muted`. Not a heading, not uppercase.
+Under both pairs, centered on the card, two lines. Text is `0.5625rem` (9px) and `--color-text-muted`. Not a heading, not uppercase. That size is the legend class. Do not restyle it on the page. The two lines of text start at the same place. The solid mark sits in the same `0.8rem` column as the outline mark, centered on it, so the two diamonds share a vertical center.
 
 | Mark | Copy |
 | --- | --- |
-| Solid diamond | Inner diamond represents Enjoyment |
-| Outline diamond, no fill | Outer diamond represents Execution |
+| Solid diamond | Inner diamond = Enjoyment |
+| Outline diamond, no fill | Outer diamond = Execution |
 
 The marks match the mattered rings on the evaluation builder (`/games/{slug}/evaluate`), not a new scale:
 

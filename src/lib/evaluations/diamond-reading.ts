@@ -12,8 +12,8 @@ export const BREAKDOWN_TITLE = "Overall Break Down";
 export const BREAK_DOWN_LABEL = "Break Down";
 
 export const DIAMOND_LEGEND = {
-  enjoyment: "Inner diamond represents Enjoyment",
-  execution: "Outer diamond represents Execution",
+  enjoyment: "Inner diamond = Enjoyment",
+  execution: "Outer diamond = Execution",
 } as const;
 
 export const BREAKDOWN_WEIGHT: Record<MatteredName, number> = {
