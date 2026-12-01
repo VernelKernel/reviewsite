@@ -52,7 +52,7 @@ export function HomeReviewStrip({ reviews }: { reviews: HomeReviewCard[] }) {
       <div className="home-recent-head">
         <h2 id="recent-reviews">Recent reviews</h2>
         <a className="home-browse" href="/games">
-          Browse all works <span aria-hidden="true">→</span>
+          Browse games <span aria-hidden="true">→</span>
         </a>
       </div>
       <div className="home-recent-frame">

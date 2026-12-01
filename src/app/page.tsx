@@ -53,7 +53,10 @@ export default async function HomePage() {
             </div>
             <p className="home-links">
               <a href="/games">
-                Browse the catalog <span aria-hidden="true">→</span>
+                Browse games <span aria-hidden="true">→</span>
+              </a>
+              <a href="/movies">
+                Browse movies <span aria-hidden="true">→</span>
               </a>
               <a href="/discover">
                 Explore by genre <span aria-hidden="true">→</span>

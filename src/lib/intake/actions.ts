@@ -41,6 +41,7 @@ export async function portPersonalReviewAction(_previous: IntakeActionState, for
     revalidatePath("/");
     revalidatePath("/discover");
     revalidatePath("/games");
+    revalidatePath("/movies");
     redirect(href);
   } catch (error) {
     if (error instanceof DomainError) return { error: error.message };

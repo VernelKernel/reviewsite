@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { WorkList } from "@/components/works/work-list";
+import { CatalogStage } from "@/components/works/catalog-stage";
 import { listWorks } from "@/lib/works/queries";
 
 export const metadata: Metadata = {
   title: "Games",
-  description: "Games and other works with structured evaluations instead of a single score.",
+  description: "Games with structured evaluations instead of a single score.",
 };
 
 export default async function GamesPage() {
-  const works = await listWorks();
+  const works = await listWorks("GAME");
   return (
     <main className="page shell">
-      <p className="kicker">Catalog</p>
-      <h1>Games</h1>
-      <WorkList works={works} />
+      <CatalogStage kicker="Catalog" title="Games" works={works} />
     </main>
   );
 }

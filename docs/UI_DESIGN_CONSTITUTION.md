@@ -204,7 +204,7 @@ The comment size is always `--text-meta`. Color changes only with the job: muted
 
 ### Cards
 
-Catalog cards (`.work-card`), compare columns, and the home strip share surface, border, radius, and shadow. A card rests on `--shadow-card` layered with `--shadow-floating`. Its border is a softer mix of `--color-border`. Hover lifts it and leaves `--shadow-floating`. Titles stay compact because the card is a browse object, not a page. The sample game list (`/game-list-6`) is a layout study. It may use a denser card. It still uses tokens.
+Catalog cards (`.work-card`), compare columns, and the home strip share surface, border, radius, and shadow. A card rests on `--shadow-card` layered with `--shadow-floating`. Its border is a softer mix of `--color-border`. Hover lifts it and leaves `--shadow-floating`. Titles stay compact because the card is a browse object, not a page. The games catalog (`/games`) and the movies catalog (`/movies`) use the denser list card: cover, critic nest, and glance shapes, four to a row, with a wide skyscraper column on the right. That card still uses tokens. `/game-list-6` redirects to `/games`.
 
 Cover art uses `.art-well`: the card shadow, plus a hairline inset of `--color-text-primary`. When the art is its own link (`.art-link`), hovering that link lifts the well and scales the image. Hovering the whole card does not.
 
@@ -216,7 +216,7 @@ A short label that appears on hover and keyboard focus uses `.tip` with `data-to
 
 The outer diamond is execution. The inner diamond is enjoyment. A nest that is not decorative exposes each diamond as `.nest-target`. The gutter between them, and the corners outside the outer diamond, are not tip targets. The cursor stays the arrow on the gutter. The tip names the diamond and the reading. The emblem sets `--nest-hole` and `--nest-inner` from `nestShares()`. Those are geometry, not a color or a margin.
 
-On the sample game list, each diamond and `.list-six-nest-link` open the work page. The surrounding link is the emblem’s square plus `--space-3` on every side, and it stays inside `.list-six-nest`. The gutter does not navigate. Hover still shows the reading. The pointer is a hand on a diamond and on the surrounding link, and an arrow on the gutter. Hover and active lift the emblem. The boundary is not drawn. Keyboard focus uses the focus ring.
+On the games and movies catalogs, each diamond and `.list-six-nest-link` open the work page. The surrounding link is the emblem’s square plus `--space-3` on every side, and it stays inside `.list-six-nest`. The gutter does not navigate. Hover still shows the reading. The pointer is a hand on a diamond and on the surrounding link, and an arrow on the gutter. Hover and active lift the emblem. The boundary is not drawn. Keyboard focus uses the focus ring.
 
 On screen, the nest, every glance shape, and the evaluation diamond card take the shared facet finish: a neutral white-to-black wash, and a hairline rim. The wash is illumination, clipped to pixels that are already painted, so the gutter stays clear and the stance colors stay the data. Exported images do not take the wash. The canvas shadow is neutral black through `color-mix`, because `--color-text-primary` flips in dark mode and would glow. A mark sitting on artwork (`.emblem-badge`) uses the smaller shadow. Hovering a nest diamond lifts the emblem. Hovering a glance target lifts `.shape-slot`.
 
@@ -232,7 +232,7 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header.
 
-Primary links are Games, Discover, and About. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games, Movies, Discover, and About. Mood and color mode stay in the appearance control. They are not primary navigation.
 
 Current location uses `aria-current`, not a second color invented for that page. Tabs and nav items share the accent mark described above.
 
@@ -246,7 +246,7 @@ Breakpoints already in the stylesheet:
 | --- | --- |
 | 1100px | Work intro stacks. The fact card loses its left border and gains a top border. Some grids drop a column. |
 | 860px | Page grids become a single column. Display type shrinks. Record facts stack. |
-| 720px | The sample game list becomes one column. |
+| 720px | The games and movies catalogs become one column. |
 
 Do not add a breakpoint for a single page if an existing one already stacks that kind of layout.
 

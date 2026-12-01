@@ -149,6 +149,7 @@ export async function saveEvaluation(
     revalidatePath("/");
     revalidatePath("/discover");
     revalidatePath("/games");
+    revalidatePath("/movies");
     if (existing?.status !== "PUBLISHED") {
       try {
         await sendReviewCreatedEmail({
