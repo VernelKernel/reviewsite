@@ -121,13 +121,13 @@ export async function renderReadingCard(input: ReadingCardInput): Promise<File> 
 
 function drawDiamonds(ctx: CanvasRenderingContext2D, palette: Palette, input: ReadingCardInput, y: number): number {
   const diamond = 188;
-  const legendHeight = 64;
-  const height = 32 + 26 + 16 + diamond + 20 + legendHeight + 28;
+  const legend = legendMetrics(diamond);
+  const height = 32 + 26 + 16 + diamond + 20 + legend.height + 28;
   card(ctx, palette, PAD, y, INNER, height);
   const column = INNER / 2;
   drawPair(ctx, IMPRESSION_TITLE, input.impression, PAD, y + 32, column, diamond);
   drawPair(ctx, BREAKDOWN_TITLE, input.breakdown, PAD + column, y + 32, column, diamond);
-  drawLegend(ctx, palette, PAD, y + height - 22 - legendHeight, INNER);
+  drawLegend(ctx, palette, PAD, y + height - 22 - legend.height, INNER, legend);
   return y + height;
 }
 
@@ -175,23 +175,61 @@ function paintPair(
   ctx.restore();
 }
 
-function drawLegend(ctx: CanvasRenderingContext2D, palette: Palette, x: number, y: number, width: number) {
+/** Review-page legend sizes, at a 16px root, beside a 7.5rem pair. */
+const PAGE_PAIR = 120;
+const PAGE_LEGEND = {
+  text: 10,
+  outer: 12.8,
+  inner: 8.8,
+  column: 12.8,
+  gap: 6.4,
+  rowGap: 8,
+  stroke: 1.6,
+};
+
+function legendMetrics(pairSize: number) {
+  const scale = pairSize / PAGE_PAIR;
+  const text = PAGE_LEGEND.text * scale;
+  const outer = PAGE_LEGEND.outer * scale;
+  const row = Math.max(outer, text * 1.2);
+  const rowGap = PAGE_LEGEND.rowGap * scale;
+  return {
+    text,
+    outer,
+    inner: PAGE_LEGEND.inner * scale,
+    column: PAGE_LEGEND.column * scale,
+    gap: PAGE_LEGEND.gap * scale,
+    rowGap,
+    stroke: PAGE_LEGEND.stroke * scale,
+    row,
+    height: row * 2 + rowGap,
+  };
+}
+
+function drawLegend(
+  ctx: CanvasRenderingContext2D,
+  palette: Palette,
+  x: number,
+  y: number,
+  width: number,
+  legend: ReturnType<typeof legendMetrics>,
+) {
   const lines = [DIAMOND_LEGEND.enjoyment, DIAMOND_LEGEND.execution];
-  ctx.font = `400 20px ${palette.body}`;
+  ctx.font = `400 ${legend.text}px ${palette.body}`;
   const textWidth = Math.max(...lines.map((line) => ctx.measureText(line).width));
-  const mark = 32;
-  const gap = 10;
-  const block = mark + gap + textWidth;
+  const block = legend.column + legend.gap + textWidth;
   const left = x + (width - block) / 2;
-  const markCx = left + mark / 2;
+  const markCx = left + legend.column / 2;
+  const step = legend.row + legend.rowGap;
   lines.forEach((line, index) => {
-    const cy = y + 16 + index * 32;
-    diamondMark(ctx, markCx, cy, index === 0 ? 11 : 16, index === 0, palette.text);
+    const cy = y + legend.row / 2 + index * step;
+    const pointToPoint = index === 0 ? legend.inner : legend.outer;
+    diamondMark(ctx, markCx, cy, pointToPoint / 2, index === 0, palette.text, legend.stroke);
     ctx.fillStyle = palette.muted;
-    ctx.font = `400 20px ${palette.body}`;
+    ctx.font = `400 ${legend.text}px ${palette.body}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText(line, left + mark + gap, cy);
+    ctx.fillText(line, left + legend.column + legend.gap, cy);
   });
   ctx.textBaseline = "alphabetic";
 }
@@ -203,6 +241,7 @@ function diamondMark(
   radius: number,
   fill: boolean,
   color: string,
+  stroke: number,
 ) {
   ctx.beginPath();
   for (let index = 0; index < 4; index += 1) {
@@ -217,7 +256,7 @@ function diamondMark(
     return;
   }
   ctx.strokeStyle = color;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = stroke;
   ctx.stroke();
 }
 
@@ -455,7 +494,7 @@ function drawGlance(
   ctx.font = `650 16px ${palette.body}`;
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("AT A GLANCE", PAD + 28, y + 36);
+  ctx.fillText("Stats", PAD + 28, y + 36);
   const column = (INNER - 56) / items.length;
   const labelY = y + height - 32;
   items.forEach((item, index) => {

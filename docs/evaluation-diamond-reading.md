@@ -144,7 +144,7 @@ A diamond is a square standing on a vertex, the same point-up diamond `radarPoin
 
 The share image opens with the cover and title, then this same pair, then the two radar charts in one stage. `renderReadingCard` paints it. A published evaluation and a population reading (critics or audience) share that frame.
 
-- One review uses `impressionFill` and `breakdownFill`, the same fills as the page. Execution is the left chart and Enjoyment is the right chart. The reviewer name stays off the image. At a glance sits under the stage. An amount completion reads with Played after it, as in Substantial Amount Played.
+- One review uses `impressionFill` and `breakdownFill`, the same fills as the page. Execution is the left chart and Enjoyment is the right chart. The reviewer name stays off the image. Stats sits under the stage. An amount completion reads with Played after it, as in Substantial Amount Played.
 - A population uses `distributionFill` for the headlines and `combinedDistributionFill` for the dimensions. Each judgment counts once. There is no mattered weight. One stance is still solid, and a family with no judgments is still the empty gray. The stage matches the work page: Enjoyment on the left, Execution on the right, the same titles, and the Show points state from the page. The chip is Critics or Audience, with the sample line.
 
 ## Do not

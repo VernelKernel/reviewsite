@@ -108,7 +108,7 @@ export function EvaluationRecord({
             />
             {glance.length > 0 ? (
               <section className="panel note-card glance-card" aria-labelledby="at-a-glance">
-                <h2 id="at-a-glance">At a glance</h2>
+                <h2 id="at-a-glance">Stats</h2>
                 <ul className="glance-list">
                   {glance.map((item) => (
                     <li key={item.label}>

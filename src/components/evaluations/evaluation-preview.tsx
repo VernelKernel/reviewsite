@@ -76,7 +76,7 @@ export function EvaluationPreview({
         />
         {glance.length > 0 ? (
           <section className="evaluation-panel" aria-labelledby="builder-glance">
-            <h2 id="builder-glance">At a glance</h2>
+            <h2 id="builder-glance">Stats</h2>
             <ul className="glance-list">
               {glance.map((item) => (
                 <li key={item.label}>

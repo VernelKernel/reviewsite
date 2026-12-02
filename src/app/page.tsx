@@ -5,12 +5,21 @@ export default function HomePage() {
     <main className="page shell home-page">
       <div className="home-hero-band">
         <section className="home-entry">
+          <a className="home-hero-link" href={heroHref}>
+            <img
+              src="/home/castlevania-belmonts-curse.jpg"
+              alt="A review of Castlevania: Belmont's Curse."
+              width={771}
+              height={1024}
+            />
+          </a>
           <section className="home-intro">
-            <p className="kicker">Games and movies</p>
-            <h1 className="display">Show how you feel.</h1>
-            <p className="lede">
-              When a score isn't enough, capture that feeling your unique visualized take on games and share it with everyone.
-            </p>
+            <div className="home-intro-copy">
+              <h1 className="display">Show How You Feel</h1>
+              <p className="lede">
+                When a score isn't enough, capture that feeling your unique visualized take on games and share it with everyone.
+              </p>
+            </div>
             <div className="home-actions">
               <a className="btn btn-primary btn-large" href="/review/new?type=game">
                 <i className="home-action-icon" data-icon="gamepad" aria-hidden="true" />
@@ -32,15 +41,17 @@ export default function HomePage() {
                 Explore by genre <span aria-hidden="true">→</span>
               </a>
             </p>
+            <div className="home-intro-copy">
+              <h1 className="display">Dive Into The Details</h1>
+              <p className="lede">
+                Breakdown your review into the parts that matter most to you.
+              </p>
+              <p className="lede">
+                Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, yor take deserves more than a score.
+              </p>
+            </div>
           </section>
-          <a className="home-hero-link" href={heroHref}>
-            <img
-              src="/home/castlevania-belmonts-curse.jpg"
-              alt="A review of Castlevania: Belmont's Curse."
-              width={771}
-              height={1024}
-            />
-          </a>
+          
         </section>
       </div>
     </main>
