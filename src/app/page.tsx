@@ -47,7 +47,7 @@ export default function HomePage() {
                 Breakdown your review into the parts that matter most to you.
               </p>
               <p className="lede">
-                Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, yor take deserves more than a score.
+                Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, your take deserves more than a score.
               </p>
             </div>
           </section>
