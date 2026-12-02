@@ -147,7 +147,6 @@ export async function saveEvaluation(
     const reviewPath = reviewHref(work.workType, work.slug, reviewer.slug);
     revalidatePath(reviewPath);
     revalidatePath("/");
-    revalidatePath("/discover");
     revalidatePath("/games");
     revalidatePath("/movies");
     if (existing?.status !== "PUBLISHED") {

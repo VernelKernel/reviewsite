@@ -232,7 +232,7 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header.
 
-Primary links are Games, Movies, Discover, and About. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games, Movies, and About. Mood and color mode stay in the appearance control. They are not primary navigation.
 
 Current location uses `aria-current`, not a second color invented for that page. Tabs and nav items share the accent mark described above.
 

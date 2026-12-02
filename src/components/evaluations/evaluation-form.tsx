@@ -10,7 +10,7 @@ import { ArtImage } from "@/components/works/work-art";
 import { saveEvaluation, type ActionState } from "@/lib/evaluation/actions";
 import { completionChoices } from "@/lib/catalog/evaluation-fields";
 import { PlacementStatus } from "@/components/evaluations/placement-status";
-import { completionLabel, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
+import { completionLabel, genreCatalogHref, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
 import type { RadarAxis } from "@/lib/evaluations/radar";
 import { judgedDimensions, rememberJudgment, type StoredSection } from "@/lib/reviews/sections";
@@ -202,7 +202,7 @@ export function EvaluationForm({
                 <ul className="impression-genres">
                   {genres.map((genre) => (
                     <li key={genre.slug}>
-                      <a className="chip" href={`/discover?genre=${genre.slug}`}>
+                      <a className="chip" href={genreCatalogHref(workType, genre.slug)}>
                         {genre.name}
                       </a>
                     </li>

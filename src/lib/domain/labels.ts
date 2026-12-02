@@ -60,6 +60,12 @@ export function workHref(workType: string, slug: string): string {
   return `/${workTypePath[workType] ?? "works"}/${slug}`;
 }
 
+export function genreCatalogHref(workType: string, genreSlug: string): string {
+  const catalog = `/${workTypePath[workType] ?? "works"}`;
+  if (workType === "GAME") return `${catalog}?genre=${genreSlug}`;
+  return catalog;
+}
+
 export function evaluateHref(workType: string, slug: string): string {
   return `${workHref(workType, slug)}/evaluate`;
 }

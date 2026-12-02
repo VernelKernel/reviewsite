@@ -39,7 +39,6 @@ export async function portPersonalReviewAction(_previous: IntakeActionState, for
     revalidatePath(href);
     revalidatePath(href.replace(/\/reviews\/[^/]+$/, ""));
     revalidatePath("/");
-    revalidatePath("/discover");
     revalidatePath("/games");
     revalidatePath("/movies");
     redirect(href);

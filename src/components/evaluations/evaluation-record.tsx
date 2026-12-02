@@ -7,6 +7,7 @@ import {
   completionLabel,
   ownershipLabel,
   playtimeLabel,
+  genreCatalogHref,
   reviewHref,
   reviewerHref,
   workHref,
@@ -91,7 +92,7 @@ export function EvaluationRecord({
               <ul className="impression-genres">
                 {genres.map((item) => (
                   <li key={item.genre.id}>
-                    <a className="chip" href={`/discover?genre=${item.genre.slug}`}>
+                    <a className="chip" href={genreCatalogHref(work.workType, item.genre.slug)}>
                       {item.genre.name}
                     </a>
                   </li>

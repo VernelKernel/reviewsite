@@ -37,9 +37,6 @@ export default function HomePage() {
               <a href="/movies">
                 Browse movies <span aria-hidden="true">→</span>
               </a>
-              <a href="/discover">
-                Explore by genre <span aria-hidden="true">→</span>
-              </a>
             </p>
             <div className="home-intro-copy">
               <h1 className="display">Dive Into The Details</h1>

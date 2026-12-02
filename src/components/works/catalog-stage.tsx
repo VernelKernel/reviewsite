@@ -5,18 +5,20 @@ export function CatalogStage({
   kicker,
   title,
   works,
+  empty = "Nothing published in this catalog yet.",
 }: {
-  kicker: string;
+  kicker?: string;
   title: string;
   works: CardWork[];
+  empty?: string;
 }) {
   return (
     <div className="list-four-stage">
       <div className="list-four-main">
-        <p className="kicker">{kicker}</p>
+        {kicker ? <p className="kicker">{kicker}</p> : null}
         <h1>{title}</h1>
         {works.length === 0 ? (
-          <p className="empty">Nothing published in this catalog yet.</p>
+          <p className="empty">{empty}</p>
         ) : (
           <div className="grid-cards emblem-grid list-four-grid">
             {works.map((work) => (
