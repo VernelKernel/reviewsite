@@ -44,13 +44,8 @@ export async function renderEvaluationCard(input: EvaluationCardInput): Promise<
         pointToggle: true,
       },
     ],
-    glance: input.glance.map((item) => (item.label === "Completion" ? { ...item, value: played(item.value) } : item)),
+    glance: input.glance,
   });
-}
-
-/** Amount completions read as how far the reviewer played. */
-function played(value: string): string {
-  return value.endsWith("Amount") ? `${value} Played` : value;
 }
 
 function toPoint(axis: RadarAxis): ReadingPoint {

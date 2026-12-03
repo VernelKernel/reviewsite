@@ -44,14 +44,33 @@ export function EvaluationGraph({ fields }: { fields: EvaluationField[] }) {
   );
 }
 
+/** One polar breakdown chart. Decorative charts are not controls. */
+export function PolarGraph({
+  field,
+  titled = false,
+  labelled = false,
+}: {
+  field: EvaluationField;
+  titled?: boolean;
+  labelled?: boolean;
+}) {
+  return <RadarField field={field} activeIndex={null} onActive={() => {}} decorative titled={titled} labelled={labelled} />;
+}
+
 function RadarField({
   field,
   activeIndex,
   onActive,
+  decorative = false,
+  titled = true,
+  labelled = true,
 }: {
   field: EvaluationField;
   activeIndex: number | null;
   onActive: (index: number | null) => void;
+  decorative?: boolean;
+  titled?: boolean;
+  labelled?: boolean;
 }) {
   const labelId = useId();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -87,14 +106,21 @@ function RadarField({
   }, [axes, closed]);
 
   return (
-    <div className="evaluation-chart" role="group" aria-labelledby={labelId}>
-      <p className="evaluation-chart-title" id={labelId}>
-        {title}
-      </p>
+    <div
+      className="evaluation-chart"
+      role={decorative || !labelled ? undefined : "group"}
+      aria-labelledby={decorative || !labelled || !titled ? undefined : labelId}
+      aria-hidden={decorative && !labelled ? true : undefined}
+    >
+      {titled ? (
+        <p className="evaluation-chart-title" id={labelId}>
+          {title}
+        </p>
+      ) : null}
       {axes.length > 0 ? (
         <div className="evaluation-plot">
           {closed ? <canvas ref={canvasRef} className="evaluation-field" width={WIDTH} height={HEIGHT} aria-hidden="true" /> : null}
-          <svg className="radar-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={summary}>
+          <svg className="radar-chart" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role={labelled ? "img" : undefined} aria-label={labelled ? summary : undefined} aria-hidden={labelled ? undefined : true}>
             {guideRings().map((ring) => (
               <circle key={ring} className="radar-ring" cx={CX} cy={CY} r={RADIUS * ring} />
             ))}
@@ -126,20 +152,24 @@ function RadarField({
                     cx={point.x}
                     cy={point.y}
                     r={selected ? 8 : 6}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`${field.label}, ${axis.name}: ${reading}`}
-                    aria-pressed={selected}
-                    onMouseEnter={() => onActive(index)}
-                    onMouseLeave={() => onActive(null)}
-                    onFocus={() => onActive(index)}
-                    onBlur={() => onActive(null)}
-                    onClick={() => onActive(index)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") onActive(null);
-                    }}
+                    tabIndex={decorative ? undefined : 0}
+                    role={decorative ? undefined : "button"}
+                    aria-label={decorative ? undefined : `${field.label}, ${axis.name}: ${reading}`}
+                    aria-pressed={decorative ? undefined : selected}
+                    onMouseEnter={decorative ? undefined : () => onActive(index)}
+                    onMouseLeave={decorative ? undefined : () => onActive(null)}
+                    onFocus={decorative ? undefined : () => onActive(index)}
+                    onBlur={decorative ? undefined : () => onActive(null)}
+                    onClick={decorative ? undefined : () => onActive(index)}
+                    onKeyDown={
+                      decorative
+                        ? undefined
+                        : (event) => {
+                            if (event.key === "Escape") onActive(null);
+                          }
+                    }
                   >
-                    <title>{`${axis.name}: ${reading}`}</title>
+                    {decorative ? null : <title>{`${axis.name}: ${reading}`}</title>}
                   </circle>
                 </g>
               );

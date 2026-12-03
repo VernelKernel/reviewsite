@@ -123,7 +123,7 @@ function drawDiamonds(ctx: CanvasRenderingContext2D, palette: Palette, input: Re
   const diamond = 188;
   const legend = legendMetrics(diamond);
   const height = 32 + 26 + 16 + diamond + 20 + legend.height + 28;
-  card(ctx, palette, PAD, y, INNER, height);
+  stageCard(ctx, palette, PAD, y, INNER, height, 18);
   const column = INNER / 2;
   drawPair(ctx, IMPRESSION_TITLE, input.impression, PAD, y + 32, column, diamond);
   drawPair(ctx, BREAKDOWN_TITLE, input.breakdown, PAD + column, y + 32, column, diamond);
@@ -141,7 +141,7 @@ function drawPair(
   size: number,
 ) {
   const palette = readPalette();
-  ctx.fillStyle = palette.muted;
+  ctx.fillStyle = palette.label;
   ctx.font = `650 22px ${palette.body}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -224,8 +224,8 @@ function drawLegend(
   lines.forEach((line, index) => {
     const cy = y + legend.row / 2 + index * step;
     const pointToPoint = index === 0 ? legend.inner : legend.outer;
-    diamondMark(ctx, markCx, cy, pointToPoint / 2, index === 0, palette.text, legend.stroke);
-    ctx.fillStyle = palette.muted;
+    diamondMark(ctx, markCx, cy, pointToPoint / 2, index === 0, palette.label, legend.stroke);
+    ctx.fillStyle = palette.label;
     ctx.font = `400 ${legend.text}px ${palette.body}`;
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
@@ -279,13 +279,13 @@ function drawIdentity(
   const noteHeight = note ? 26 : 0;
   const textBlock = title.lines.length * title.line + noteHeight;
   const height = Math.max(ready ? 28 + coverH + 28 : 0, 36 + textBlock + 36);
-  card(ctx, palette, x, y, INNER, height);
+  stageCard(ctx, palette, x, y, INNER, height, 18);
   if (ready && cover) {
     paintCover(ctx, cover, x + 28, y + (height - coverH) / 2, coverW, coverH);
     if (input.coverNest) paintCoverNest(ctx, input.coverNest, x + 28, y + (height - coverH) / 2, coverW, coverH);
   }
   const top = y + (height - textBlock) / 2;
-  ctx.fillStyle = palette.text;
+  ctx.fillStyle = palette.label;
   ctx.font = `650 ${title.size}px ${palette.display}`;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
@@ -293,7 +293,7 @@ function drawIdentity(
     ctx.fillText(line, textX, top + title.line / 2 + index * title.line);
   });
   if (note) {
-    ctx.fillStyle = palette.muted;
+    ctx.fillStyle = palette.grid;
     ctx.font = `400 16px ${palette.body}`;
     ctx.fillText(fit(ctx, note, textWidth), textX, top + title.lines.length * title.line + 14);
   }
@@ -345,12 +345,7 @@ function drawStage(ctx: CanvasRenderingContext2D, palette: Palette, input: Readi
   const foot = hasFoot ? 92 : 28;
   const height = 24 + head + plot + foot;
   const x = PAD;
-  roundRect(ctx, x, y, INNER, height, 24);
-  const fill = ctx.createLinearGradient(x, y, x, y + height);
-  fill.addColorStop(0, palette.stage);
-  fill.addColorStop(1, palette.stageEnd);
-  ctx.fillStyle = fill;
-  ctx.fill();
+  stageCard(ctx, palette, x, y, INNER, height, 24);
 
   charts.forEach((chart, index) => {
     drawChart(ctx, palette, chart, x + 28 + index * colWidth, y + 24, colWidth, head, radius);
@@ -594,6 +589,30 @@ function card(ctx: CanvasRenderingContext2D, palette: Palette, x: number, y: num
   ctx.strokeStyle = palette.border;
   ctx.lineWidth = 1;
   ctx.stroke();
+}
+
+/** Same field as the on-page graphs: 165° from chart stage to chart stage end. */
+function stageCard(
+  ctx: CanvasRenderingContext2D,
+  palette: Palette,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+) {
+  roundRect(ctx, x, y, width, height, radius);
+  const radians = (165 * Math.PI) / 180;
+  const dx = Math.sin(radians);
+  const dy = -Math.cos(radians);
+  const cx = x + width / 2;
+  const cy = y + height / 2;
+  const half = (Math.abs(dx) * width + Math.abs(dy) * height) / 2;
+  const fill = ctx.createLinearGradient(cx - dx * half, cy - dy * half, cx + dx * half, cy + dy * half);
+  fill.addColorStop(0, palette.stage);
+  fill.addColorStop(1, palette.stageEnd);
+  ctx.fillStyle = fill;
+  ctx.fill();
 }
 
 function readPalette(): Palette {
