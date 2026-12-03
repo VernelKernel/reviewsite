@@ -57,8 +57,7 @@ export function IntakePreview({
           ]}
         />
         {glance.length > 0 ? (
-          <section className="evaluation-panel" aria-labelledby="intake-glance">
-            <h2 id="intake-glance">Stats</h2>
+          <section className="evaluation-panel" aria-label="Stats">
             <ul className="glance-list">
               {glance.map((item) => (
                 <li key={item.label}>

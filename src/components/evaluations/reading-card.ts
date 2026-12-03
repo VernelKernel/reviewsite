@@ -62,9 +62,6 @@ type Palette = {
   canvas: string;
   surface: string;
   text: string;
-  secondary: string;
-  muted: string;
-  border: string;
   borderStrong: string;
   positive: string;
   caution: string;
@@ -501,13 +498,9 @@ function drawGlance(
   icons: Map<string, HTMLImageElement>,
   y: number,
 ): number {
-  const height = 168;
-  card(ctx, palette, PAD, y, INNER, height);
-  ctx.fillStyle = palette.muted;
-  ctx.font = `650 16px ${palette.body}`;
+  const height = 112;
+  stageCard(ctx, palette, PAD, y, INNER, height, 18);
   ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText("Stats", PAD + 28, y + 36);
   const column = (INNER - 56) / items.length;
   const labelY = y + height - 32;
   items.forEach((item, index) => {
@@ -517,16 +510,16 @@ function drawGlance(
     const textWidth = Math.max(48, column - (icon ? 48 : 8));
     ctx.font = `650 18px ${palette.body}`;
     const lines = wrapValue(ctx, item.value, textWidth);
-    ctx.fillStyle = palette.text;
+    ctx.fillStyle = palette.label;
     ctx.textBaseline = "alphabetic";
     lines.forEach((line, lineIndex) => {
       ctx.fillText(line, textX, labelY - 22 - (lines.length - 1 - lineIndex) * 22);
     });
-    ctx.fillStyle = palette.muted;
+    ctx.fillStyle = palette.grid;
     ctx.font = `400 16px ${palette.body}`;
     ctx.fillText(fit(ctx, item.label, textWidth), textX, labelY);
     if (icon) {
-      const tinted = tintIcon(icon, 28, palette.secondary);
+      const tinted = tintIcon(icon, 28, palette.label);
       ctx.drawImage(tinted, left, labelY - 46, 28, 28);
     }
   });
@@ -600,15 +593,6 @@ function toneColor(tone: ReadingTone, palette: Palette): string {
   return palette.divided;
 }
 
-function card(ctx: CanvasRenderingContext2D, palette: Palette, x: number, y: number, width: number, height: number) {
-  roundRect(ctx, x, y, width, height, 18);
-  ctx.fillStyle = palette.surface;
-  ctx.fill();
-  ctx.strokeStyle = palette.border;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-}
-
 /** Same field as the on-page graphs: 165° from chart stage to chart stage end. */
 function stageCard(
   ctx: CanvasRenderingContext2D,
@@ -641,9 +625,6 @@ function readPalette(): Palette {
     canvas: read("--color-canvas", "#F7F7F5"),
     surface: read("--color-surface", "#FFFFFF"),
     text: read("--color-text-primary", "#17191C"),
-    secondary: read("--color-text-secondary", "#34383D"),
-    muted: read("--color-text-muted", "#737981"),
-    border: read("--color-border", "#D9DCE0"),
     borderStrong: read("--color-border-strong", "#B7BCC3"),
     positive: read("--color-positive", "#1F7A4D"),
     caution: read("--color-caution", "#9A6700"),
