@@ -11,8 +11,8 @@ export default function HomePage() {
             <img
               src="/home/castlevania-belmonts-curse.jpg"
               alt="A review of Castlevania: Belmont's Curse."
-              width={771}
-              height={1024}
+              width={2160}
+              height={2850}
             />
           </a>
           <section className="home-intro">
