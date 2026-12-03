@@ -122,13 +122,27 @@ export async function renderReadingCard(input: ReadingCardInput): Promise<File> 
 function drawDiamonds(ctx: CanvasRenderingContext2D, palette: Palette, input: ReadingCardInput, y: number): number {
   const diamond = 188;
   const legend = legendMetrics(diamond);
-  const height = 32 + 26 + 16 + diamond + 20 + legend.height + 28;
+  const header = headerMetrics(ctx, palette, diamond);
+  const height = 32 + header.block + diamond + 20 + legend.height + 28;
   stageCard(ctx, palette, PAD, y, INNER, height, 18);
   const column = INNER / 2;
-  drawPair(ctx, IMPRESSION_TITLE, input.impression, PAD, y + 32, column, diamond);
-  drawPair(ctx, BREAKDOWN_TITLE, input.breakdown, PAD + column, y + 32, column, diamond);
+  drawPair(ctx, IMPRESSION_TITLE, input.impression, PAD, y + 32, column, diamond, header);
+  drawPair(ctx, BREAKDOWN_TITLE, input.breakdown, PAD + column, y + 32, column, diamond, header);
   drawLegend(ctx, palette, PAD, y + height - 22 - legend.height, INNER, legend);
   return y + height;
+}
+
+function headerMetrics(ctx: CanvasRenderingContext2D, palette: Palette, diamond: number) {
+  const scale = diamond / PAGE_PAIR;
+  const size = PAGE_HEADER.size * scale;
+  const gap = PAGE_HEADER.gap * scale;
+  ctx.font = `650 ${size}px ${palette.display}`;
+  ctx.letterSpacing = `${size * 0.08}px`;
+  const measured = ctx.measureText("OVERALL IMPRESSION");
+  const ascent = measured.actualBoundingBoxAscent || size * 0.75;
+  const descent = measured.actualBoundingBoxDescent || 0;
+  ctx.letterSpacing = "0px";
+  return { size, gap, ascent, descent, block: ascent + descent + gap };
 }
 
 function drawPair(
@@ -139,16 +153,18 @@ function drawPair(
   y: number,
   width: number,
   size: number,
+  header: ReturnType<typeof headerMetrics>,
 ) {
   const palette = readPalette();
   ctx.fillStyle = palette.label;
-  ctx.font = `650 22px ${palette.body}`;
+  ctx.font = `650 ${header.size}px ${palette.display}`;
+  ctx.letterSpacing = `${header.size * 0.08}px`;
   ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(title.toUpperCase(), x + width / 2, y + 13);
-  paintPair(ctx, fill.outer, fill.inner, x + width / 2, y + 26 + 16 + size / 2, size);
-  ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
+  ctx.fillText(title.toUpperCase(), x + width / 2, y + header.ascent);
+  paintPair(ctx, fill.outer, fill.inner, x + width / 2, y + header.block + size / 2, size);
+  ctx.letterSpacing = "0px";
+  ctx.textAlign = "left";
 }
 
 function paintPair(
@@ -177,6 +193,8 @@ function paintPair(
 
 /** Review-page legend sizes, at a 16px root, beside a 7.5rem pair. */
 const PAGE_PAIR = 120;
+/** Review-page heading: 0.75rem type, then a 0.75rem gap, beside that same pair. */
+const PAGE_HEADER = { size: 12, gap: 12 };
 const PAGE_LEGEND = {
   text: 10,
   outer: 12.8,
