@@ -26,7 +26,7 @@ function steamProfileFromBio(bio: string | null): string | null {
   return bio.match(STEAM_PROFILE_BIO)?.[1] ?? null;
 }
 
-function reviewExcerpt(body: string, limit = 280): string {
+function reviewExcerpt(body: string, limit = 308): string {
   if (body.length <= limit) return body;
   const cut = body.slice(0, limit);
   if (/\s/.test(body[limit] ?? "")) return `${cut.trimEnd()}...`;
