@@ -75,7 +75,7 @@ Use the class. Do not restyle the content in the page.
 | Panel label | `h2` inside `.evaluation-panel`, `.note-card`, `.evaluation-details`, `.evaluation-related` | `--text-micro` | muted | Uppercase, weight 650, letter-spacing 0.08em. This `h2` is a label, not a title. |
 | Column title | `.column-head h2` | `--text-h3` | primary | Critics and Audience on the overview. |
 | Landscape label | `.shape-gap h3`, `.landscape .split h3`, `.paired-heading` | `--text-meta` | primary | Enjoyment and Execution labels inside a landscape. A label, not an editorial heading. |
-| Page introduction | `.lede` | 1.15rem | secondary | Instructions under a page title: sign in, discover, compare, settings, errors. Not a work synopsis. |
+| Page introduction | `.lede` | 1.15rem | secondary | Instructions under a page title: sign in, discover, compare, errors. Not a work synopsis. Settings does not use `.lede`. |
 | Work synopsis | `.synopsis` | `--text-meta` | secondary | The same synopsis on the overview and on details. Overview removes the measure cap so the column can use its own width. |
 | Review impression | `.impression-line` | `--text-meta` | primary | Display font, weight 560. The one-line summation on a review card. It is not a heading. |
 | Review comment, primary reading | `.evaluation-details .prose` | `--text-meta` | primary | The written review on the evaluation page, where the comment is the subject. |
@@ -87,7 +87,13 @@ Use the class. Do not restyle the content in the page.
 | Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published.” Both add the review-experience placement sentence. |
 | Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
 | About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
-| Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. |
+| Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. Not a settings heading. |
+| Settings page title | `.settings-page h1` | 1.75rem (28px) | primary | Settings and delete account. Display font, weight 560. Smaller than the editorial page title because the page is a control surface. |
+| Settings section heading | `.settings-section h2`, `.danger-zone h2` | 1.1875rem (19px) | primary, or `--color-negative` in the danger zone | Sentence case. Display font, weight 560. An icon may sit beside it. |
+| Settings row title | `.settings-row-title` | `--text-meta` | primary | Weight 560. The name of a preference. Optional `.settings-row-help` is `--text-micro` and muted. |
+| Settings identity name | `.account-identity-name` | 1.125rem (18px) | primary | Display font, weight 560. Not a page title. |
+| Field helper | `.field-help` | `--text-micro` | muted | Constraint or placement under a field. Not a page introduction. |
+| Account status | `.account-status` | `--text-meta` | muted, or `--color-positive` when verified | “Email verified” includes a check icon. “Email not verified” is words only. |
 | Experience list label | `.experience-list h3` | `--text-meta` | primary | “How much critics experienced” and the same list for the audience. A list label, not a subheading. |
 | Dialog title | `.confirm-dialog h2` | `--text-h3` | primary | The title inside a confirmation dialog. |
 | Account list title | `.account-block .reviewer-link` | `--text-meta` | primary | A review title or followed reviewer on the account. The reviewer name on a review card stays 1.2rem. |
@@ -123,7 +129,7 @@ Tokens are semantic. Core light is listed. Dark mode and other moods replace the
 | `--color-accent` | `#3157D5` | Interaction: primary button, current tab mark, focus, link hover. |
 | `--color-positive` | `#1F7A4D` | A positive stance. Also the Published pill and the success banner: border and text. |
 | `--color-caution` | `#9A6700` | A mixed stance. |
-| `--color-negative` | `#B42318` | A negative stance. |
+| `--color-negative` | `#B42318` | A negative stance. Also failure, invalid fields, and destructive actions. The danger button uses this fill with `--color-canvas` text. |
 | `--color-divided` | `#FFF200` | A reading with no majority. Same yellow in every mood. |
 | `--color-experience-substantial` | `#2F5BD0` | Substantial-to-completion pill text and border, the Audience overall toggle, and the Draft pill. |
 | `--color-experience-substantial-soft` | `#E7EEFB` | Substantial-to-completion pill fill. |
@@ -166,10 +172,13 @@ A button must not throw away its font size. Do not set `font: inherit` on a butt
 | Class | Treatment |
 | --- | --- |
 | `button` | Metadata size. The base rule. A later rule must not replace it with the page body size. |
-| `.btn` | Metadata size, `--radius-sm`, padding `0.7rem 0.95rem`, pointer, hover, active press, disabled and `aria-busy`. |
-| `.btn-primary` | Accent fill, accent-contrast text. The page's main action. |
-| `.btn-secondary` | Surface fill, strong border, primary text. Hover border becomes accent. |
-| `.btn-ghost` | No border, secondary text, tighter inline padding. |
+| `.btn` | Metadata size, weight 560, `--radius-sm`, padding `0.7rem 0.95rem`, at least 2.375rem tall, pointer, hover, active press, focus-visible, disabled, and `aria-busy`. |
+| `.btn-primary` | Accent fill, accent-contrast text. The page's main constructive action: save, publish, sign in. |
+| `.btn-secondary` | Surface fill, strong border, primary text. Hover border becomes accent. Supporting actions, including cancel and sign out. |
+| `.btn-ghost` | No border, secondary text, tighter inline padding. Low-priority actions. |
+| `.btn-danger` | Negative fill, canvas text. The final destructive confirmation only. |
+| `.btn-danger-outline` | Negative text, a restrained negative border, transparent fill. The destructive action before that confirmation. |
+| `.btn-swap` | Stacks the idle and loading labels so the button keeps its size while `aria-busy` is set. |
 | `.btn-large` | Wider padding only. The home hero action. The label stays `--text-meta`. |
 | `.share-banner-action` | Still a `.btn`. Surface fill on the share banner, because that banner is already accent. |
 | `.menu-button` | Header menu only. A 2.5rem circle. Deep navy from the chart stage, near-white icon. Not a `.btn`. |
@@ -302,6 +311,8 @@ These are allowed to differ. They are not unfinished cleanup.
 | `.btn-large` exists only for the home hero. | Wider padding on the entry actions. The label stays `--text-meta`, the same size as every other button. |
 | The header search is `--text-meta`. | It is a compact navigation control. The search page field stays `--text-body`. |
 | The header menu uses the chart-stage navy, not accent. | Accent inverts in dark mode. The menu stays a deep navy disc with a light icon in every mood. The pill and the circle are fully rounded. That radius is the control's shape, not a theme radius. |
+| Settings page titles are 1.75rem. Settings section headings are 1.1875rem. The identity name is 1.125rem. Avatar initials are 1rem. | Settings is a control surface, not an editorial page. These sizes belong to the shared settings classes. Do not resize them on one page, and do not apply them to the dashboard list labels. |
+| A settings biography or deletion note uses a 6.5rem minimum height. | The shared review textarea stays 11rem. These fields are short account text, not the review composer. |
 
 ### Known leftovers
 
@@ -325,6 +336,28 @@ Measured on Core, light mode, before the corrections in this change. Sizes are c
 | Page title | 40px `h1` | 40px `h1` | 40px `h1` | 40px `h1` | unchanged, `--text-h1` |
 | Fact label | 14px, muted | 14px, muted | — | — | unchanged, `--text-meta` |
 
-Page introductions (sign in, discover, compare, settings) stay `.lede` at 1.15rem. They are not the synopsis, so they were not resized.
+Page introductions (sign in, discover, compare) stay `.lede` at 1.15rem. They are not the synopsis, so they were not resized. Settings uses the classes in section 14 and does not use `.lede`.
 
 The live homepage is a centered board. Show How You Feel, the polar Execution breakdown, and Share Your Take share one column, and the breakdown is centered on that column. The diamonds sit toward the middle of the board. Dive Into The Details and the share card share the other column, and the card is centered on that column. The review actions are centered under the board. The diamonds — `DiamondPairArt`, inner Enjoyment and outer Execution, with the larger emblem outline — and the breakdown, the same radar as `EvaluationGraph`, are illustrative. None of these marks is a published evaluation. They use the shared painters and theme tokens.
+
+## 14. Settings and account management
+
+This section governs settings, profile editing, appearance preferences, account deletion, and the confirmation dialog. It does not govern the homepage, discover pages, or review visualizations. The dashboard list labels stay `.account-section`. Do not invent a setting the product does not already perform.
+
+Use one `.settings-layout` column, at most 42rem wide. Group what exists. Profile, appearance, and deletion are enough for the current account. Do not add a navigation rail for that set. Do not put each row in its own card. One `.settings-section` surface holds a group. Surfaces use `--color-surface`, `--color-border`, `--radius-lg`, and `--space-5` padding. Sections are `--space-5` apart.
+
+A section heading may include one icon from `src/components/account/settings-icons.tsx`. The icon is decorative. Sentence case. No uppercase labels and no extra paragraph unless the control's timing would otherwise be unclear. Appearance says “Changes apply immediately.” because those controls have no Save button.
+
+A `.settings-row` places the title on the left and the control on the right, vertically centered. `.settings-row-top` is for a control taller than one line, such as the mood radios. Related rows are separated by a `--color-border` divider. Below 720px the control wraps under the title. Profile editing keeps the label above the input, inside `.settings-fields`. Short inputs stop at 22rem. The biography stops at 28rem. Below 720px they use the column width.
+
+`.switch` is for an on/off preference that applies immediately. It is 2.75rem by 1.5625rem, with a neutral track, an accent track when on, and a surface thumb. The change takes `--motion-normal`. `.settings-radio` is for a mutually exclusive choice. Deletion reasons reuse `.choice` with the same radio mark. Do not leave a settings control on the browser's native appearance. Do not use a switch as a button.
+
+`.account-identity` is the account block: a circular avatar, the display name, `@username` when the account has one, the email, and the verification status. No portrait uses initials on a neutral surface. Do not paint a decorative gradient. An `http`, `https`, or site-path `avatarUrl` may fill the circle. View profile is `.btn-secondary`.
+
+Destructive account actions sit in `.danger-zone` at the bottom of settings. The border mixes `--color-negative` into `--color-border`. The fill mixes a little `--color-negative-soft` into the surface. The heading and warning icon use `--color-negative`. The explanation states the real consequence: sign-out, no return to this account, the email can be used again, and published evaluations stay public. The button is `.btn-danger-outline` and reads “Delete account”. It opens the deletion page. It does not sit beside Save profile.
+
+The deletion page repeats that zone and keeps the existing reason step. The final dialog is `.confirm-dialog`. Cancel is `.btn-secondary`. The confirming button is `.btn-danger` and reads “Permanently delete account”. Do not label it Continue or OK. The dialog explains that sign-in to this account ends, the email can be used for a new account, and published evaluations remain. Escape and Cancel close it. Focus moves to the dialog, Tab reaches Cancel first, focus stays inside the dialog, and it returns to the button that opened it. The backdrop is not a second tab stop.
+
+Success uses `.builder-status`. Profile save says “Profile saved.” Failure uses `.form-error`. A missing display name uses `.field-missing` on that field and a `--color-negative` border. A required label uses `.field-label-required`. Do not announce success before the action returns.
+
+Sign out stays `.btn-secondary`. Red is not for navigation, cancel, or closing a dialog.

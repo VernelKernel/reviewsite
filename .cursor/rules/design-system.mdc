@@ -29,7 +29,7 @@ These are themes, not separate applications.
 7. Preserve the same information architecture across moods.
 8. Every new component must work under all themes.
 9. Light/dark mode is independent of mood. Do not create a separate theme per combination.
-10. Never use positive/negative semantic colors as brand colors. Accent means interaction. Green, amber, and red mean evaluation state, and never alone.
+10. Never use positive/negative semantic colors as brand colors. Accent means interaction. Green, amber, and red mean evaluation state, and never alone. Destructive actions and failures also use red, with a visible label. They are not the brand.
 11. Interactive controls require `cursor: pointer` plus hover, focus-visible, active, disabled, and loading states where applicable.
 12. Motion must be restrained and functional. Respect `prefers-reduced-motion`.
 13. If a new visual property is needed, first determine whether it belongs in the token system.
@@ -42,4 +42,5 @@ These are themes, not separate applications.
 20. The default mood is `core`, overridable with `NEXT_PUBLIC_DEFAULT_MOOD`.
 21. `docs/UI_DESIGN_CONSTITUTION.md` is the authority for which token and which shared class a piece of content uses. Read it before adding or restyling a page.
 22. Equivalent content uses the shared class for that role. Do not override its font size, color, or weight on one page.
-23. A work synopsis is `.synopsis`. A page introduction is `.lede`. A one-line review impression is `.impression-line`. A review comment uses `.prose` at `--text-meta`. Buttons use `.btn` and a variant. A Draft or Published state is `.state-pill` with `.state-pill-draft` or `.state-pill-published`.
+23. A work synopsis is `.synopsis`. A page introduction is `.lede`. A one-line review impression is `.impression-line`. A review comment uses `.prose` at `--text-meta`. Buttons use `.btn` and a variant (`btn-primary`, `btn-secondary`, `btn-ghost`, `btn-danger`, `btn-danger-outline`). A Draft or Published state is `.state-pill` with `.state-pill-draft` or `.state-pill-published`.
+24. Settings and account deletion follow section 14 of `docs/UI_DESIGN_CONSTITUTION.md`. Use `.settings-page`, `.settings-section`, `.settings-row`, `.account-identity`, `.switch`, and `.danger-zone`. Do not invent settings the product does not have. Do not use a danger button for sign out.

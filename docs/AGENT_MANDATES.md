@@ -12,13 +12,15 @@ The page default is `--text-meta`. A role does not take its size by inheriting t
 
 ## Buttons
 
-Every button is `--text-meta`. On Core that is 14px. That includes `.btn`, chips, segmented controls, filters, toggles, menu items, and any other `<button>`. A wider hero action (`.btn-large`) may use wider padding. Its label stays `--text-meta`.
+Every button is `--text-meta`. On Core that is 14px. That includes `.btn`, chips, segmented controls, filters, toggles, menu items, and any other `<button>`. A `.btn` label is weight 560. A wider hero action (`.btn-large`) may use wider padding. Its label stays `--text-meta`.
+
+`.btn-primary` is the constructive action. `.btn-secondary` is a supporting action, including cancel and sign out. `.btn-ghost` is a low-priority action. `.btn-danger` is the solid red confirmation. `.btn-danger-outline` is the earlier destructive step. Do not use either danger class for sign out, cancel, or an ordinary link. A button that changes its label while busy uses `.btn-swap` so the control keeps its size. Settings follow section 14 of `docs/UI_DESIGN_CONSTITUTION.md`.
 
 A button must not throw away its font size. Do not set `font: inherit` on a button. That shorthand discards `font-size` and the control then adopts the page body size, `--text-body`. Use `font-family: inherit` and keep `font-size: var(--text-meta)`. Do not leave a button to inherit the blanket page size.
 
 ## Status banners
 
-A success uses `.builder-status`. A failure uses `.form-error`. Both stay `--text-meta`.
+A success uses `.builder-status`. A failure uses `.form-error`. Both stay `--text-meta`. A saved profile says **Profile saved.**
 
 | State | Class | Border | Fill | Text |
 | --- | --- | --- | --- | --- |
