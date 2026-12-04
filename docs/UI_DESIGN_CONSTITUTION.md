@@ -113,7 +113,7 @@ Weights in use: 400 for body, 560 for display headings and the impression, 620 f
 
 ## 4. Color
 
-Tokens are semantic. Core light is listed. Dark mode and other moods replace the values. Do not paste a hex value into a component.
+Tokens are semantic. Core light is listed. Dark mode and other moods replace the values. Slightly Game-Native keeps Core's positive, caution, negative, and experience colors in both modes, including the soft fills. Its own values are the neutrals, the accent, and the chart stage. Do not paste a hex value into a component.
 
 | Token | Core light | Use |
 | --- | --- | --- |
