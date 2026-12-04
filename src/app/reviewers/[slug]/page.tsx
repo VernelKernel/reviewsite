@@ -26,6 +26,15 @@ function steamProfileFromBio(bio: string | null): string | null {
   return bio.match(STEAM_PROFILE_BIO)?.[1] ?? null;
 }
 
+function reviewExcerpt(body: string, limit = 280): string {
+  if (body.length <= limit) return body;
+  const cut = body.slice(0, limit);
+  if (/\s/.test(body[limit] ?? "")) return `${cut.trimEnd()}...`;
+  const lastBreak = cut.search(/\s\S*$/);
+  if (lastBreak <= 0) return "...";
+  return `${cut.slice(0, lastBreak).trimEnd()}...`;
+}
+
 export default async function ReviewerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const reviewer = await getReviewer(slug);
@@ -86,7 +95,7 @@ export default async function ReviewerPage({ params }: { params: Promise<{ slug:
                   Review
                 </a>
               </header>
-              {evaluation.review?.body ? <p className="excerpt-body">{evaluation.review.body.slice(0, 280)}</p> : null}
+              {evaluation.review?.body ? <p className="excerpt-body">{reviewExcerpt(evaluation.review.body)}</p> : null}
               {steamProfile ? (
                 <p className="provenance">
                   Reviews imported from their Steam profile:{" "}
