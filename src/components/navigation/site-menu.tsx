@@ -62,13 +62,16 @@ export function SiteMenu({ account }: { account: SiteMenuAccount | null }) {
     <>
       <button
         ref={buttonRef}
-        className="btn btn-secondary"
+        className="menu-button"
         type="button"
+        aria-label="Menu"
         aria-expanded={open}
         aria-controls="site-nav-drawer"
         onClick={() => setOpen(true)}
       >
-        Menu
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M3.5 5.25h13M3.5 10h13M3.5 14.75h13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
       </button>
       {open
         ? createPortal(

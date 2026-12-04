@@ -1,3 +1,4 @@
+import { HeaderSearch } from "./header-search";
 import { NavLinks } from "./nav-links";
 import { SiteMenu, type SiteMenuAccount } from "./site-menu";
 
@@ -14,15 +15,7 @@ export function SiteHeader({ account = null }: { account?: SiteMenuAccount | nul
         </a>
         <NavLinks />
         <div className="header-tools">
-          <form className="search-form" action="/search" method="get" role="search">
-            <label className="sr-only" htmlFor="q" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
-              Search works
-            </label>
-            <input id="q" name="q" type="search" placeholder="Search works" />
-            <button className="btn btn-secondary" type="submit">
-              Search
-            </button>
-          </form>
+          <HeaderSearch />
           <SiteMenu account={account} />
         </div>
       </div>

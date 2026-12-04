@@ -96,7 +96,7 @@ Use the class. Do not restyle the content in the page.
 | Diamond legend | `.diamond-reading-legend` | 0.625rem (10px) | muted | The two key lines under the evaluation diamonds, centered on the card: "inner diamond — Enjoyment" and "outer diamond — Execution". The words start together. Not a heading. |
 | Card label | `h4`, `h5`, `h6` | `--text-meta` | primary | Critics and Audience labels on a catalog card. Not a section heading. |
 | Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
-| Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | |
+| Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | Primary links are text. Hover and the current page draw a 1px underline. They are not buttons. |
 | Chip | `.chip` | `--text-meta` | secondary | |
 | Experience pill | `.experience-pill` | `--text-meta` | `--color-experience-substantial` or `--color-experience-limited` | Dashboard label only. Substantial to Completion is a blue border, light blue fill, and blue text. Limited Completion is a gold border, light yellow fill, and gold text. Not a button. |
 | Publication state | `.state-pill` | `--text-meta` | `--color-experience-substantial` or `--color-positive` | Draft and Published, wherever a review's state is named. `.state-pill-draft` is a blue border, light blue fill (`--color-experience-substantial-soft`), and blue text. `.state-pill-published` is a green border, light green fill (`--color-positive-soft`), and green text. Same shape as `.experience-pill`. A label, not a button. Any other state stays `.meta`. |
@@ -172,14 +172,16 @@ A button must not throw away its font size. Do not set `font: inherit` on a butt
 | `.btn-ghost` | No border, secondary text, tighter inline padding. |
 | `.btn-large` | Wider padding only. The home hero action. The label stays `--text-meta`. |
 | `.share-banner-action` | Still a `.btn`. Surface fill on the share banner, because that banner is already accent. |
+| `.menu-button` | Header menu only. A 2.5rem circle. Deep navy from the chart stage, near-white icon. Not a `.btn`. |
 
-Do not invent a new button class for a new page.
+Do not invent a new button class for a new page. The header menu is the exception: `.btn` would put the rectangular field treatment back on that circle.
 
 ### Other controls
 
 | Element | Class | Rule |
 | --- | --- | --- |
 | Text field, select, textarea | `.field` controls and `.search-form input` | Declare `--text-body`. Evaluation builder fields declare `--text-meta`. |
+| Header search | `.header-search` | One pill in the header, 2.5rem tall. Soft fill, no resting border, no drop shadow. Declares `--text-meta`. Not the search page field. |
 | Choice chip | `.chip` | Metadata size. Current chip uses an accent border. |
 | Publication state | `.state-pill` | Draft and Published labels. Metadata size, full radius, same padding as `.experience-pill`. Not a button. |
 | Segmented control | `.shape-segment button` | Metadata size. The checked segment is accent. |
@@ -230,13 +232,17 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 ## 7. Navigation and interaction
 
-The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header.
+The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header. The logo and the tagline stay. The bar stays one compact row on `--color-canvas`, with the hairline along the bottom. The controls are centered on that row.
 
-Primary links are Games, Movies, and About. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games, Movies, and About. They are text links, not buttons. Resting color is secondary. Hover and the current page (`aria-current="page"`) use primary text and a 1px underline that grows from the left. Mood and color mode stay in the appearance control. They are not primary navigation.
 
-Current location uses `aria-current`, not a second color invented for that page. Tabs and nav items share the accent mark described above.
+The header search is `.header-search`, separate from the search page's `.search-form`. It is one pill, 2.5rem tall, filled with a soft mix of the border and the canvas. No resting border and no drop shadow. A magnifying glass sits in the left edge. The placeholder is "Find a game or movie". Enter submits `/search`. Ctrl+K and Command+K focus the field. Focus draws a soft ring on the pill from `--color-focus-ring`. The field uses `--text-meta` because it is a compact navigation control.
 
-Hover, active, and focus-visible are required on buttons, chips, nav rows, and links that look like controls. Focus uses `--color-focus-ring` with a 2px outline.
+The header menu is `.menu-button`, a 2.5rem circle, the same height as the search pill. The fill mixes `--color-chart-stage` into `--color-chart-stage-end`, the deep navy already used for the chart backing, close to the mark. The icon uses `--color-chart-label`, so it stays light in every mood. It is not a `.btn`. Hover shifts the mix toward the lighter stage color. Active uses the stage end. Focus uses the focus ring. The accessible name stays Menu.
+
+Current location uses `aria-current`, not a second color invented for that page. Record tabs keep the accent underline. Primary links use the text-color underline above.
+
+Hover, active, and focus-visible are required on buttons, chips, nav rows, and links that look like controls. Focus uses `--color-focus-ring` with a 2px outline. The header search shows that ring on the pill, and the field itself does not draw a second outline.
 
 ## 8. Responsive behavior
 
@@ -294,6 +300,8 @@ These are allowed to differ. They are not unfinished cleanup.
 | Share-card and Open Graph images set their own pixel sizes. | They are exported images, not the page. |
 | Sample game lists may use denser cards than the catalog. | They are layout studies. They still consume tokens. |
 | `.btn-large` exists only for the home hero. | Wider padding on the entry actions. The label stays `--text-meta`, the same size as every other button. |
+| The header search is `--text-meta`. | It is a compact navigation control. The search page field stays `--text-body`. |
+| The header menu uses the chart-stage navy, not accent. | Accent inverts in dark mode. The menu stays a deep navy disc with a light icon in every mood. The pill and the circle are fully rounded. That radius is the control's shape, not a theme radius. |
 
 ### Known leftovers
 
@@ -318,3 +326,5 @@ Measured on Core, light mode, before the corrections in this change. Sizes are c
 | Fact label | 14px, muted | 14px, muted | — | — | unchanged, `--text-meta` |
 
 Page introductions (sign in, discover, compare, settings) stay `.lede` at 1.15rem. They are not the synopsis, so they were not resized.
+
+The live homepage is a centered board. Show How You Feel, the polar Execution breakdown, and Share Your Take share one column, and the breakdown is centered on that column. The diamonds sit toward the middle of the board. Dive Into The Details and the share card share the other column, and the card is centered on that column. The review actions are centered under the board. The diamonds — `DiamondPairArt`, inner Enjoyment and outer Execution, with the larger emblem outline — and the breakdown, the same radar as `EvaluationGraph`, are illustrative. None of these marks is a published evaluation. They use the shared painters and theme tokens.

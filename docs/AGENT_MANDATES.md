@@ -8,7 +8,7 @@ Common content and messages use the normal size, `--text-meta`. That includes fo
 
 The page default is `--text-meta`. A role does not take its size by inheriting that default, and it does not take a size from whatever wraps it. Each role sets `font-size` on its own class. Do not set `font: inherit` on text or on a control. That shorthand throws the size away.
 
-`--text-body` belongs only to text fields, selects, and textareas. Those controls set it themselves. Evaluation builder fields set `--text-meta`. A reviewer biography or source note is `.meta`, not `.lede`.
+`--text-body` belongs only to text fields, selects, and textareas. Those controls set it themselves. Evaluation builder fields set `--text-meta`. The header search is the other exception: it is a compact navigation control and sets `--text-meta`. A reviewer biography or source note is `.meta`, not `.lede`.
 
 ## Buttons
 
