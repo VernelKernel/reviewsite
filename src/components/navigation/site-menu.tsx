@@ -8,7 +8,6 @@ import { logout } from "@/lib/auth/actions";
 const browse = [
   { href: "/games", label: "Games" },
   { href: "/movies", label: "Movies" },
-  { href: "/about", label: "About" },
 ];
 
 export type SiteMenuAccount = {

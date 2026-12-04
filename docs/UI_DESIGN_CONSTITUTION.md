@@ -45,7 +45,7 @@ Sizes, Core light, at a 16px root:
 
 | Token | Core value | Role |
 | --- | --- | --- |
-| `--text-display` | 3.25rem (52px) | `.display` only. Marketing and the about statement. Not a work title. |
+| `--text-display` | 3.25rem (52px) | `.display` only. Marketing and the homepage statement. Not a work title. |
 | `--text-h1` | 2.5rem (40px) | Page title. The work title, the record title, the evaluation title, and ordinary `h1` elements. |
 | `--text-h2` | 1.85rem (29.6px) | Editorial section title. `h2` inside a normal page, such as Related works. |
 | `--text-h3` | 1.35rem (21.6px) | Subheading and the wordmark size. Default `h3`. |
@@ -86,7 +86,6 @@ Use the class. Do not restyle the content in the page.
 | Failure banner | `.form-error` | `--text-meta` | `--color-negative` | A failed save or a missing requirement. Red border, pink fill (`--color-negative-soft`), red text. |
 | Success banner | `.builder-status` | `--text-meta` | `--color-positive` | A saved draft or a published note. Green border, light green fill (`--color-positive-soft`), green text. The draft note says “Draft saved”. The published note says “Published.” Both add the review-experience placement sentence. |
 | Common message | `.empty`, `.evaluation-chart-empty`, `.field-missing` | `--text-meta` | primary, or `--color-negative` for `.field-missing` | Empty states, chart placeholders, and the note under a field that is missing. The same size as labels. Not a heading, not `.lede`, and not body type. A missing field also uses a `--color-negative` border on that control. |
-| About essay | `.prose` | `--text-meta` | primary | The about page essay. The page title above it stays `h1`. |
 | Account section | `.account-section h2` | `--text-meta` | primary | Reviews, followed reviewers, and tools on the account. A list label, not an editorial section title. Not a settings heading. |
 | Settings page title | `.settings-page h1` | 1.75rem (28px) | primary | Settings and delete account. Display font, weight 560. Smaller than the editorial page title because the page is a control surface. |
 | Settings section heading | `.settings-section h2`, `.danger-zone h2` | 1.1875rem (19px) | primary, or `--color-negative` in the danger zone | Sentence case. Display font, weight 560. An icon may sit beside it. |
@@ -243,7 +242,7 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header. The logo and the tagline stay. The bar stays one compact row on `--color-canvas`, with the hairline along the bottom. The controls are centered on that row.
 
-Primary links are Games, Movies, and About. They are text links, not buttons. Resting color is secondary. Hover and the current page (`aria-current="page"`) use primary text and a 1px underline that grows from the left. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games and Movies. They are text links, not buttons. Resting color is secondary. Hover and the current page (`aria-current="page"`) use primary text and a 1px underline that grows from the left. Mood and color mode stay in the appearance control. They are not primary navigation.
 
 The header search is `.header-search`, separate from the search page's `.search-form`. It is one pill, 2.5rem tall, filled with a soft mix of the border and the canvas. No resting border and no drop shadow. A magnifying glass sits in the left edge. The placeholder is "Find a game or movie". Enter submits `/search`. Ctrl+K and Command+K focus the field. Focus draws a soft ring on the pill from `--color-focus-ring`. The field uses `--text-meta` because it is a compact navigation control.
 

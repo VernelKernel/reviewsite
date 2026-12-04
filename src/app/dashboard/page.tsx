@@ -89,17 +89,6 @@ export default async function DashboardPage() {
       <div className="account-block account-block-wide">
         <p className="kicker">Account</p>
         <h1>{user.profile?.displayName ?? "Your account"}</h1>
-        <p className="meta">{user.email}</p>
-        <div className="hero-actions">
-          {user.profile ? (
-            <a className="btn btn-secondary" href={reviewerHref(user.profile.slug)}>
-              Public profile
-            </a>
-          ) : null}
-          <a className="btn btn-secondary" href="/settings">
-            Settings
-          </a>
-        </div>
 
         <section className="account-section" aria-labelledby="reviews-heading">
           <h2 id="reviews-heading">Reviews</h2>
