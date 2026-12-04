@@ -50,7 +50,7 @@ Sizes, Core light, at a 16px root:
 | `--text-h2` | 1.85rem (29.6px) | Editorial section title. `h2` inside a normal page, such as Related works. |
 | `--text-h3` | 1.35rem (21.6px) | Subheading and the wordmark size. Default `h3`. |
 | `--text-body` | 1.0625rem (17px) | Text fields, selects, and textareas only. The control sets this size itself. |
-| `--text-meta` | 0.875rem (14px) | Metadata, labels, review comments, the work synopsis, the one-line impression, fact values, navigation, buttons, chips. |
+| `--text-meta` | 0.875rem (14px) | Metadata, labels, review comments, the work synopsis, the one-line impression, fact values, record navigation, buttons, chips. |
 | `--text-micro` | 0.75rem (12px) | Kickers, captions, and uppercase panel labels. |
 
 `--text-lede` does not exist. The page introduction is the class `.lede` at `1.15rem` with `--color-text-secondary`. That size is part of the shared class, not a per-page choice. Do not set a different font size on `.lede`.
@@ -101,7 +101,8 @@ Use the class. Do not restyle the content in the page.
 | Diamond legend | `.diamond-reading-legend` | 0.625rem (10px) | muted | The two key lines under the evaluation diamonds, centered on the card: "inner diamond — Enjoyment" and "outer diamond — Execution". The words start together. Not a heading. |
 | Card label | `h4`, `h5`, `h6` | `--text-meta` | primary | Critics and Audience labels on a catalog card. Not a section heading. |
 | Button label | `.btn`, and every other `button` | `--text-meta` | depends on variant | See section 6. Never the page body size. |
-| Navigation | `.nav-links a`, `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | Primary links are text. Hover and the current page draw a 1px underline. They are not buttons. |
+| Primary category link | `.nav-category` | 1rem (16px) | `--color-nav-foreground`; Games or Movies color when hovered, focused, or current | Space Grotesk, weight 600. Games and Movies only. Icon, label, and a diamond that stays inside the link. Not a button, and not an underline. About is not in this row. |
+| Record navigation | `.record-tabs a`, `.evaluation-nav a`, `.work-nav-action` | `--text-meta` | secondary, current item primary | Record tabs keep the accent underline. They are not the primary category links. |
 | Chip | `.chip` | `--text-meta` | secondary | |
 | Experience pill | `.experience-pill` | `--text-meta` | `--color-experience-substantial` or `--color-experience-limited` | Dashboard label only. Substantial to Completion is a blue border, light blue fill, and blue text. Limited Completion is a gold border, light yellow fill, and gold text. Not a button. |
 | Publication state | `.state-pill` | `--text-meta` | `--color-experience-substantial` or `--color-positive` | Draft and Published, wherever a review's state is named. `.state-pill-draft` is a blue border, light blue fill (`--color-experience-substantial-soft`), and blue text. `.state-pill-published` is a green border, light green fill (`--color-positive-soft`), and green text. Same shape as `.experience-pill`. A label, not a button. Any other state stays `.meta`. |
@@ -118,7 +119,7 @@ Tokens are semantic. Core light is listed. Dark mode and other moods replace the
 | Token | Core light | Use |
 | --- | --- | --- |
 | `--color-text-primary` | `#17191C` | Titles, fact values, primary review comments, the impression, primary buttons' contrast. |
-| `--color-text-secondary` | `#34383D` | Page introductions, the synopsis, nav links at rest, secondary buttons' border context. |
+| `--color-text-secondary` | `#34383D` | Page introductions, the synopsis, secondary buttons' border context. |
 | `--color-text-muted` | `#737981` | Labels, metadata, kickers, supporting review comments, panel labels. |
 | `--color-canvas` | `#F7F7F5` | Page background. |
 | `--color-surface` | `#FFFFFF` | Cards, fields, secondary buttons. |
@@ -137,7 +138,17 @@ Tokens are semantic. Core light is listed. Dark mode and other moods replace the
 
 Stance text uses `.stance-positive`, `.stance-mixed`, and `.stance-negative`. Those classes are the only place evaluation color is applied to words. Do not color a heading or a button with them.
 
-Links inherit their parent's text color and underline. Hover uses accent. A link inside muted comment text stays muted until hover.
+Games and Movies navigation colors are entertainment identity. They are not a positive stance, a mixed stance, success, warning, or error. Do not point `.nav-category` at `--color-positive`, `--color-caution`, or their soft fills. Every mood uses the same values. Dark mode replaces them.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--color-nav-foreground` | `#1B3A5C` | `#E6EDF5` | Resting Games and Movies ink. FRAME navy in light mode. |
+| `--color-nav-games` | `#247B53` | `#74CFA0` | Games foreground and diamond on hover, focus, and the current page. |
+| `--color-nav-games-soft` | `#DCEEE3` | `#1C3D30` | Games fill on hover, focus, and the current page. |
+| `--color-nav-movies` | `#A16A19` | `#E4B56A` | Movies foreground and diamond on hover, focus, and the current page. |
+| `--color-nav-movies-soft` | `#F5E8D2` | `#3A2E1A` | Movies fill on hover, focus, and the current page. |
+
+Links inherit their parent's text color and underline. Hover uses accent. A link inside muted comment text stays muted until hover. Primary navigation in section 7 does not use accent for its hover color.
 
 Disabled controls drop to opacity 0.55 and `cursor: not-allowed`.
 
@@ -242,13 +253,19 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header. The logo and the tagline stay. The bar stays one compact row on `--color-canvas`, with the hairline along the bottom. The controls are centered on that row.
 
-Primary links are Games and Movies. They are text links, not buttons. Resting color is secondary. Hover and the current page (`aria-current="page"`) use primary text and a 1px underline that grows from the left. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games and Movies. They share `.nav-category`. About is not in the header. They are links, not buttons, and they are not outlined controls. The resting link has a transparent fill and no border. Mood and color mode stay in the appearance control. They are not primary navigation.
+
+Games and Movies use Space Grotesk (`var(--font-space-grotesk)`, loaded in the root layout). The label is 1rem and weight 600. The icon is 20px, 8px from the label. Horizontal padding is 16px. The radius is 8px. The link is 2.5rem tall, the same height as the mark and the search pill, so the header row stays at its current height. Resting ink is `--color-nav-foreground`. Hover, keyboard focus, and the current page use that category's fill and ink. The link's box does not change size between those states.
+
+Each category link holds its diamond in `.nav-category-clip`, which is the link's box with overflow hidden. The link itself stays `overflow: visible` so the focus ring is not clipped. The diamond is a 6px square, rotated 45 degrees, centered under the icon and label, with its box 5px above the link's bottom edge. It does not take pointer events. At rest it is scale 0 and opacity 0. Hover and focus scale it to 1 and fade it to 1. Leaving returns it to scale 0 and opacity 0. The 45-degree rotation stays in both states. The current page (`aria-current="page"`) keeps its category fill, ink, and diamond. Hovering the other category does not clear that current state.
+
+The icon lifts 1px, rotates -8 degrees, and scales to 1.1 on hover and keyboard focus. Motion is 220ms ease-out on transform, opacity, color, and fill. Nothing loops. `prefers-reduced-motion` already removes transitions. Do not grow the header, shift the other links, or let the diamond draw outside the link. Do not add About to this row.
 
 The header search is `.header-search`, separate from the search page's `.search-form`. It is one pill, 2.5rem tall, filled with a soft mix of the border and the canvas. No resting border and no drop shadow. A magnifying glass sits in the left edge. The placeholder is "Find a game or movie". Enter submits `/search`. Ctrl+K and Command+K focus the field. Focus draws a soft ring on the pill from `--color-focus-ring`. The field uses `--text-meta` because it is a compact navigation control.
 
 The header menu is `.menu-button`, a 2.5rem circle, the same height as the search pill. The fill mixes `--color-chart-stage` into `--color-chart-stage-end`, the deep navy already used for the chart backing, close to the mark. The icon uses `--color-chart-label`, so it stays light in every mood. It is not a `.btn`. Hover shifts the mix toward the lighter stage color. Active uses the stage end. Focus uses the focus ring. The accessible name stays Menu.
 
-Current location uses `aria-current`, not a second color invented for that page. Record tabs keep the accent underline. Primary links use the text-color underline above.
+Current location uses `aria-current`. Record tabs keep the accent underline. Games and Movies use the category fill, ink, and diamond above.
 
 Hover, active, and focus-visible are required on buttons, chips, nav rows, and links that look like controls. Focus uses `--color-focus-ring` with a 2px outline. The header search shows that ring on the pill, and the field itself does not draw a second outline.
 
@@ -308,6 +325,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | Share-card and Open Graph images set their own pixel sizes. | They are exported images, not the page. |
 | Sample game lists may use denser cards than the catalog. | They are layout studies. They still consume tokens. |
 | `.btn-large` exists only for the home hero. | Wider padding on the entry actions. The label stays `--text-meta`, the same size as every other button. |
+| Primary category links are 1rem Space Grotesk, weight 600. | Games and Movies are the expressive primary navigation. About is not in the header. The radius is 8px and the motion is 220ms. Those values belong to `.nav-category`. They do not follow a mood's metadata size or radius. The page body font does not change. |
 | The header search is `--text-meta`. | It is a compact navigation control. The search page field stays `--text-body`. |
 | The header menu uses the chart-stage navy, not accent. | Accent inverts in dark mode. The menu stays a deep navy disc with a light icon in every mood. The pill and the circle are fully rounded. That radius is the control's shape, not a theme radius. |
 | Settings page titles are 1.75rem. Settings section headings are 1.1875rem. The identity name is 1.125rem. Avatar initials are 1rem. | Settings is a control surface, not an editorial page. These sizes belong to the shared settings classes. Do not resize them on one page, and do not apply them to the dashboard list labels. |

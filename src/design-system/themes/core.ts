@@ -1,4 +1,5 @@
 import type { Theme } from "../theme-types";
+import { categoryNavColors } from "./category-nav";
 
 export const coreTheme: Theme = {
   id: "core",
@@ -34,6 +35,7 @@ export const coreTheme: Theme = {
       chartStageEnd: "#10243C",
       chartGrid: "#D5DEE6",
       chartLabel: "#F2F6FA",
+      ...categoryNavColors.light,
     },
     dark: {
       canvas: "#121417",
@@ -64,6 +66,7 @@ export const coreTheme: Theme = {
       chartStageEnd: "#10243C",
       chartGrid: "#D5DEE6",
       chartLabel: "#F2F6FA",
+      ...categoryNavColors.dark,
     },
   },
   typography: {

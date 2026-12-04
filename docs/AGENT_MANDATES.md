@@ -8,7 +8,7 @@ Common content and messages use the normal size, `--text-meta`. That includes fo
 
 The page default is `--text-meta`. A role does not take its size by inheriting that default, and it does not take a size from whatever wraps it. Each role sets `font-size` on its own class. Do not set `font: inherit` on text or on a control. That shorthand throws the size away.
 
-`--text-body` belongs only to text fields, selects, and textareas. Those controls set it themselves. Evaluation builder fields set `--text-meta`. The header search is the other exception: it is a compact navigation control and sets `--text-meta`. A reviewer biography or source note is `.meta`, not `.lede`.
+`--text-body` belongs only to text fields, selects, and textareas. Those controls set it themselves. Evaluation builder fields set `--text-meta`. The header search is the other exception: it is a compact navigation control and sets `--text-meta`. Primary navigation is also an exception, and it is specified in section 7 of `docs/UI_DESIGN_CONSTITUTION.md`: Games and Movies are 16px Space Grotesk at weight 600. About is not in the header. A reviewer biography or source note is `.meta`, not `.lede`.
 
 ## Buttons
 

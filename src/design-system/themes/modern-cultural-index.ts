@@ -1,4 +1,5 @@
 import type { Theme } from "../theme-types";
+import { categoryNavColors } from "./category-nav";
 
 export const modernCulturalIndexTheme: Theme = {
   id: "modern-cultural-index",
@@ -34,6 +35,7 @@ export const modernCulturalIndexTheme: Theme = {
       chartGrid: "#D8D6E8",
       chartLabel: "#F4F5F8",
       divided: "#FFF200",
+      ...categoryNavColors.light,
     },
     dark: {
       canvas: "#101216",
@@ -64,6 +66,7 @@ export const modernCulturalIndexTheme: Theme = {
       chartGrid: "#D8D6E8",
       chartLabel: "#F4F5F8",
       divided: "#FFF200",
+      ...categoryNavColors.dark,
     },
   },
   typography: {

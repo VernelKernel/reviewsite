@@ -42,6 +42,14 @@ export type ColorTokens = {
   chartStageEnd: string;
   chartGrid: string;
   chartLabel: string;
+  /** Resting primary-nav ink. FRAME navy in light mode. Not a stance color. */
+  navForeground: string;
+  /** Games category navigation. Not the positive stance. */
+  navGames: string;
+  navGamesSoft: string;
+  /** Movies category navigation. Not the mixed stance. */
+  navMovies: string;
+  navMoviesSoft: string;
 };
 
 export type Theme = {

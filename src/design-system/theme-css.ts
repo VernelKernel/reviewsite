@@ -31,6 +31,11 @@ function colorVars(colors: ColorTokens): string {
     `--color-chart-stage-end: ${colors.chartStageEnd}`,
     `--color-chart-grid: ${colors.chartGrid}`,
     `--color-chart-label: ${colors.chartLabel}`,
+    `--color-nav-foreground: ${colors.navForeground}`,
+    `--color-nav-games: ${colors.navGames}`,
+    `--color-nav-games-soft: ${colors.navGamesSoft}`,
+    `--color-nav-movies: ${colors.navMovies}`,
+    `--color-nav-movies-soft: ${colors.navMoviesSoft}`,
   ].join("; ");
 }
 

@@ -1,4 +1,5 @@
 import type { Theme } from "../theme-types";
+import { categoryNavColors } from "./category-nav";
 
 export const cinematicArchiveTheme: Theme = {
   id: "cinematic-archive",
@@ -34,6 +35,7 @@ export const cinematicArchiveTheme: Theme = {
       chartGrid: "#D4D8E0",
       chartLabel: "#F3F0E8",
       divided: "#FFF200",
+      ...categoryNavColors.light,
     },
     dark: {
       canvas: "#0C0D10",
@@ -64,6 +66,7 @@ export const cinematicArchiveTheme: Theme = {
       chartGrid: "#D4D8E0",
       chartLabel: "#F3F0E8",
       divided: "#FFF200",
+      ...categoryNavColors.dark,
     },
   },
   typography: {

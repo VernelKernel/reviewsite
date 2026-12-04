@@ -14,6 +14,10 @@ Use the shared settings classes. Do not restyle one settings page on its own, an
 
 `docs/UI_DESIGN_CONSTITUTION.md` is the global UI guide for FRAME. Read it before adding or restyling a page, component, or message. Use the role and shared class it names. Do not invent a font size, color, or weight for one page.
 
+## Primary navigation
+
+The approved header treatment is in section 7 of `docs/UI_DESIGN_CONSTITUTION.md`. Games and Movies share `.nav-category`. About is not in the header. Category colors are `--color-nav-games` and `--color-nav-movies` with their soft fills. They are entertainment navigation identity, not stance or status colors. The diamond stays inside the link. Do not restore the underline, outline these links as buttons, or grow the header to fit them.
+
 ## Evaluation diamond reading
 
 The full brief is `docs/evaluation-diamond-reading.md`. Follow it on every published evaluation (`/games/{slug}/reviews/{reviewer}` and the movie equivalent). Do not replace this design.

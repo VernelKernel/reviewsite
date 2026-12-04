@@ -1,4 +1,5 @@
 import type { Theme } from "../theme-types";
+import { categoryNavColors } from "./category-nav";
 
 export const editorialObservatoryTheme: Theme = {
   id: "editorial-observatory",
@@ -34,6 +35,7 @@ export const editorialObservatoryTheme: Theme = {
       chartGrid: "#D7DEE8",
       chartLabel: "#F4F1E8",
       divided: "#FFF200",
+      ...categoryNavColors.light,
     },
     dark: {
       canvas: "#1A1714",
@@ -64,6 +66,7 @@ export const editorialObservatoryTheme: Theme = {
       chartGrid: "#D7DEE8",
       chartLabel: "#F4F1E8",
       divided: "#FFF200",
+      ...categoryNavColors.dark,
     },
   },
   typography: {

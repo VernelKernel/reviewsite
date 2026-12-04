@@ -1,4 +1,5 @@
 import type { Theme } from "../theme-types";
+import { categoryNavColors } from "./category-nav";
 
 export const gameNativeTheme: Theme = {
   id: "game-native",
@@ -34,6 +35,7 @@ export const gameNativeTheme: Theme = {
       chartGrid: "#D3DCE6",
       chartLabel: "#F4F6F8",
       divided: "#FFF200",
+      ...categoryNavColors.light,
     },
     dark: {
       canvas: "#101318",
@@ -64,6 +66,7 @@ export const gameNativeTheme: Theme = {
       chartGrid: "#D3DCE6",
       chartLabel: "#F4F6F8",
       divided: "#FFF200",
+      ...categoryNavColors.dark,
     },
   },
   typography: {
