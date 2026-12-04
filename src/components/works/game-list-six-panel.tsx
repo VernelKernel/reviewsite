@@ -4,7 +4,6 @@ import { CriticNestEmblem } from "@/components/evaluations/critic-nest-emblem";
 import { ResetSpinButton, SpinClock } from "@/components/evaluations/spin-clock";
 import { EmblemDownloads } from "@/components/works/emblem-downloads";
 import { GlanceShape } from "@/components/works/glance-shape";
-import { WordEllipsis } from "@/components/works/word-ellipsis";
 import { ArtImage } from "@/components/works/work-art";
 import {
   distributionLabel,
@@ -75,8 +74,10 @@ export function GameListSixPanel({ work }: { work: CardWork }) {
   return (
     <article className="work-card emblem-panel list-six">
       <SpinClock>
-        <a className="list-six-title-link" href={href} aria-label={work.title}>
-          <WordEllipsis className="list-six-title" text={work.title} />
+        <a className="list-six-title-link" href={href}>
+          <h3 className="list-six-title" title={work.title}>
+            {work.title}
+          </h3>
         </a>
         <div className="list-six-top">
           <a className="list-six-cover art-link" href={href} aria-label={work.title}>

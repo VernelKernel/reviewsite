@@ -206,7 +206,7 @@ The comment size is always `--text-meta`. Color changes only with the job: muted
 
 ### Cards
 
-Catalog cards (`.work-card`), compare columns, and the home strip share surface, border, radius, and shadow. A card rests on `--shadow-card` layered with `--shadow-floating`. Its border is a softer mix of `--color-border`. Hover lifts it and leaves `--shadow-floating`. Titles stay compact because the card is a browse object, not a page. A list title that does not fit its line drops the cut-off word and ends with `...`. The games catalog (`/games`) and the movies catalog (`/movies`) use the denser list card: cover, critic nest, and glance shapes, four to a row, with a wide skyscraper column on the right. That card still uses tokens. `/game-list-6` redirects to `/games`.
+Catalog cards (`.work-card`), compare columns, and the home strip share surface, border, radius, and shadow. A card rests on `--shadow-card` layered with `--shadow-floating`. Its border is a softer mix of `--color-border`. Hover lifts it and leaves `--shadow-floating`. Titles stay compact because the card is a browse object, not a page. The games catalog (`/games`) and the movies catalog (`/movies`) use the denser list card: cover, critic nest, and glance shapes, four to a row, with a wide skyscraper column on the right. That card still uses tokens. `/game-list-6` redirects to `/games`.
 
 Cover art uses `.art-well`: the card shadow, plus a hairline inset of `--color-text-primary`. When the art is its own link (`.art-link`), hovering that link lifts the well and scales the image. Hovering the whole card does not.
 
