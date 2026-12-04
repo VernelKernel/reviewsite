@@ -1,4 +1,4 @@
-import { HomeEnjoymentGraph, HomeStageArt } from "@/components/home/home-stage-art";
+import { HomeStageArt } from "@/components/home/home-stage-art";
 
 const heroHref = "/games/castlevania-belmont-s-curse";
 
@@ -16,13 +16,13 @@ export default function HomePage() {
             />
           </a>
           <section className="home-intro">
-            <HomeStageArt />
             <div className="home-intro-copy home-feel">
               <h1 className="display">Show How You Feel</h1>
               <p className="lede">
                 When a score isn't enough, capture that feeling your unique visualized take on games and share it with everyone.
               </p>
             </div>
+            <HomeStageArt />
             <div className="home-cta">
               <div className="home-actions">
                 <a className="btn btn-primary btn-large" href="/review/new?type=game">
@@ -52,7 +52,6 @@ export default function HomePage() {
                 Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, your take deserves more than a score.
               </p>
             </div>
-            <HomeEnjoymentGraph />
           </section>
           
         </section>

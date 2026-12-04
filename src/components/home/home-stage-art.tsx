@@ -22,20 +22,7 @@ const EXECUTION_BREAKDOWN: EvaluationField = {
   ],
 };
 
-const ENJOYMENT_BREAKDOWN: EvaluationField = {
-  label: "Enjoyment",
-  stance: "POSITIVE",
-  axes: [
-    { name: "Engagement", stance: "POSITIVE", mattered: "MATTERS_A_LOT" },
-    { name: "Fun", stance: "POSITIVE", mattered: "MATTERS_A_LOT" },
-    { name: "Immersion", stance: "MIXED", mattered: "QUITE_A_BIT" },
-    { name: "Emotional impact", stance: "POSITIVE", mattered: "QUITE_A_BIT" },
-    { name: "Satisfaction", stance: "POSITIVE", mattered: "MATTERS_A_LOT" },
-    { name: "Replay appeal", stance: "MIXED", mattered: "A_LITTLE" },
-  ],
-};
-
-/** Unlabeled hero marks. The copy may overlap them. */
+/** Unlabeled hero marks. The copy stays clear of them. */
 export function HomeStageArt() {
   return (
     <div className="home-stage-art">
@@ -52,14 +39,5 @@ export function HomeStageArt() {
         <PolarGraph field={EXECUTION_BREAKDOWN} />
       </div>
     </div>
-  );
-}
-
-/** Large Enjoyment polar plot under the Dive Into The Details copy. Same drawing as the breakdown. */
-export function HomeEnjoymentGraph() {
-  return (
-    <section className="home-enjoyment" aria-label="Enjoyment Break Down">
-      <PolarGraph field={ENJOYMENT_BREAKDOWN} />
-    </section>
   );
 }

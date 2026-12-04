@@ -3536,7 +3536,6 @@ html[data-compare="open"] .scroll-top {
   display: grid;
   align-content: start;
   gap: var(--space-8);
-  padding-bottom: 23rem;
 }
 
 .home-entry {
@@ -3571,8 +3570,11 @@ html[data-compare="open"] .scroll-top {
   width: auto;
   max-width: none;
   height: var(--home-figure);
-  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  gap: 0;
+  grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.9fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: var(--space-6);
+  row-gap: var(--space-5);
   pointer-events: none;
 }
 
@@ -3587,25 +3589,33 @@ html[data-compare="open"] .scroll-top {
 
 .home-page .home-intro-copy,
 .home-page .home-cta {
-  max-width: min(32rem, max(20rem, calc(100% - min(calc(20rem * 1.3), calc(39% * 1.3)) - var(--space-6))));
+  max-width: none;
 }
 
 .home-page .home-intro-copy {
-  align-self: end;
+  align-self: start;
   min-height: 0;
-  padding-bottom: var(--space-4);
+  padding-bottom: 0;
 }
 
 .home-page .home-feel {
-  anchor-name: --home-feel;
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .home-page .home-dive {
-  grid-row: 4;
-  align-self: start;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
   padding-bottom: 0;
   padding-top: 0;
-  anchor-name: --home-dive;
+}
+
+.home-page .home-cta {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: center;
+  width: min(22rem, 100%);
 }
 
 .home-cta {
@@ -3621,20 +3631,19 @@ html[data-compare="open"] .scroll-top {
 
 .home-stage-diamonds,
 .home-stage-breakdown {
-  position: absolute;
+  position: relative;
   z-index: 0;
-  grid-column: 1;
   pointer-events: none;
 }
 
 .home-stage-diamonds {
-  position-anchor: --home-feel;
-  left: calc(anchor(right) + var(--space-5));
-  right: auto;
-  bottom: calc(anchor(bottom) - 0.75rem);
-  top: auto;
-  width: min(16rem, 34%);
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  width: min(13.5rem, 100%);
   aspect-ratio: 1;
+  transform: translate(1.75rem, 0.85rem);
 }
 
 .home-stage-outline {
@@ -3661,30 +3670,16 @@ html[data-compare="open"] .scroll-top {
 }
 
 .home-stage-breakdown {
-  position-anchor: --home-dive;
-  left: calc(anchor(right) + var(--space-5));
-  right: auto;
-  top: anchor(top);
-  bottom: auto;
-  width: min(calc(20rem * 1.3), calc(39% * 1.3), calc(100% - 20rem - var(--space-6)));
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  width: min(22rem, 100%);
 }
 
-.home-stage-breakdown .evaluation-chart .evaluation-plot .radar-chart,
-.home-enjoyment .evaluation-chart .evaluation-plot .radar-chart {
+.home-stage-breakdown .evaluation-chart .evaluation-plot .radar-chart {
   max-height: none;
 }
 
-.home-enjoyment {
-  position: absolute;
-  position-anchor: --home-dive;
-  left: calc(anchor(right) + var(--space-5));
-  top: calc(anchor(bottom) + var(--space-8));
-  width: min(calc(20rem * 1.3), calc(39% * 1.3), calc(100% - 20rem - var(--space-6)));
-  margin: 0;
-  pointer-events: none;
-}
-
-.home-enjoyment .radar-dot,
 .home-stage-breakdown .radar-dot {
   cursor: default;
   pointer-events: none;
@@ -4982,23 +4977,6 @@ body:has(.mockup-sheet) .page {
   border-top: var(--border-width) solid var(--color-border);
 }
 
-@media (max-width: 1240px) {
-  .home-page .home-intro-copy,
-  .home-page .home-cta {
-    max-width: min(32rem, 100%);
-  }
-
-  .home-stage-diamonds,
-  .home-stage-breakdown,
-  .home-enjoyment {
-    display: none;
-  }
-
-  .home-page {
-    padding-bottom: 0;
-  }
-}
-
 @media (max-width: 860px) {
   .work-frame,
   .split,
@@ -5051,6 +5029,7 @@ body:has(.mockup-sheet) .page {
     top: auto;
     width: auto;
     height: auto;
+    grid-template-columns: none;
     grid-template-rows: none;
     gap: var(--space-4);
     pointer-events: auto;
@@ -5066,26 +5045,28 @@ body:has(.mockup-sheet) .page {
     padding-block: 0;
   }
 
-  .home-page .home-dive {
+  .home-page .home-feel,
+  .home-page .home-dive,
+  .home-page .home-cta,
+  .home-stage-breakdown {
+    grid-column: auto;
     grid-row: auto;
-    padding-top: 0;
+    width: auto;
+    justify-self: stretch;
   }
 
-  .home-stage-diamonds,
-  .home-stage-breakdown {
+  .home-page .home-feel { order: 1; }
+  .home-stage-breakdown { order: 2; }
+  .home-page .home-dive { order: 3; }
+  .home-page .home-cta { order: 4; }
+
+  .home-stage-diamonds {
     display: none;
   }
 
-  .home-page {
-    padding-bottom: 0;
-  }
-
-  .home-enjoyment {
-    display: block;
-    position: static;
-    width: 100%;
-    margin-top: var(--space-8);
-    pointer-events: auto;
+  .home-stage-breakdown {
+    width: min(22rem, 100%);
+    justify-self: center;
   }
 
   .header-tools,
