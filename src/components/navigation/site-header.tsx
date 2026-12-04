@@ -1,8 +1,7 @@
-import { AppearanceControl } from "./appearance-control";
 import { NavLinks } from "./nav-links";
 import { SiteMenu, type SiteMenuAccount } from "./site-menu";
 
-export function SiteHeader({ mood, mode, account = null }: { mood: string; mode: string; account?: SiteMenuAccount | null }) {
+export function SiteHeader({ account = null }: { account?: SiteMenuAccount | null }) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
@@ -24,7 +23,6 @@ export function SiteHeader({ mood, mode, account = null }: { mood: string; mode:
               Search
             </button>
           </form>
-          <AppearanceControl mood={mood} mode={mode} />
           <SiteMenu account={account} />
         </div>
       </div>

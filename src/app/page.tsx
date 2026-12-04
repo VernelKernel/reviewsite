@@ -1,35 +1,48 @@
-import { HomeStageArt } from "@/components/home/home-stage-art";
-
-const heroHref = "/games/castlevania-belmont-s-curse";
+import { HomeShareCard, HomeStageBreakdown, HomeStageDiamonds } from "@/components/home/home-stage-art";
 
 export default function HomePage() {
   return (
     <main className="page shell home-page">
       <div className="home-hero-band">
         <section className="home-entry">
-          <a className="home-hero-link" href={heroHref}>
-            <img
-              src="/home/castlevania-belmonts-curse.jpg"
-              alt="A review of Castlevania: Belmont's Curse."
-              width={2160}
-              height={2738}
-            />
-          </a>
           <section className="home-intro">
-            <div className="home-intro-copy home-feel">
-              <h1 className="display">Show How You Feel</h1>
-              <p className="lede">
-                When a score isn't enough, capture that feeling your unique visualized take on games and share it with everyone.
-              </p>
+            <div className="home-board">
+              <div className="home-col home-col-feel">
+                <div className="home-intro-copy home-feel">
+                  <h1 className="display">Show How You Feel</h1>
+                  <p className="lede">
+                    When a score isn't enough, capture that feeling your unique visualized take on games and share it with everyone.
+                  </p>
+                </div>
+                <HomeStageBreakdown />
+                <div className="home-intro-copy home-share">
+                  <h1 className="display">Share Your Take</h1>
+                  <p className="lede">
+                    Share any of your reviews with anyone and let them know how you felt about the things you care about overall and in part.
+                  </p>
+                </div>
+              </div>
+              <div className="home-col home-col-dive">
+                <HomeStageDiamonds />
+                <div className="home-intro-copy home-dive">
+                  <h1 className="display">Dive Into The Details</h1>
+                  <p className="lede">
+                    Breakdown your review into the parts that matter most to you.
+                  </p>
+                  <p className="lede">
+                    Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, your take deserves more than a score.
+                  </p>
+                </div>
+                <HomeShareCard />
+              </div>
             </div>
-            <HomeStageArt />
             <div className="home-cta">
               <div className="home-actions">
-                <a className="btn btn-primary btn-large" href="/review/new?type=game">
+                <a className="btn btn-primary" href="/review/new?type=game">
                   <i className="home-action-icon" data-icon="gamepad" aria-hidden="true" />
                   Review a Game
                 </a>
-                <a className="btn btn-primary btn-large" href="/review/new?type=movie">
+                <a className="btn btn-primary" href="/review/new?type=movie">
                   <i className="home-action-icon" data-icon="clapper" aria-hidden="true" />
                   Review a Movie
                 </a>
@@ -43,17 +56,7 @@ export default function HomePage() {
                 </a>
               </p>
             </div>
-            <div className="home-intro-copy home-dive">
-              <h1 className="display">Dive Into The Details</h1>
-              <p className="lede">
-                Breakdown your review into the parts that matter most to you.
-              </p>
-              <p className="lede">
-                Whether that's gameplay, story, music or impact, resonance, satisfaction, or more, your take deserves more than a score.
-              </p>
-            </div>
           </section>
-          
         </section>
       </div>
     </main>

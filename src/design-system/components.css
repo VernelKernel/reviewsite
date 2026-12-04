@@ -3540,8 +3540,7 @@ html[data-compare="open"] .scroll-top {
 
 .home-entry {
   display: grid;
-  grid-template-columns: minmax(0, 32rem);
-  justify-content: start;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
 }
 
@@ -3558,24 +3557,56 @@ html[data-compare="open"] .scroll-top {
   gap: var(--space-4);
 }
 
-/* The intro is as tall as the 771×1024 figure and splits around the button row,
-   so that row sits on the screen center, just beside the graphic. */
+/* A centered board. Each graphic shares the vertical center of the copy above it.
+   The diamonds sit toward the middle of the board, not the outer edge. */
 .home-page .home-intro {
-  --home-figure: calc(32rem * 1024 / 771);
-  position: absolute;
-  position-anchor: --home-graphic;
-  left: calc(anchor(right) + var(--space-8));
-  right: var(--page-gutter);
-  top: calc(clamp(anchor(top) + 14rem, 50svh, anchor(bottom) - 5rem) - var(--home-figure) / 2);
-  width: auto;
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: min(72rem, 100%);
   max-width: none;
-  height: var(--home-figure);
-  grid-template-columns: minmax(0, 1.15fr) minmax(13rem, 0.9fr);
-  grid-template-rows: auto auto auto;
-  align-content: center;
-  column-gap: var(--space-6);
-  row-gap: var(--space-5);
+  height: auto;
+  min-height: 0;
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  row-gap: var(--space-8);
+  grid-template-columns: none;
+  grid-template-areas: none;
   pointer-events: none;
+}
+
+.home-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-8);
+  width: 100%;
+  align-items: start;
+}
+
+.home-col {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  row-gap: var(--space-6);
+  min-width: 0;
+}
+
+.home-col .home-intro-copy {
+  justify-self: stretch;
+}
+
+.home-share-card {
+  justify-self: center;
+  width: min(27.5rem, 100%);
+}
+
+.home-share-card img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-floating);
 }
 
 .home-page .home-intro-copy,
@@ -3593,29 +3624,21 @@ html[data-compare="open"] .scroll-top {
 }
 
 .home-page .home-intro-copy {
-  align-self: start;
-  min-height: 0;
+  align-self: center;
+  min-height: auto;
   padding-bottom: 0;
 }
 
-.home-page .home-feel {
-  grid-column: 1;
-  grid-row: 1;
-}
-
 .home-page .home-dive {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: center;
+  margin-top: 0;
   padding-bottom: 0;
   padding-top: 0;
 }
 
 .home-page .home-cta {
-  grid-column: 1;
-  grid-row: 3;
   justify-self: center;
-  width: min(22rem, 100%);
+  width: auto;
+  margin-top: 0;
 }
 
 .home-cta {
@@ -3624,11 +3647,7 @@ html[data-compare="open"] .scroll-top {
   gap: 0;
 }
 
-/* Unlabeled stage art. It sits on the right and stays behind the copy. */
-.home-stage-art {
-  display: contents;
-}
-
+/* Unlabeled stage art. The copy stays clear of it. */
 .home-stage-diamonds,
 .home-stage-breakdown {
   position: relative;
@@ -3637,13 +3656,10 @@ html[data-compare="open"] .scroll-top {
 }
 
 .home-stage-diamonds {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  align-self: end;
-  width: min(13.5rem, 100%);
+  justify-self: start;
+  align-self: center;
+  width: min(17.5rem, 97.5%);
   aspect-ratio: 1;
-  transform: translate(1.75rem, 0.85rem);
 }
 
 .home-stage-outline {
@@ -3670,10 +3686,10 @@ html[data-compare="open"] .scroll-top {
 }
 
 .home-stage-breakdown {
-  grid-column: 1;
-  grid-row: 2;
   justify-self: center;
-  width: min(22rem, 100%);
+  align-self: center;
+  width: min(27.5rem, 100%);
+  margin-top: 0;
 }
 
 .home-stage-breakdown .evaluation-chart .evaluation-plot .radar-chart {
@@ -3686,7 +3702,8 @@ html[data-compare="open"] .scroll-top {
 }
 
 .home-page .home-links {
-  align-self: start;
+  align-self: center;
+  justify-content: center;
   min-height: 0;
   padding-top: var(--space-4);
 }
@@ -3697,13 +3714,27 @@ html[data-compare="open"] .scroll-top {
   gap: var(--space-3);
 }
 
-.home-page .home-actions {
-  flex-wrap: nowrap;
+.home-page .home-cta,
+.home-page .home-feel,
+.home-page .home-dive,
+.home-page .home-share,
+.home-share-card,
+.home-stage-breakdown {
+  min-width: 0;
+  max-width: 100%;
 }
 
-.home-page .home-actions .btn-large {
-  flex: 1 1 9rem;
-  min-width: 9rem;
+.home-page .home-actions {
+  flex-wrap: wrap;
+}
+
+.home-page .home-actions {
+  justify-content: center;
+}
+
+.home-page .home-actions .btn {
+  flex: 0 0 auto;
+  width: calc(9.44rem * 1.2);
 }
 
 .home-actions .btn-primary {
@@ -5029,11 +5060,24 @@ body:has(.mockup-sheet) .page {
     top: auto;
     width: auto;
     height: auto;
+    min-height: 0;
+    margin-inline: 0;
     grid-template-columns: none;
     grid-template-rows: none;
+    grid-template-areas: none;
     gap: var(--space-4);
     pointer-events: auto;
     transform: none;
+  }
+
+  .home-board {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .home-col {
+    display: contents;
   }
 
   .home-page .home-intro-copy,
@@ -5047,25 +5091,39 @@ body:has(.mockup-sheet) .page {
 
   .home-page .home-feel,
   .home-page .home-dive,
+  .home-page .home-share,
   .home-page .home-cta,
   .home-stage-breakdown {
+    grid-area: auto;
     grid-column: auto;
     grid-row: auto;
     width: auto;
     justify-self: stretch;
+    margin-top: 0;
+    order: 0;
   }
 
   .home-page .home-feel { order: 1; }
   .home-stage-breakdown { order: 2; }
   .home-page .home-dive { order: 3; }
-  .home-page .home-cta { order: 4; }
+  .home-page .home-share { order: 4; }
+  .home-share-card { order: 5; }
+  .home-page .home-cta { order: 6; }
 
   .home-stage-diamonds {
     display: none;
   }
 
-  .home-stage-breakdown {
-    width: min(22rem, 100%);
+  .home-stage-diamonds,
+  .home-stage-breakdown,
+  .home-page .home-cta {
+    grid-area: auto;
+  }
+
+  .home-stage-breakdown,
+  .home-share-card {
+    width: min(22.5rem, 100%);
+    max-width: none;
     justify-self: center;
   }
 

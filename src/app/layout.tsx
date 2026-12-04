@@ -53,8 +53,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             Skip to content
           </a>
           <SiteHeader
-            mood={preferredMood}
-            mode={preferredMode}
             account={
               user
                 ? {

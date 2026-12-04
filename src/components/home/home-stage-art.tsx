@@ -22,22 +22,40 @@ const EXECUTION_BREAKDOWN: EvaluationField = {
   ],
 };
 
-/** Unlabeled hero marks. The copy stays clear of them. */
-export function HomeStageArt() {
+/** Unlabeled diamonds. They sit above Dive Into The Details. */
+export function HomeStageDiamonds() {
   return (
-    <div className="home-stage-art">
-      <div className="home-stage-diamonds">
-        <svg className="home-stage-outline" viewBox="0 0 200 200" aria-hidden="true">
-          <polygon points="100,8 192,100 100,192 8,100" />
-          <polygon points="100,40 160,100 100,160 40,100" />
-        </svg>
-        <div className="home-stage-color">
-          <DiamondPairArt outer={EXECUTION} inner={ENJOYMENT} />
-        </div>
+    <div className="home-stage-diamonds">
+      <svg className="home-stage-outline" viewBox="0 0 200 200" aria-hidden="true">
+        <polygon points="100,8 192,100 100,192 8,100" />
+        <polygon points="100,40 160,100 100,160 40,100" />
+      </svg>
+      <div className="home-stage-color">
+        <DiamondPairArt outer={EXECUTION} inner={ENJOYMENT} />
       </div>
-      <div className="home-stage-breakdown">
-        <PolarGraph field={EXECUTION_BREAKDOWN} />
-      </div>
+    </div>
+  );
+}
+
+/** The review card readers can share. It sits beside Share Your Take. */
+export function HomeShareCard() {
+  return (
+    <div className="home-share-card">
+      <img
+        src="/home/castlevania-belmonts-curse.jpg"
+        alt="A share card for a review of Castlevania: Belmont's Curse."
+        width={2160}
+        height={2738}
+      />
+    </div>
+  );
+}
+
+/** Unlabeled polar breakdown. It sits under Show How You Feel. */
+export function HomeStageBreakdown() {
+  return (
+    <div className="home-stage-breakdown">
+      <PolarGraph field={EXECUTION_BREAKDOWN} />
     </div>
   );
 }
