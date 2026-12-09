@@ -15,6 +15,7 @@ export const REVIEW_PLATFORMS = [
   ["xbox-series", "Xbox Series X|S"],
   ["xbox-one", "Xbox One"],
   ["switch", "Nintendo Switch"],
+  ["switch-2", "Nintendo Switch 2"],
 ] as const;
 
 export type ReviewPlatformSlug = (typeof REVIEW_PLATFORMS)[number][0];
@@ -35,6 +36,8 @@ const REVIEW_PLATFORM_ALIASES = new Map<string, ReviewPlatformSlug>([
   ["xbox one", "xbox-one"],
   ["nintendo switch", "switch"],
   ["switch", "switch"],
+  ["nintendo switch 2", "switch-2"],
+  ["switch 2", "switch-2"],
 ]);
 
 export function reviewPlatformSlug(value: unknown): ReviewPlatformSlug | null {

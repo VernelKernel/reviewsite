@@ -37,5 +37,5 @@ export const SLOT_QUOTAS = {
 export type Slot = keyof typeof SLOT_QUOTAS;
 export type Tier = "AAA" | "AA" | "INDIE";
 
-export const CONSOLE_PLATFORMS = ["playstation-5", "xbox-series", "switch"] as const;
+export const CONSOLE_PLATFORMS = ["playstation-5", "xbox-series", "switch", "switch-2"] as const;
 export type ConsolePlatform = (typeof CONSOLE_PLATFORMS)[number];

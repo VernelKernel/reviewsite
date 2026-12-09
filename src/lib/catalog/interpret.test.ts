@@ -76,6 +76,7 @@ describe("review interpretation", () => {
     expect(reviewPlatformSlug("PlayStation 5")).toBe("playstation-5");
     expect(reviewPlatformSlug("Xbox Series X")).toBe("xbox-series");
     expect(reviewPlatformSlug("Nintendo Switch")).toBe("switch");
+    expect(reviewPlatformSlug("Nintendo Switch 2")).toBe("switch-2");
     expect(reviewPlatformSlug("PlayStation")).toBeNull();
     expect(reviewPlatformSlug("every platform")).toBeNull();
     const reading = parseCriticInterpretation({
