@@ -15,6 +15,7 @@ import { writeIntakeSecret } from "./cookie";
 import { readJudgments } from "./judgments";
 import { normalizeTitle } from "./normalize";
 import { notifyPersonalRecord } from "./notify";
+import { resolveIntake } from "./resolve";
 import { personalRecordNote } from "./personal";
 import { portPersonalReview } from "./port";
 import { isMattered, type MatteredName } from "../evaluations/mattered";
@@ -161,7 +162,14 @@ export async function createIntake(_previous: IntakeActionState, formData: FormD
     select: { id: true },
   });
   await writeIntakeSecret(secret);
-  if (user && !drafting) {
+  if (!drafting && workType === "GAME" && user?.emailVerified && user.profile) {
+    await resolveIntake(intake.id);
+  }
+  const matched = await prisma.intake.findUnique({ where: { id: intake.id }, select: { evaluationId: true } });
+  if (matched?.evaluationId) {
+    revalidatePath("/games");
+    revalidatePath("/admin/titles");
+  } else if (user && !drafting) {
     try {
       await notifyPersonalRecord(intake.id);
     } catch (error) {
@@ -197,14 +205,21 @@ export async function publishIntakeDraft(intakeId: string, _previous: IntakeActi
     where: { id: intake.id },
     data: {
       draft: false,
-      matchStatus: intake.matchStatus === "PENDING" ? "UNMATCHED" : intake.matchStatus,
+      matchStatus: intake.workType === "GAME" ? "UNMATCHED" : intake.matchStatus === "PENDING" ? "UNMATCHED" : intake.matchStatus,
       matchNote: intake.matchNote ?? personalRecordNote(intake.inclusionRequested),
     },
   });
-  try {
-    await notifyPersonalRecord(intake.id);
-  } catch (error) {
-    console.error(`Library request mail failed: ${error instanceof Error ? error.message : "send failed"}`);
+  if (intake.workType === "GAME") await resolveIntake(intake.id);
+  const matched = await prisma.intake.findUnique({ where: { id: intake.id }, select: { evaluationId: true } });
+  if (matched?.evaluationId) {
+    revalidatePath("/games");
+    revalidatePath("/admin/titles");
+  } else {
+    try {
+      await notifyPersonalRecord(intake.id);
+    } catch (error) {
+      console.error(`Library request mail failed: ${error instanceof Error ? error.message : "send failed"}`);
+    }
   }
   revalidatePath("/dashboard");
   revalidatePath(`/review/${intake.id}`);
