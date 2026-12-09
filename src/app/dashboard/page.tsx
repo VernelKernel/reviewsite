@@ -142,6 +142,9 @@ export default async function DashboardPage() {
           <section className="account-section" aria-labelledby="tools-heading">
             <h2 id="tools-heading">Tools</h2>
             <div className="hero-actions">
+              <a className="btn btn-secondary" href="/admin/titles">
+                Submitted games
+              </a>
               <a className="btn btn-secondary" href="/admin/outlets">
                 Outlets
               </a>

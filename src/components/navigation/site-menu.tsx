@@ -118,6 +118,9 @@ export function SiteMenu({ account }: { account: SiteMenuAccount | null }) {
                       </a>
                       {account.editor ? (
                         <>
+                          <a className="nav-drawer-link" href="/admin/titles" aria-current={pathname.startsWith("/admin/titles") ? "page" : undefined}>
+                            Submitted games
+                          </a>
                           <a className="nav-drawer-link" href="/admin/outlets" aria-current={pathname.startsWith("/admin/outlets") ? "page" : undefined}>
                             Outlets
                           </a>
