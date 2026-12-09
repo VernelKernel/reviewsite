@@ -22,6 +22,8 @@
     "catalog:critics:dry": "tsx prisma/catalog/import-critics.ts --dry-run",
     "catalog:critics:platforms": "tsx prisma/catalog/align-critic-platforms.ts",
     "intake:resolve": "tsx prisma/intake/resolve.ts",
+    "catalog:ingest": "tsx prisma/catalog/ingest.ts",
+    "catalog:ingest:dry": "tsx prisma/catalog/ingest.ts --dry-run",
     "db:clear": "tsx prisma/clear-data.ts",
     "db:studio": "prisma studio",
     "postinstall": "prisma generate"

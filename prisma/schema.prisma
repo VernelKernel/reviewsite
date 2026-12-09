@@ -298,6 +298,9 @@ model Work {
   followedBy FollowedWork[]
 
   steamAppId       Int?              @unique
+  igdbId           Int?              @unique
+  tvdbId           Int?              @unique
+  imdbId           String?           @unique
   steamReception   SteamReception?
   tags             WorkTag[]
   catalogPlacements CatalogPlacement[]
@@ -742,6 +745,18 @@ model SteamLookupCache {
   fetchedAt       DateTime @default(now())
 }
 
+model TvdbLookupCache {
+  normalizedTitle String   @id
+  payload         Json
+  fetchedAt       DateTime @default(now())
+}
+
+model IgdbLookupCache {
+  normalizedTitle String   @id
+  payload         Json
+  fetchedAt       DateTime @default(now())
+}
+
 /** A game an editor has turned on for the missing-publication pass. */
 model OutletExpansion {
   workId    String   @id
@@ -749,6 +764,29 @@ model OutletExpansion {
   updatedAt DateTime @updatedAt
 
   work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
+}
+
+enum IngestSource {
+  IGDB
+  TVDB
+}
+
+enum IngestPhase {
+  POPULAR
+  WALK
+}
+
+/** Where a catalog slice resumes. Position is an IGDB offset, an IGDB id, or a movie page. */
+model IngestCursor {
+  id        String       @id @default(cuid())
+  source    IngestSource
+  workType  WorkType
+  slice     String
+  phase     IngestPhase  @default(POPULAR)
+  position  Int          @default(0)
+  updatedAt DateTime     @updatedAt
+
+  @@unique([source, workType, slice])
 }
 
 /** A publication found on a thin game's critic list and not already in the code roster. */

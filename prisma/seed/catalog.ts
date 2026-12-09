@@ -58,6 +58,7 @@ export const platforms = [
   ["xbox-series", "Xbox Series X|S"],
   ["xbox-one", "Xbox One"],
   ["switch", "Nintendo Switch"],
+  ["switch-2", "Nintendo Switch 2"],
 ] as const;
 
 export const genres = [
@@ -75,6 +76,18 @@ export const genres = [
   ["horror", "Horror"],
   ["puzzle", "Puzzle"],
   ["fighting", "Fighting"],
+  ["animation", "Animation"],
+  ["comedy", "Comedy"],
+  ["crime", "Crime"],
+  ["documentary", "Documentary"],
+  ["family", "Family"],
+  ["history", "History"],
+  ["mystery", "Mystery"],
+  ["romance", "Romance"],
+  ["science-fiction", "Science fiction"],
+  ["thriller", "Thriller"],
+  ["war", "War"],
+  ["western", "Western"],
 ] as const;
 
 export const dimensions: {
