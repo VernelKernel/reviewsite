@@ -29,7 +29,7 @@ export async function submitReview(previous: IntakeActionState, formData: FormDa
   const workType = formData.get("workType") === "MOVIE" ? "MOVIE" : formData.get("workType") === "GAME" ? "GAME" : null;
   if (!workType) return { error: "Choose games or movies." };
   const slug = String(formData.get("workSlug") ?? "").trim();
-  if (!slug) return { error: "Choose a title from the library." };
+  if (!slug) return { error: "Choose a title." };
   return saveEvaluation(workType, slug, previous, formData);
 }
 

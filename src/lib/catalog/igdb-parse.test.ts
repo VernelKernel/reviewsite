@@ -41,7 +41,7 @@ describe("IGDB parsers", () => {
       [
         'search "Hades where id = 1";',
         "fields name,summary,first_release_date,cover.image_id,genres.name,platforms.slug,external_games.uid,external_games.category,alternative_names.name;",
-        "where category = (0,4,8,9,11) & version_parent = null;",
+        "where game_type = (0,4,8,9,11) & version_parent = null;",
         "limit 8;",
       ].join(" "),
     );

@@ -13,10 +13,10 @@ import { PlacementStatus } from "@/components/evaluations/placement-status";
 import { completionChoices } from "@/lib/catalog/evaluation-fields";
 import { completionLabel, ownershipLabel, playtimeLabel, stanceLabel } from "@/lib/domain/labels";
 import { isMattered } from "@/lib/evaluations/mattered";
-import { LibraryTitleField } from "@/components/intake/library-title-field";
+import { ReviewTitleField } from "@/components/intake/review-title-field";
 import { submitReview, type IntakeActionState } from "@/lib/intake/actions";
+import type { SelectedReviewTitle } from "@/lib/intake/title-search";
 import { judgedDimensions, rememberJudgment } from "@/lib/reviews/sections";
-import type { LibraryTitleHit } from "@/lib/works/library-title";
 
 const unspecified = "Not specified";
 const playtimes = ["LESS_THAN_ONE_HOUR", "ONE_TO_FIVE_HOURS", "FIVE_TO_TEN_HOURS", "TEN_TO_TWENTY_HOURS", "TWENTY_TO_FIFTY_HOURS", "FIFTY_PLUS_HOURS", "UNKNOWN"];
@@ -44,8 +44,7 @@ export function IntakeForm({
   const [active, setActive] = useState("basics");
   const [stickyTop, setStickyTop] = useState(88);
   const [record, setRecord] = useState<"library" | "personal">("library");
-  const [libraryHit, setLibraryHit] = useState<LibraryTitleHit | null>(null);
-  const [platformId, setPlatformId] = useState("");
+  const [libraryHit, setLibraryHit] = useState<SelectedReviewTitle | null>(null);
   const [playtime, setPlaytime] = useState("UNKNOWN");
   const [title, setTitle] = useState("");
   const [platform, setPlatform] = useState(unspecified);
@@ -99,7 +98,7 @@ export function IntakeForm({
   const currentIndex = steps.findIndex((step) => step.id === current.id) + 1;
   const library = record === "library";
   const noun = workType === "MOVIE" ? "movie" : "game";
-  const platformName = library ? (libraryHit?.platforms.find((item) => item.id === platformId)?.name ?? "") : platform;
+  const platformName = library ? (libraryHit?.platform?.name ?? "") : platform;
   const displayTitle = (library ? (libraryHit?.title ?? "") : title).trim();
   const byline = (library ? [platformName] : [platform, ...genresChosen]).map((item) => item.trim()).filter((item) => item && item !== unspecified);
   const glance = glanceItems({ platform: platformName, playtime, completion, ownership });
@@ -248,14 +247,11 @@ export function IntakeForm({
             {library ? (
               <div className="field" id="field-title">
                 <span>Title</span>
-                <LibraryTitleField
+                <ReviewTitleField
                   workType={workType}
                   value={libraryHit}
                   invalid={hasMissing(missing, "title")}
-                  onChange={(hit) => {
-                    setLibraryHit(hit);
-                    setPlatformId((current) => (hit?.platforms.some((item) => item.id === current) ? current : ""));
-                  }}
+                  onChange={setLibraryHit}
                 />
                 <FieldMissing field="title" missing={missing} library={library} />
               </div>
@@ -281,14 +277,8 @@ export function IntakeForm({
                 <>
                   <label className="field">
                     <span>Platform</span>
-                    <select name="platformId" value={platformId} onChange={(event) => setPlatformId(event.target.value)}>
-                      <option value="">{unspecified}</option>
-                      {(libraryHit?.platforms ?? []).map((item) => (
-                        <option key={item.id} value={item.id}>
-                          {item.name}
-                        </option>
-                      ))}
-                    </select>
+                    <input value={libraryHit ? (libraryHit.platform?.name ?? unspecified) : ""} placeholder={unspecified} disabled />
+                    {libraryHit?.platform ? <input type="hidden" name="platformId" value={libraryHit.platform.id} /> : null}
                   </label>
                   <ApproximateTime value={playtime} onChange={setPlaytime} />
                   <CompletionField value={completion} onChange={setCompletion} />
@@ -562,7 +552,7 @@ function hasMissing(missing: ReviewField[], field: ReviewField) {
 }
 
 function fieldMessage(field: ReviewField, library: boolean) {
-  if (field === "title") return library ? "Choose a title from the library." : "Enter the title of the work.";
+  if (field === "title") return library ? "Choose a title." : "Enter the title of the work.";
   if (field === "platform") return "Choose a platform.";
   if (field === "genre") return "Choose a genre.";
   if (field === "enjoyment") return "Enjoyment is required.";
@@ -624,7 +614,7 @@ function fieldsFromServer(
   stances: { enjoyment: string; execution: string },
 ): ReviewField[] {
   if (!error) return [];
-  if (error === "Choose a title from the library." || error === "Enter the title of the work.") return ["title"];
+  if (error === "Choose a title." || error === "Choose a title from the library." || error === "Enter the title of the work.") return ["title"];
   if (error === "Choose a platform and genre.") return ["platform", "genre"];
   if (error === "Say how much each judged dimension mattered.") return ["enjoymentMattered", "executionMattered"];
   if (error === "At least three dimensions are required.") return ["enjoymentDimensions", "executionDimensions"];

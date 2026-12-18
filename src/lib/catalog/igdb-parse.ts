@@ -17,7 +17,7 @@ const STEAM_SOURCE = 1;
 const IGDB_GAME_FIELDS =
   "name,summary,first_release_date,cover.image_id,genres.name,platforms.slug,external_games.uid,external_games.category,alternative_names.name";
 
-const IGDB_CATALOG_WHERE = "category = (0,4,8,9,11) & version_parent = null & cover != null";
+const IGDB_CATALOG_WHERE = "game_type = (0,4,8,9,11) & version_parent = null & cover != null";
 
 const PLATFORM_SLUGS: Record<string, string> = {
   pc: "pc",
@@ -58,7 +58,7 @@ export function igdbSearchBody(title: string): string {
   return [
     `search "${term}";`,
     `fields ${IGDB_GAME_FIELDS};`,
-    "where category = (0,4,8,9,11) & version_parent = null;",
+    "where game_type = (0,4,8,9,11) & version_parent = null;",
     "limit 8;",
   ].join(" ");
 }

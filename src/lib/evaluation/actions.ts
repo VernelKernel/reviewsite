@@ -75,6 +75,9 @@ export async function saveEvaluation(
     } as const;
 
     await prisma.$transaction(async (tx) => {
+      if (publishing && work.status === "UNLISTED") {
+        await tx.work.update({ where: { id: work.id }, data: { status: "PUBLISHED" } });
+      }
       const saved = existing
         ? await tx.evaluation.update({
             where: { id: existing.id },
