@@ -201,6 +201,7 @@ Do not invent a new button class for a new page. The header menu is the exceptio
 | --- | --- | --- |
 | Text field, select, textarea | `.field` controls and `.search-form input` | Declare `--text-body`. Evaluation builder fields declare `--text-meta`. |
 | Header search | `.header-search` | One pill in the header, 2.5rem tall. Soft fill, no resting border, no drop shadow. Declares `--text-meta`. Not the search page field. |
+| Color mode | `.mode-toggle` | Header switch beside the menu. Sun and moon graphics, 2.5rem tall. Soft fill like the search pill. Not a `.btn`, and not the settings `.switch`. |
 | Choice chip | `.chip` | Metadata size. Current chip uses an accent border. |
 | Publication state | `.state-pill` | Draft and Published labels. Metadata size, full radius, same padding as `.experience-pill`. Not a button. |
 | Segmented control | `.shape-segment button` | Metadata size. The checked segment is accent. |
@@ -253,9 +254,9 @@ A clickable glance shape uses `.shape-target` inside `.shape-slot`. The target i
 
 ## 7. Navigation and interaction
 
-The header is one component, `SiteHeader`. Brand, primary links, search, appearance, and menu do not get a second header. The logo and the tagline stay. The bar stays one compact row on `--color-canvas`, with the hairline along the bottom. The controls are centered on that row.
+The header is one component, `SiteHeader`. Brand, primary links, search, color mode, and menu do not get a second header. The logo and the tagline stay. The bar stays one compact row on `--color-canvas`, with the hairline along the bottom. The controls are centered on that row.
 
-Primary links are Games and Movies. They share `.nav-category`. About is not in the header. They are links, not buttons, and they are not outlined controls. The resting link has a transparent fill and no border. Mood and color mode stay in the appearance control. They are not primary navigation.
+Primary links are Games and Movies. They share `.nav-category`. About is not in the header. They are links, not buttons, and they are not outlined controls. The resting link has a transparent fill and no border. Mood stays in settings Appearance. Color mode is the quiet header toggle. Neither is primary navigation.
 
 Games and Movies use Space Grotesk (`var(--font-space-grotesk)`, loaded in the root layout). The label is 1rem and weight 600. The icon is 20px, 8px from the label. Horizontal padding is 16px. The radius is 8px. The link is 2.5rem tall, the same height as the mark and the search pill, so the header row stays at its current height. Resting ink is `--color-nav-foreground`. Hover, keyboard focus, and the current page use that category's fill and ink. The link's box does not change size between those states.
 
@@ -264,6 +265,8 @@ Each category link holds its diamond in `.nav-category-clip`, which is the link'
 The icon lifts 1px, rotates -8 degrees, and scales to 1.1 on hover and keyboard focus. Motion is 220ms ease-out on transform, opacity, color, and fill. Nothing loops. `prefers-reduced-motion` already removes transitions. Do not grow the header, shift the other links, or let the diamond draw outside the link. Do not add About to this row.
 
 The header search is `.header-search`, separate from the search page's `.search-form`. It is one pill, 2.5rem tall, filled with a soft mix of the border and the canvas. No resting border and no drop shadow. A magnifying glass sits in the left edge. The placeholder is "Find a game or movie". Enter submits `/search`. Ctrl+K and Command+K focus the field. Focus draws a soft ring on the pill from `--color-focus-ring`. The field uses `--text-meta` because it is a compact navigation control.
+
+The color mode control is `.mode-toggle`, immediately before the header menu. Visitors and signed-in readers both use it. It is a switch named Dark mode, 2.5rem tall, the same height as the search pill and the menu. The track uses the same soft mix as the search pill. A surface thumb sits under the current mode. The sun graphic is on the left and the moon graphic is on the right. The current mode's graphic uses `--color-text-primary`; the other uses `--color-text-muted`. The graphics are keys for light and dark. They are not brand colors, and they do not use evaluation green, amber, or red. It is not a `.btn`, and it does not reuse the settings `.switch`. Hover and active deepen the track mix. Focus uses the focus ring. Changing it keeps the current mood, writes the same local and account preference as settings, and applies immediately.
 
 The header menu is `.menu-button`, a 2.5rem circle, the same height as the search pill. The fill mixes `--color-chart-stage` into `--color-chart-stage-end`, the deep navy already used for the chart backing, close to the mark. The icon uses `--color-chart-label`, so it stays light in every mood. It is not a `.btn`. Hover shifts the mix toward the lighter stage color. Active uses the stage end. Focus uses the focus ring. The accessible name stays Menu.
 
@@ -330,6 +333,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | Primary category links are 1rem Space Grotesk, weight 600. | Games and Movies are the expressive primary navigation. About is not in the header. The radius is 8px and the motion is 220ms. Those values belong to `.nav-category`. They do not follow a mood's metadata size or radius. The page body font does not change. |
 | The header search is `--text-meta`. | It is a compact navigation control. The search page field stays `--text-body`. |
 | The header menu uses the chart-stage navy, not accent. | Accent inverts in dark mode. The menu stays a deep navy disc with a light icon in every mood. The pill and the circle are fully rounded. That radius is the control's shape, not a theme radius. |
+| The header color mode control is a sun-and-moon pill, not the settings `.switch`. | Visitors need the same light and dark choice as signed-in readers. The header control stays quiet and graphic. Settings keeps the labeled Dark mode switch. |
 | Settings page titles are 1.75rem. Settings section headings are 1.1875rem. The identity name is 1.125rem. Avatar initials are 1rem. | Settings is a control surface, not an editorial page. These sizes belong to the shared settings classes. Do not resize them on one page, and do not apply them to the dashboard list labels. |
 | A settings biography or deletion note uses a 6.5rem minimum height. | The shared review textarea stays 11rem. These fields are short account text, not the review composer. |
 | Reviewer Overview, Dimensions, and Highlights use the type, grids, Overview series colors, and motion in `docs/REVIEWER_TASTE_UI.md`. | Those values belong to `.reviewer-taste`. They do not change page titles, buttons, or charts on any other route. |

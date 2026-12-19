@@ -63,6 +63,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   }
                 : null
             }
+            mood={preferredMood}
+            mode={preferredMode}
           />
           <div id="content">{children}</div>
           <SiteFooter />

@@ -1,8 +1,17 @@
 import { HeaderSearch } from "./header-search";
+import { ModeToggle } from "./mode-toggle";
 import { NavLinks } from "./nav-links";
 import { SiteMenu, type SiteMenuAccount } from "./site-menu";
 
-export function SiteHeader({ account = null }: { account?: SiteMenuAccount | null }) {
+export function SiteHeader({
+  account = null,
+  mood,
+  mode,
+}: {
+  account?: SiteMenuAccount | null;
+  mood: string;
+  mode: string;
+}) {
   return (
     <header className="site-header">
       <div className="shell header-inner">
@@ -16,6 +25,7 @@ export function SiteHeader({ account = null }: { account?: SiteMenuAccount | nul
         <NavLinks />
         <div className="header-tools">
           <HeaderSearch />
+          <ModeToggle mood={mood} mode={mode} />
           <SiteMenu account={account} />
         </div>
       </div>
