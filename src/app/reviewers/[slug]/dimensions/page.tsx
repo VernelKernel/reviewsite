@@ -46,7 +46,7 @@ export default async function ReviewerDimensionsPage({
     >
       <div className="snapshot-heading">
         <div>
-          <h1>Dimensions</h1>
+          <h1 className="taste-page-title">Dimensions</h1>
           <p className="taste-muted">Explore what mattered in each review dimension.</p>
         </div>
         <div className="snapshot-period" role="group" aria-label="Period">

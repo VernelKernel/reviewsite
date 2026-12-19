@@ -28,11 +28,41 @@ export function isHighlightTemplate(value: string): value is HighlightTemplate {
   return (HIGHLIGHT_TEMPLATES as readonly string[]).includes(value);
 }
 
-export function highlightName(template: HighlightTemplate, workType: TasteWorkType): string {
+export function workNoun(workType: TasteWorkType, count: number, capitalized = false): string {
+  const singular = workType === "MOVIE" ? "movie" : "game";
+  const plural = workType === "MOVIE" ? "movies" : "games";
+  const word = count === 1 ? singular : plural;
+  return capitalized ? `${word[0].toUpperCase()}${word.slice(1)}` : word;
+}
+
+export function reviewNoun(count: number): string {
+  return count === 1 ? "review" : "reviews";
+}
+
+export function topHeadline(count: number, workType: TasteWorkType): string {
+  const singular = workType === "MOVIE" ? "Movie" : "Game";
+  const plural = workType === "MOVIE" ? "Movies" : "Games";
+  if (count <= 0) return `My Top ${plural}`;
+  if (count === 1) return `My Top ${singular}`;
+  return `My Top ${count} ${plural}`;
+}
+
+export function yearSupportingCopy(period: TastePeriod, workType: TasteWorkType): string {
+  if (period !== "year") return "Your complete review history.";
+  return workType === "MOVIE" ? "Your movie year in review." : "Your gaming year in review.";
+}
+
+export function axesSupportingCopy(count: number, workType: TasteWorkType, genre: string): string {
+  if (genre) return `A closer look at my ${genre} reviews.`;
+  if (count <= 0) return `No ${workType === "MOVIE" ? "movie" : "game"} reviews yet.`;
+  return `A look at how I rated ${count} ${workNoun(workType, count)}.`;
+}
+
+export function highlightName(template: HighlightTemplate, workType: TasteWorkType, period: TastePeriod = "all"): string {
   const noun = workType === "MOVIE" ? "Movies" : "Games";
   const names: Record<HighlightTemplate, string> = {
     profile: "Top Priority",
-    year: "Year in Review",
+    year: period === "year" ? "Year in Review" : "Review History",
     gap: "Impression–Breakdown Gap",
     spotlight: workType === "MOVIE" ? "Movie Spotlight" : "Game Spotlight",
     top: `My Top ${noun}`,
@@ -68,6 +98,7 @@ export type HighlightPayload = {
   genreCount: number | null;
   periodLabel: string;
   foot: string;
+  genre: string;
 };
 
 export type HighlightChoices = {
@@ -97,17 +128,16 @@ function pickReviews(reviews: TasteReview[], ids: string[], count: number): Tast
 }
 
 export function defaultHeadline(template: HighlightTemplate, workType: TasteWorkType, reviews: TasteReview[]): string {
-  const noun = workType === "MOVIE" ? "movies" : "games";
   if (template === "profile") {
     const priority = topPriority(reviews);
     return priority ? `I'm here for ${priority.name.toLowerCase()}.` : "A priority is still taking shape.";
   }
-  if (template === "year") return `${noun[0].toUpperCase()}${noun.slice(1)} reviewed`;
+  if (template === "year") return `${workNoun(workType, reviews.length, true)} reviewed`;
   if (template === "gap") return "The headline and the breakdown do not always agree.";
   if (template === "spotlight") return workType === "MOVIE" ? "The movie that stayed with me." : "The game that stayed with me.";
-  if (template === "top") return `My Top ${Math.min(9, Math.max(3, reviews.length))} ${workType === "MOVIE" ? "Movies" : "Games"}`;
+  if (template === "top") return topHeadline(reviews.length, workType);
   if (template === "matters") return "What mattered most in these reviews.";
-  if (template === "axes") return "How enjoyment and execution landed.";
+  if (template === "axes") return "What I enjoyed.\nWhat impressed me.";
   if (template === "exception") return "One title broke the pattern.";
   return "How a priority changed over time.";
 }
@@ -122,7 +152,6 @@ export function buildHighlight(
   const periodReviews = reviewsForCorpus(allReviews, workType, template === "time" ? "all" : choices.period, now);
   const year = currentYear(now);
   const periodLabel = template === "time" ? `Before ${year} vs. ${year}` : choices.period === "year" ? String(year) : "All time";
-  const headline = choices.headline.trim() || defaultHeadline(template, workType, periodReviews);
   const noun = workType === "MOVIE" ? "movie" : "game";
   const nouns = workType === "MOVIE" ? "movies" : "games";
 
@@ -134,6 +163,7 @@ export function buildHighlight(
   let enjoymentPositive: number | null = null;
   let executionPositive: number | null = null;
   let genreCount: number | null = null;
+  let genre = "";
 
   if (template === "profile") {
     const priority = topPriority(periodReviews);
@@ -145,10 +175,9 @@ export function buildHighlight(
     finding = priority ? `${nouns[0].toUpperCase()}${nouns.slice(1)} where ${priority.name.toLowerCase()} mattered a lot` : "";
     titles = (priority?.matching ?? []).map(titleOf);
   } else if (template === "year") {
-    const yearReviews = reviewsForCorpus(allReviews, workType, "year", now);
-    stat = String(yearReviews.length);
-    body = `${yearReviews.length} ${yearReviews.length === 1 ? noun : nouns} reviewed.`;
-    finding = choices.period === "year" ? `A year of ${noun} reviews.` : `${nouns[0].toUpperCase()}${nouns.slice(1)} reviewed.`;
+    stat = String(periodReviews.length);
+    body = periodReviews.length ? yearSupportingCopy(choices.period, workType) : `No ${noun} reviews yet.`;
+    finding = body;
   } else if (template === "gap") {
     const gap = enjoymentBreakdownGap(periodReviews);
     stat = String(gap.higher.length);
@@ -168,7 +197,7 @@ export function buildHighlight(
     finding = body;
     titles = picked.map(titleOf);
   } else if (template === "matters") {
-    const genre = choices.genre || genreAxisCounts(periodReviews)[0]?.genre || "";
+    genre = choices.genre || genreAxisCounts(periodReviews)[0]?.genre || "";
     const priority = topPriority(periodReviews.filter((review) => !genre || review.genres.includes(genre)));
     stat = priority ? String(priority.matching.length) : "0";
     statSuffix = priority ? `of ${priority.rated}` : null;
@@ -178,13 +207,13 @@ export function buildHighlight(
     finding = genre && priority ? `${genre} titles where ${priority.name.toLowerCase()} mattered a lot` : "";
     titles = (priority?.matching ?? []).map(titleOf);
   } else if (template === "axes") {
-    const genre = choices.genre || genreAxisCounts(periodReviews).find((row) => row.ready)?.genre || genreAxisCounts(periodReviews)[0]?.genre || "";
+    genre = choices.genre.trim();
     const rows = periodReviews.filter((review) => !genre || review.genres.includes(genre));
     enjoymentPositive = rows.filter((review) => review.enjoyment === "POSITIVE").length;
     executionPositive = rows.filter((review) => review.execution === "POSITIVE").length;
     genreCount = rows.length;
-    body = genre ? `Positive overall impressions for ${genre.toLowerCase()}.` : "Positive overall impressions.";
-    finding = body;
+    body = axesSupportingCopy(rows.length, workType, genre);
+    finding = "";
   } else if (template === "exception") {
     const match = personalException(periodReviews);
     body = match ? "Positive overall enjoyment and execution." : "No exception stands out yet.";
@@ -204,6 +233,10 @@ export function buildHighlight(
     titles = (current?.matching ?? []).map(titleOf);
   }
 
+  const headline =
+    choices.headline.trim() ||
+    (template === "top" ? topHeadline(titles.length, workType) : defaultHeadline(template, workType, periodReviews));
+
   return {
     template,
     workType,
@@ -219,14 +252,19 @@ export function buildHighlight(
     executionPositive,
     genreCount,
     periodLabel,
-    foot: `${periodReviews.length} ${periodReviews.length === 1 ? noun : nouns} reviews`,
+    foot: `${periodReviews.length} ${workNoun(workType, periodReviews.length)} ${reviewNoun(periodReviews.length)}`,
+    genre,
   };
 }
 
 export function publicHighlightPayload(payload: HighlightPayload): HighlightPayload {
+  const titles = payload.titles.filter((title) => title.visibility === "public");
+  if (payload.template !== "top") return { ...payload, titles };
+  const generated = topHeadline(payload.titles.length, payload.workType);
   return {
     ...payload,
-    titles: payload.titles.filter((title) => title.visibility === "public"),
+    titles,
+    headline: payload.headline === generated ? topHeadline(titles.length, payload.workType) : payload.headline,
   };
 }
 

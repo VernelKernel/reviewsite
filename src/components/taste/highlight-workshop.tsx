@@ -11,20 +11,22 @@ export function HighlightWorkshop({
   workType,
   view,
   reviews,
+  initialPeriod = "all",
 }: {
   template: HighlightTemplate;
   workType: TasteWorkType;
   view: TasteView;
   reviews: TasteReview[];
+  initialPeriod?: "all" | "year";
 }) {
   const corpus = reviews.filter((review) => review.workType === workType);
   const [choices, setChoices] = useState<HighlightChoices>({
-    period: "all",
+    period: initialPeriod,
     headline: "",
     includeFinding: true,
     pickIds: corpus.slice(0, 9).map((review) => review.id),
     topSize: Math.min(9, Math.max(3, corpus.length)),
-    genre: corpus[0]?.genres[0] ?? "",
+    genre: template === "axes" ? "" : (corpus[0]?.genres[0] ?? ""),
   });
   const [includePrivate, setIncludePrivate] = useState(false);
   const preview = useMemo(() => buildHighlight(template, workType, reviews, choices), [template, workType, reviews, choices]);
@@ -88,10 +90,18 @@ export function HighlightWorkshop({
             </select>
           </label>
         ) : null}
+        {template === "top" && corpus.length < choices.topSize ? (
+          <p className="taste-muted snapshot-rank-note">
+            {corpus.length === 0
+              ? `No ${workType === "MOVIE" ? "movies" : "games"} are available for this ranking.`
+              : `${corpus.length} ${corpus.length === 1 ? (workType === "MOVIE" ? "movie is" : "game is") : workType === "MOVIE" ? "movies are" : "games are"} available for this ranking.`}
+          </p>
+        ) : null}
         {template === "matters" || template === "axes" ? (
           <label className="control-label">
             Genre
             <select value={choices.genre} onChange={(event) => setChoices((current) => ({ ...current, genre: event.target.value }))}>
+              {template === "axes" ? <option value="">All genres</option> : null}
               {[...new Set(corpus.flatMap((review) => review.genres))].map((genre) => (
                 <option key={genre} value={genre}>
                   {genre}

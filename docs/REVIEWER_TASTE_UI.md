@@ -12,7 +12,7 @@ Inside `.reviewer-taste`, the family is `system-ui`. Sizes:
 
 | Role | Size |
 | --- | --- |
-| Feature page title | `clamp(2.6rem, 7vw, 5rem)`, line-height 1.03, letter-spacing -0.075em |
+| Feature page title | `clamp(1.9rem, 5vw, 3.55rem)`, line-height 1.03, letter-spacing -0.075em. Overview, Dimensions, and Highlights share `.taste-page-title`. |
 | Feature section title | `clamp(1.45rem, 4vw, 2.45rem)`, line-height 1.12 |
 | Panel title | `1.45rem` |
 | Body and feature controls | `16px` |
@@ -65,12 +65,22 @@ Use this state when a matching title has cover art that loaded.
 
 Enjoyment vs. Execution, Year in Review, Impression–Breakdown Gap, and My Top Games keep their designed compositions in both themes when the card has data.
 
-- Year in Review shows the year as the large figure, then the review count.
-- Enjoyment vs. Execution keeps the navy field and places the gray nest pair beside the headline. Mint enjoyment figures and gold execution figures stay on the opened card.
-- My Top Games shows a row of up to three covers.
+- Year in Review, and Review History when All time is selected, uses a navy-to-blue field, a translucent FRAME diamond cropped at the upper-right, and mint and gold accents. The large figure is the review count. The next line is `Game reviewed` or `Games reviewed`, with the movie equivalent. Supporting copy is `Your gaming year in review.` or `Your movie year in review.` for a selected year, and `Your complete review history.` for All time. A selected year also appears as a background typographic mark. Content stays bottom-left. The gallery label is `Review History` for All time and `Year in Review` for a selected year.
+- Enjoyment vs. Execution keeps the deep navy field and the oversized mint-and-gold diamond, cropped at the upper-right. The diamond is decorative. Its size does not change with the sample. It still renders when the reviewer has one completed review. The gallery headline is `What I enjoyed.` / `What impressed me.` Supporting copy is `A look at how I rated N games.` unless a genre is explicitly selected, in which case it is `A closer look at my Action reviews.` The opened card keeps both comparison counts. Mint enjoyment figures and gold execution figures stay on the opened card.
+- My Top Games shows a row of up to three covers. The preview headline uses the populated selection count: `My Top Games`, `My Top Game`, `My Top 2 Games`, and so on. The gallery label stays `My Top Games` or `My Top Movies`. The ranking editor still offers 3 to 30 titles and says when fewer titles are available.
 - Game Spotlight shows the title beside its cover. Personal Exception shows its headline beside its cover.
 - Text on those compositions uses the explicit light preview colors.
-- An empty branded card uses the theme-aware placeholder instead. The Highlights gallery shows the full set of cards.
+- An empty branded card uses the theme-aware placeholder instead. A sample of one review still uses the branded composition when the card has data.
+- The Highlights gallery starts with Year in Review, Enjoyment vs. Execution, and My Top Games. `See all cards` expands the rest. `Show fewer cards` returns to the featured set. Period, expansion, and scroll position stay in place when the reader returns from an opened card.
+
+### Control hierarchy
+
+Inside `.reviewer-taste`:
+
+- Reviews / Overview / Dimensions / Highlights keep the solid selected treatment. This is the primary navigation.
+- Games / Movies and the period selector use the mint selected treatment.
+- Only you / Public view uses a subdued neutral selected surface with a strong border.
+- These controls keep keyboard focus and `aria-current`.
 
 Cover slots on a placeholder card or a matching-title list follow the placeholder well. Cover slots on an artwork or branded poster keep the dark poster treatment and light title text.
 
@@ -85,7 +95,7 @@ Overview charts use the prototype series colors:
 | Quite a bit | `#9274da` |
 | A little bit | `#65738f` |
 
-A selected layout control on Overview may use the sea green fill with `#14251d` text. These colors mark a series or an importance level. They are not stance colors and they are not the site accent. The words Enjoyment, Execution, and the importance names stay visible beside the color. Period controls, Games and Movies, and Only you / Public view use the theme surface, border, and foreground tokens.
+A selected layout control on Overview may use the sea green fill with `#14251d` text. These colors mark a series or an importance level. They are not stance colors and they are not the site accent. The words Enjoyment, Execution, and the importance names stay visible beside the color.
 
 ## Motion
 

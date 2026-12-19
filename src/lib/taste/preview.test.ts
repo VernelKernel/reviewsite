@@ -26,6 +26,7 @@ function payload(overrides: Partial<HighlightPayload> = {}): HighlightPayload {
     genreCount: null,
     periodLabel: "All time",
     foot: "0 game reviews",
+    genre: "",
     ...overrides,
   };
 }
@@ -55,8 +56,8 @@ describe("highlight preview kinds", () => {
   it("keeps Enjoyment vs. Execution branded when reviews exist", () => {
     const axes = payload({
       template: "axes",
-      headline: "How enjoyment and execution landed.",
-      body: "Positive overall impressions.",
+      headline: "What I enjoyed.\nWhat impressed me.",
+      body: "A look at how I rated 12 games.",
       genreCount: 12,
       enjoymentPositive: 8,
       executionPositive: 7,
@@ -102,18 +103,48 @@ describe("highlight preview kinds", () => {
     expect(highlightPreviewCopy(exception, "artwork").primary).toBe("One title broke the pattern.");
   });
 
-  it("shows the year on Year in Review and keeps the review count", () => {
+  it("shows the review count on Year in Review and keeps supporting copy", () => {
     const year = payload({
       template: "year",
       headline: "Games reviewed",
       stat: "40",
-      body: "40 games reviewed.",
+      body: "Your complete review history.",
       foot: "40 game reviews",
     });
-    expect(highlightPreviewCopy(year, "branded", new Date("2026-12-19"))).toEqual({
-      stat: "2026",
-      primary: "40 games reviewed",
-      secondary: "",
+    expect(highlightPreviewCopy(year, "branded")).toEqual({
+      stat: "40",
+      primary: "Games reviewed",
+      secondary: "Your complete review history.",
+    });
+    const one = payload({
+      template: "year",
+      workType: "GAME",
+      headline: "Game reviewed",
+      stat: "1",
+      body: "Your gaming year in review.",
+      period: "year",
+      foot: "1 game review",
+    });
+    expect(highlightPreviewCopy(one, "branded")).toEqual({
+      stat: "1",
+      primary: "Game reviewed",
+      secondary: "Your gaming year in review.",
+    });
+  });
+
+  it("uses a natural Enjoyment vs. Execution supporting line", () => {
+    const axes = payload({
+      template: "axes",
+      headline: "What I enjoyed.\nWhat impressed me.",
+      body: "A look at how I rated 12 games.",
+      genreCount: 12,
+      enjoymentPositive: 8,
+      executionPositive: 7,
+    });
+    expect(highlightPreviewCopy(axes, "branded")).toEqual({
+      stat: null,
+      primary: "What I enjoyed.\nWhat impressed me.",
+      secondary: "A look at how I rated 12 games.",
     });
   });
 

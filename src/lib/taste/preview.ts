@@ -1,5 +1,5 @@
-import { currentYear } from "@/lib/aggregation/taste";
 import type { HighlightPayload, HighlightTemplate } from "./highlights";
+import { topHeadline, workNoun } from "./highlights";
 import type { TasteDimension } from "./types";
 
 export type PreviewKind = "placeholder" | "artwork" | "branded";
@@ -51,16 +51,13 @@ export function highlightPreviewSecondary(payload: HighlightPayload, kind: Previ
 export function highlightPreviewCopy(
   payload: HighlightPayload,
   kind: PreviewKind,
-  now = new Date(),
 ): { stat: string | null; primary: string; secondary: string } {
   if (payload.template === "year") {
-    const count = payload.stat ?? "0";
-    const noun = payload.workType === "MOVIE" ? "movie" : "game";
-    const nouns = payload.workType === "MOVIE" ? "movies" : "games";
+    const count = Number(payload.stat ?? "0");
     return {
-      stat: String(currentYear(now)),
-      primary: `${count} ${count === "1" ? noun : nouns} reviewed`,
-      secondary: "",
+      stat: payload.stat ?? "0",
+      primary: `${workNoun(payload.workType, count, true)} reviewed`,
+      secondary: highlightHasContent(payload) ? payload.body : highlightPreviewSecondary(payload, kind),
     };
   }
   if (payload.template === "gap" && payload.stat && payload.statSuffix) {
@@ -82,7 +79,7 @@ export function highlightPreviewCopy(
   if (payload.template === "top") {
     return {
       stat: null,
-      primary: payload.headline,
+      primary: payload.headline || topHeadline(payload.titles.length, payload.workType),
       secondary: kind === "placeholder" ? highlightPreviewSecondary(payload, kind) : "",
     };
   }
@@ -90,7 +87,7 @@ export function highlightPreviewCopy(
     return {
       stat: null,
       primary: payload.headline,
-      secondary: "",
+      secondary: highlightHasContent(payload) ? payload.body : highlightPreviewSecondary(payload, kind),
     };
   }
   return {

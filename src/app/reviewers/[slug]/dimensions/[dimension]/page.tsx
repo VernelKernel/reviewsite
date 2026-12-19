@@ -66,6 +66,7 @@ export default async function ReviewerDimensionPage({
     genreCount: null,
     periodLabel: period === "year" ? String(new Date().getFullYear()) : "All time",
     foot: genre || "All genres",
+    genre,
   };
 
   return (

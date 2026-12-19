@@ -29,13 +29,19 @@ export default async function ReviewerHighlightWorkshopPage({
   const search = await searchParams;
   const context = await loadTasteContext(slug, search);
   const user = await getCurrentUser();
+  const period = search.period === "year" ? "year" : "all";
+  const expanded = search.all === "1";
+  const galleryExtra = {
+    period: period === "year" ? "year" : undefined,
+    all: expanded ? "1" : undefined,
+  };
   if (!context.isOwner) {
     redirect(
       `${reviewerHighlightsHref(slug)}${tasteQuery({
         workType: context.workType,
         view: "public",
         isOwner: false,
-        extra: { card: template },
+        extra: { ...galleryExtra, card: template },
       })}`,
     );
   }
@@ -50,6 +56,7 @@ export default async function ReviewerHighlightWorkshopPage({
       workType={context.workType}
       view={context.view}
       isOwner={context.isOwner}
+      extra={galleryExtra}
     >
       <p>
         <a
@@ -57,13 +64,20 @@ export default async function ReviewerHighlightWorkshopPage({
             workType: context.workType,
             view: context.view,
             isOwner: context.isOwner,
+            extra: galleryExtra,
           })}`}
         >
           Back to cards
         </a>
       </p>
-      <h1>{highlightName(template, context.workType)}</h1>
-      <HighlightWorkshop template={template} workType={context.workType} view={context.view} reviews={context.reviews} />
+      <h1>{highlightName(template, context.workType, period)}</h1>
+      <HighlightWorkshop
+        template={template}
+        workType={context.workType}
+        view={context.view}
+        reviews={context.reviews}
+        initialPeriod={period}
+      />
     </TasteShell>
   );
 }

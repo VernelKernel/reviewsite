@@ -36,7 +36,7 @@ export default async function ReviewerOverviewPage({
     >
       <div className="taste-top">
         <div>
-          <h1>Overview</h1>
+          <h1 className="taste-page-title">Overview</h1>
           <p className="taste-muted">
             {corpus.length} {corpus.length === 1 ? "review" : "reviews"}
             {context.isOwner ? (context.view === "private" ? " · Only you" : " · Public view") : ""}

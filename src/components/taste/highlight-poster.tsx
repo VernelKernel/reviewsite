@@ -5,6 +5,7 @@ import type { HighlightPayload } from "@/lib/taste/highlights";
 import { currentYear } from "@/lib/aggregation/taste";
 import { dimensionPosterKind, highlightArtworkSrc, highlightPreviewKind, type PreviewKind } from "@/lib/taste/preview";
 import { CoverSlot } from "./cover-slot";
+import { TasteBrandDiamond } from "./taste-brand-diamond";
 import { TasteCover } from "./taste-cover";
 import { TasteDiamondMark } from "./taste-diamond-mark";
 
@@ -19,6 +20,15 @@ function posterKind(payload: HighlightPayload): PreviewKind {
   return highlightPreviewKind(payload);
 }
 
+function yearHeadline(payload: HighlightPayload): boolean {
+  return (
+    payload.headline === "Game reviewed" ||
+    payload.headline === "Games reviewed" ||
+    payload.headline === "Movie reviewed" ||
+    payload.headline === "Movies reviewed"
+  );
+}
+
 export function HighlightPoster({ payload }: { payload: HighlightPayload }) {
   const ranking = payload.template === "top";
   const mosaic = ["profile", "matters", "time"].includes(payload.template);
@@ -29,6 +39,8 @@ export function HighlightPoster({ payload }: { payload: HighlightPayload }) {
   const intended = posterKind(payload);
   const kind: PreviewKind = intended === "artwork" && (!art || artFailed) ? "placeholder" : intended;
   const slotTone = kind === "placeholder" ? "page" : "poster";
+  const brandedYear = payload.template === "year" && kind === "branded";
+  const brandedAxes = payload.template === "axes" && kind === "branded";
 
   return (
     <article
@@ -36,6 +48,11 @@ export function HighlightPoster({ payload }: { payload: HighlightPayload }) {
       style={ranking ? { ["--ranking-columns" as string]: String(rankingColumns(payload.titles.length || 3)) } : undefined}
     >
       {kind === "placeholder" ? <TasteDiamondMark className="poster-watermark" /> : null}
+      {brandedAxes ? <TasteBrandDiamond className="poster-axes-diamond" /> : null}
+      {brandedYear ? <TasteDiamondMark className="poster-year-diamond" /> : null}
+      {brandedYear && payload.period === "year" ? (
+        <span className="poster-year-mark">{currentYear()}</span>
+      ) : null}
       {kind === "artwork" && art && !ranking && !mosaic ? (
         <TasteCover className="poster-hero-cover" src={art} onUnavailable={() => setArtFailed(true)} />
       ) : null}
@@ -58,23 +75,25 @@ export function HighlightPoster({ payload }: { payload: HighlightPayload }) {
         <small>{payload.template}</small>
       </div>
       <div className="poster-copy">
-        {payload.template === "year" ? (
-          <strong className="poster-stat">{currentYear()}</strong>
+        {payload.template === "year" && payload.stat ? (
+          <strong className="poster-stat">{payload.stat}</strong>
         ) : payload.stat ? (
           <strong className="poster-stat">
             {payload.stat} {payload.statSuffix ? <span>{payload.statSuffix}</span> : null}
           </strong>
         ) : null}
-        {payload.template === "year" &&
-        (payload.headline === "Games reviewed" || payload.headline === "Movies reviewed") ? (
-          <p>{payload.body.replace(/\.$/, "")}</p>
+        {payload.template === "year" && yearHeadline(payload) ? (
+          <p className="poster-year-label">{payload.headline}</p>
         ) : (
-          <h2>{payload.headline}</h2>
+          <h2>
+            {payload.headline.split("\n").map((line) => (
+              <span key={line} className="poster-headline-line">
+                {line}
+              </span>
+            ))}
+          </h2>
         )}
-        {payload.template === "year" &&
-        (payload.headline === "Games reviewed" || payload.headline === "Movies reviewed") ? null : (
-          <p>{payload.body}</p>
-        )}
+        {payload.template === "year" && !payload.body ? null : <p>{payload.body}</p>}
         {kind === "placeholder" && payload.titles.length > 0 ? (
           <p className="poster-empty">
             {payload.titles.length} {payload.titles.length === 1 ? "title" : "titles"} · Artwork unavailable
@@ -122,7 +141,7 @@ export function HighlightPoster({ payload }: { payload: HighlightPayload }) {
               </ul>
             </figure>
           )
-        ) : payload.includeFinding && payload.finding && payload.template !== "year" ? (
+        ) : payload.includeFinding && payload.finding && payload.template !== "year" && payload.finding !== payload.body ? (
           <p>{payload.finding}</p>
         ) : null}
       </div>

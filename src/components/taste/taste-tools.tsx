@@ -21,7 +21,7 @@ export function TasteTools({
 
   return (
     <div className="reviewer-taste-tools">
-      <div className="taste-switch" role="group" aria-label="Works">
+      <div className="taste-switch taste-switch-media" role="group" aria-label="Works">
         <a href={games} aria-current={workType === "GAME" ? "page" : undefined}>
           Games
         </a>
@@ -30,7 +30,7 @@ export function TasteTools({
         </a>
       </div>
       {isOwner ? (
-        <div className="taste-switch" role="group" aria-label="Who can see this reading">
+        <div className="taste-switch taste-switch-visibility" role="group" aria-label="Who can see this reading">
           <a href={onlyYou} aria-current={view === "private" ? "page" : undefined}>
             Only you
           </a>
