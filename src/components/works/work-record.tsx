@@ -8,6 +8,7 @@ import { criticCoverage, type ReviewLandscape } from "@/lib/aggregation/landscap
 import { audienceHref, criticsHref, detailsHref, workHref } from "@/lib/domain/labels";
 import { filterEvaluations } from "@/lib/works/filter-evaluations";
 import { getWork } from "@/lib/works/queries";
+import { TvdbCredit } from "@/components/works/tvdb-credit";
 import { ArtImage } from "@/components/works/work-art";
 import { formatDate, landscapesFor, releaseYear, requireStances, roleName, workArt } from "@/lib/works/present";
 
@@ -186,6 +187,7 @@ function Details({ work }: { work: NonNullable<Awaited<ReturnType<typeof getWork
       ) : (
         <p className="meta">No description is stored for this work yet.</p>
       )}
+      {work.tvdbId ? <TvdbCredit /> : null}
       <dl className="fact-list record-facts">
         {work.platforms.length > 0 ? (
           <div>

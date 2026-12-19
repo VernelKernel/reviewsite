@@ -4,6 +4,7 @@ import { AudiencePlacementView } from "@/components/comparison/audience-placemen
 import { CriticAlignmentPanel } from "@/components/comparison/critic-alignment-panel";
 import { FollowedOnWork } from "@/components/comparison/followed-on-work";
 import { FilterForm, type FilterGroup } from "@/components/works/filter-form";
+import { TvdbCredit } from "@/components/works/tvdb-credit";
 import { HeroArt } from "@/components/works/work-art";
 import { WorkNav } from "@/components/works/work-nav";
 import { WorkReading, type AudienceExperience } from "@/components/works/work-reading";
@@ -161,6 +162,7 @@ export async function WorkPage({
               <p className="kicker">{workTypeLabel[work.workType]}</p>
               <h1>{work.title}</h1>
               {work.synopsis ? <p className="synopsis">{work.synopsis}</p> : null}
+              {work.tvdbId ? <TvdbCredit /> : null}
               <a className="btn btn-primary" href={evaluateHref(work.workType, work.slug)}>
                 Create Review
               </a>
