@@ -1304,32 +1304,6 @@ blockquote {
   clip-path: polygon(50% 8%, 92% 50%, 50% 92%, 8% 50%);
 }
 
-.profile-marks {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  margin-bottom: var(--space-3);
-}
-
-.profile-marks .shape-mark {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.profile-mark {
-  position: relative;
-  display: block;
-  line-height: 0;
-  border-radius: var(--radius-sm);
-}
-
-.profile-mark-rule {
-  width: 1px;
-  height: 1.15rem;
-  margin-inline: var(--space-1);
-  background: var(--color-border);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .tip:hover::after,
   .tip:focus-visible::after {
@@ -3822,7 +3796,41 @@ html[data-compare="open"] .scroll-top {
 }
 
 .reviewer-evaluations .review-card {
-  width: 35%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  width: min(100%, 48rem);
+}
+
+.reviewer-evaluation-copy {
+  min-width: 0;
+}
+
+.profile-review-diamonds {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.profile-review-pair {
+  position: relative;
+  width: 5rem;
+}
+
+.profile-review-pair .diamond-pair-art {
+  width: 100%;
+}
+
+.profile-review-pair .nest-target-face {
+  cursor: pointer;
+}
+
+.profile-review-pair .nest-target-hole {
+  cursor: default;
+}
+
+.profile-review-pair .tip::after {
+  z-index: 5;
 }
 
 @media (max-width: 720px) {

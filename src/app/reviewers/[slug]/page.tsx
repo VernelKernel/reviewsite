@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FollowReviewerButton } from "@/components/comparison/follow-reviewer-button";
+import { ProfileReviewDiamonds } from "@/components/reviews/profile-review-diamonds";
 import { ReviewerProfileNav } from "@/components/taste/profile-nav";
-import { LandscapeMarks } from "@/components/works/landscape-marks";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
 import { reviewHref, reviewerCompareHref, workHref } from "@/lib/domain/labels";
+import type { RadarAxis, StanceName } from "@/lib/evaluations/radar";
 import { getReviewer } from "@/lib/works/queries";
-import { landscapesFor } from "@/lib/works/present";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -82,32 +82,44 @@ export default async function ReviewerPage({ params }: { params: Promise<{ slug:
       <p className="sample-note" style={{ marginTop: "1rem" }}>
         {reviewer.evaluations.length} published {reviewer.evaluations.length === 1 ? "evaluation" : "evaluations"}.
       </p>
-      <div className="profile-list" style={{ marginTop: "2rem" }}>
+      <div className="profile-list reviewer-evaluations" style={{ marginTop: "2rem" }}>
         {reviewer.evaluations.map((evaluation) => {
-          const landscapes = landscapesFor(evaluation.work);
+          const judged = evaluation.judgments
+            .slice()
+            .sort((left, right) => left.dimension.sortOrder - right.dimension.sortOrder || left.dimension.name.localeCompare(right.dimension.name));
+          const executionAxes: RadarAxis[] = judged
+            .filter((judgment) => judgment.dimension.family !== "ENJOYMENT")
+            .map((judgment) => ({ name: judgment.dimension.name, stance: judgment.stance as StanceName, mattered: judgment.mattered }));
+          const enjoymentAxes: RadarAxis[] = judged
+            .filter((judgment) => judgment.dimension.family === "ENJOYMENT")
+            .map((judgment) => ({ name: judgment.dimension.name, stance: judgment.stance as StanceName, mattered: judgment.mattered }));
           return (
             <article className="review-card" key={evaluation.id}>
-              <LandscapeMarks
-                critics={{ enjoyment: landscapes.critics.enjoyment, execution: landscapes.critics.execution }}
-                audience={{ enjoyment: landscapes.audience.enjoyment, execution: landscapes.audience.execution }}
+              <ProfileReviewDiamonds
+                execution={evaluation.execution as StanceName | null}
+                enjoyment={evaluation.enjoyment as StanceName | null}
+                executionAxes={executionAxes}
+                enjoymentAxes={enjoymentAxes}
               />
-              <header>
-                <a className="reviewer-link" href={workHref(evaluation.work.workType, evaluation.work.slug)}>
-                  {evaluation.work.title}
-                </a>
-                <a className="quiet-link" href={reviewHref(evaluation.work.workType, evaluation.work.slug, reviewer.slug)}>
-                  Review
-                </a>
-              </header>
-              {evaluation.review?.body ? <p className="excerpt-body">{reviewExcerpt(evaluation.review.body)}</p> : null}
-              {steamProfile ? (
-                <p className="provenance">
-                  Reviews imported from their Steam profile:{" "}
-                  <a href={steamProfile} rel="noreferrer noopener">
-                    {steamProfile}
+              <div className="reviewer-evaluation-copy">
+                <header>
+                  <a className="reviewer-link" href={workHref(evaluation.work.workType, evaluation.work.slug)}>
+                    {evaluation.work.title}
                   </a>
-                </p>
-              ) : null}
+                  <a className="quiet-link" href={reviewHref(evaluation.work.workType, evaluation.work.slug, reviewer.slug)}>
+                    Review
+                  </a>
+                </header>
+                {evaluation.review?.body ? <p className="excerpt-body">{reviewExcerpt(evaluation.review.body)}</p> : null}
+                {steamProfile ? (
+                  <p className="provenance">
+                    Reviews imported from their Steam profile:{" "}
+                    <a href={steamProfile} rel="noreferrer noopener">
+                      {steamProfile}
+                    </a>
+                  </p>
+                ) : null}
+              </div>
             </article>
           );
         })}

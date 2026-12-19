@@ -231,7 +231,7 @@ Cover art uses `.art-well`: the card shadow, plus a hairline inset of `--color-t
 
 ### Hover tips
 
-A short label that appears on hover and keyboard focus uses `.tip` with `data-tooltip`. The tip is micro type, primary text on the canvas color, the floating shadow, and sits `0.45rem` above the control. That offset and the `0.28rem 0.45rem` padding belong to the shared class. `.tip-start` aligns the tip to the leading edge. Profile marks, share hits, the two diamonds of a nest emblem, and a glance shape target use this class. Do not add another tooltip treatment.
+A short label that appears on hover and keyboard focus uses `.tip` with `data-tooltip`. The tip is micro type, primary text on the canvas color, the floating shadow, and sits `0.45rem` above the control. That offset and the `0.28rem 0.45rem` padding belong to the shared class. `.tip-start` aligns the tip to the leading edge. Profile review diamonds, share hits, the two diamonds of a nest emblem, and a glance shape target use this class. Do not add another tooltip treatment.
 
 ### Nest emblem
 
@@ -244,6 +244,8 @@ On screen, the nest, every glance shape, and the evaluation diamond card take th
 ### Evaluation diamond card
 
 The published evaluation's intro card holds the diamonds beside the cover. The builder and intake previews reuse that same card above the charts, without its own panel, and it updates as the form changes. An unselected headline or an unjudged family stays the empty gray. They use the nest's mapping, gutter, and facet finish. `docs/evaluation-diamond-reading.md` is the rule, and `AGENTS.md` points at it. The inner diamond is Enjoyment. The outer diamond is Execution. Do not swap them. The colors under that finish come from the review through the color field. Overall Impression is one headline stance at full share, in the field's bright green, lighter red, or gold. Overall Break Down is the dimension blend. The legend text is 0.625rem (10px) on `.diamond-reading-legend`, centered under the pairs. Its legend marks use `--color-text-primary` and the mattered-ring sizes.
+
+A reviewer profile review card shows that same two pairs, stacked on the left of the review: Overall Impression above Overall Break Down. The diamond column is centered on the review text, so the title sits on the top pair and the excerpt sits with the lower pair. The pairs keep the nest mapping, gutter, and facet finish. They do not repeat the card headings or the legend. Hover and keyboard focus on a diamond use `.tip`: the inner diamond reads **Overall Enjoyment**, and the outer diamond reads **Overall Execution**. The gutter is not a tip target. These diamonds are not links and they do not lift.
 
 ### Glance shape target
 

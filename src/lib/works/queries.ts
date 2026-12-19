@@ -147,9 +147,10 @@ export async function getReviewer(slug: string) {
         where: { status: "PUBLISHED" },
         orderBy: { reviewedOn: "desc" },
         include: {
-          work: { include: cardInclude },
+          work: { select: { title: true, slug: true, workType: true } },
           review: true,
           platform: true,
+          judgments: { include: { dimension: true } },
         },
       },
     },

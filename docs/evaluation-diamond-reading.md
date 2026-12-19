@@ -138,6 +138,7 @@ A diamond is a square standing on a vertex, the same point-up diamond `radarPoin
 - The nest emblem and the glance shapes keep their own geometry and their own mapping.
 - The work overview page keeps its population charts and its gap panel. Those do not become this card.
 - The builder and intake previews show this same card above the charts. It updates as the form changes. A headline or a family with no judgments stays the empty gray. The card does not draw its own panel there. The charts under it stay this graph.
+- A reviewer profile review card reuses the two pairs, stacked, without the headings or the legend. Hover names the inner diamond Overall Enjoyment and the outer diamond Overall Execution.
 - Community radar shapes do not read Mattered.
 
 ## Share images
