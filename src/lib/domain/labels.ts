@@ -94,6 +94,30 @@ export function reviewerCompareHref(slug: string): string {
   return `/reviewers/${slug}/compare`;
 }
 
+export function reviewerOverviewHref(slug: string): string {
+  return `/reviewers/${slug}/overview`;
+}
+
+export function reviewerDimensionsHref(slug: string): string {
+  return `/reviewers/${slug}/dimensions`;
+}
+
+export function reviewerDimensionHref(slug: string, dimension: string): string {
+  return `/reviewers/${slug}/dimensions/${dimension}`;
+}
+
+export function reviewerHighlightsHref(slug: string): string {
+  return `/reviewers/${slug}/highlights`;
+}
+
+export function reviewerHighlightHref(slug: string, template: string): string {
+  return `/reviewers/${slug}/highlights/${template}`;
+}
+
+export function reviewerSavedHighlightHref(slug: string, id: string): string {
+  return `/reviewers/${slug}/highlights/saved/${id}`;
+}
+
 export function stanceClass(stance: string): string {
   if (stance === "POSITIVE") return "stance stance-positive";
   if (stance === "NEGATIVE") return "stance stance-negative";

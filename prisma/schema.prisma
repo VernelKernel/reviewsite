@@ -270,6 +270,21 @@ model ReviewerProfile {
   user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
   evaluations Evaluation[]
   followedBy  FollowedReviewer[]
+  highlightCards HighlightCard[]
+}
+
+/// A Highlight the reviewer chose to share. The public link is this saved version, not the workshop.
+model HighlightCard {
+  id         String   @id @default(cuid())
+  reviewerId String
+  template   String
+  workType   WorkType
+  payload    Json
+  createdAt  DateTime @default(now())
+
+  reviewer ReviewerProfile @relation(fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@index([reviewerId, createdAt])
 }
 
 model Work {

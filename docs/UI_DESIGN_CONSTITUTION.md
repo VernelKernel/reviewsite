@@ -10,7 +10,7 @@ Three layers have different jobs. Do not collapse them.
 | Shared components and classes | `src/design-system/components.css` and the components under `src/components/` | How a recurring element looks and behaves: a button, a synopsis, a review comment, a fact row, a card. |
 | This constitution | `docs/UI_DESIGN_CONSTITUTION.md` | When and why a token or class is used. Equivalent content must use the same role. |
 
-Feature components must not hard-code colors, type sizes, radii, shadows, or spacing. They use a shared class, and that class uses tokens. A page must not override the size, color, or weight of a shared role.
+Feature components must not hard-code colors, type sizes, radii, shadows, or spacing. They use a shared class, and that class uses tokens. A page must not override the size, color, or weight of a shared role. Reviewer Overview, Dimensions, and Highlights are the exception in `docs/REVIEWER_TASTE_UI.md`, and only inside `.reviewer-taste`.
 
 The Cursor rule in `.cursor/rules/design-system.mdc` points here. Read this file before adding or restyling a page.
 
@@ -330,6 +330,7 @@ These are allowed to differ. They are not unfinished cleanup.
 | The header menu uses the chart-stage navy, not accent. | Accent inverts in dark mode. The menu stays a deep navy disc with a light icon in every mood. The pill and the circle are fully rounded. That radius is the control's shape, not a theme radius. |
 | Settings page titles are 1.75rem. Settings section headings are 1.1875rem. The identity name is 1.125rem. Avatar initials are 1rem. | Settings is a control surface, not an editorial page. These sizes belong to the shared settings classes. Do not resize them on one page, and do not apply them to the dashboard list labels. |
 | A settings biography or deletion note uses a 6.5rem minimum height. | The shared review textarea stays 11rem. These fields are short account text, not the review composer. |
+| Reviewer Overview, Dimensions, and Highlights use the type, grids, Overview series colors, and motion in `docs/REVIEWER_TASTE_UI.md`. | Those values belong to `.reviewer-taste`. They do not change page titles, buttons, or charts on any other route. |
 
 ### Known leftovers
 

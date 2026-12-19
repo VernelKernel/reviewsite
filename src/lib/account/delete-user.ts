@@ -20,6 +20,7 @@ export async function deleteUserAccount(input: {
     const evaluationCount = await tx.evaluation.count({ where: { reviewer: { userId: input.userId } } });
     if (evaluationCount === 0) {
       await tx.report.deleteMany({ where: { reporterId: input.userId } });
+      await tx.highlightCard.deleteMany({ where: { reviewer: { userId: input.userId } } });
       await tx.reviewerProfile.deleteMany({ where: { userId: input.userId } });
       await tx.user.delete({ where: { id: input.userId } });
       return;

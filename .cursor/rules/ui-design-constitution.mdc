@@ -12,6 +12,7 @@ Before creating or restyling a page, component, or style:
 1. Read `docs/UI_DESIGN_CONSTITUTION.md`.
 2. Use the existing role. Do not invent a page-specific size, color, or weight.
 3. If the visual language itself must change, update the shared class or the theme token, and update the constitution in the same change.
+4. Overview, Dimensions, and Highlights follow `docs/REVIEWER_TASTE_UI.md` inside `.reviewer-taste`. Do not copy those sizes or colors onto another page.
 
 Roles already settled:
 

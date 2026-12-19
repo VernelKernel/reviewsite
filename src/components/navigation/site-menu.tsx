@@ -109,9 +109,18 @@ export function SiteMenu({ account }: { account: SiteMenuAccount | null }) {
                         Dashboard
                       </a>
                       {account.reviewerSlug ? (
-                        <a className="nav-drawer-link" href={`/reviewers/${account.reviewerSlug}`}>
-                          Public profile
-                        </a>
+                        <>
+                          <a className="nav-drawer-link" href={`/reviewers/${account.reviewerSlug}`}>
+                            Public profile
+                          </a>
+                          <a
+                            className="nav-drawer-link"
+                            href={`/reviewers/${account.reviewerSlug}/overview`}
+                            aria-current={pathname.startsWith(`/reviewers/${account.reviewerSlug}/overview`) ? "page" : undefined}
+                          >
+                            Overview
+                          </a>
+                        </>
                       ) : null}
                       <a className="nav-drawer-link" href="/settings" aria-current={pathname.startsWith("/settings") ? "page" : undefined}>
                         Settings

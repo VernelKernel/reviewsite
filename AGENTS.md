@@ -4,6 +4,8 @@
 
 Follow `docs/AGENT_MANDATES.md` before adding or restyling a page, component, or message. That file is the mandate for content size, for buttons, for success and failure banners, and for the Draft and Published pills.
 
+Overview, Dimensions, and Highlights on a reviewer profile follow `docs/REVIEWER_TASTE_UI.md`. That mandate applies only inside `.reviewer-taste`. It does not restyle the rest of the site.
+
 ## Settings and account management
 
 The rules live in section 14 of `docs/UI_DESIGN_CONSTITUTION.md`. Follow them for settings, profile editing, appearance preferences, account deletion, and the confirmation dialog.

@@ -1,0 +1,13 @@
+---
+description: Feature-only UI for reviewer Overview, Dimensions, and Highlights.
+globs: src/app/reviewers/**,src/components/taste/**,src/design-system/reviewer-taste.css,docs/REVIEWER_TASTE_UI.md
+alwaysApply: false
+---
+
+# Reviewer taste UI
+
+Read `docs/REVIEWER_TASTE_UI.md` before adding or restyling Overview, Dimensions, or Highlights.
+
+These pages wrap their content in `.reviewer-taste`. Inside that root, use the prototype type sizes, gallery, tiles, posters, Overview series colors, and the two motions named in the mandate.
+
+Do not apply those sizes, colors, or the prototype shell to any other route. Site buttons, the header, and evaluation share cards stay on their existing classes.

@@ -40,7 +40,7 @@ These are themes, not separate applications.
 18. Do not branch JSX on `theme === ...` unless the visual structure genuinely cannot be expressed with tokens. Prefer token changes.
 19. Do not make theme switching a prominent public navigation item. Color mode may be quiet. Mood switching stays in the appearance control.
 20. The default mood is `core`, overridable with `NEXT_PUBLIC_DEFAULT_MOOD`.
-21. `docs/UI_DESIGN_CONSTITUTION.md` is the authority for which token and which shared class a piece of content uses. Read it before adding or restyling a page.
+21. `docs/UI_DESIGN_CONSTITUTION.md` is the authority for which token and which shared class a piece of content uses. Read it before adding or restyling a page. Overview, Dimensions, and Highlights follow `docs/REVIEWER_TASTE_UI.md` inside `.reviewer-taste`.
 22. Equivalent content uses the shared class for that role. Do not override its font size, color, or weight on one page.
 23. A work synopsis is `.synopsis`. A page introduction is `.lede`. A one-line review impression is `.impression-line`. A review comment uses `.prose` at `--text-meta`. Buttons use `.btn` and a variant (`btn-primary`, `btn-secondary`, `btn-ghost`, `btn-danger`, `btn-danger-outline`). A Draft or Published state is `.state-pill` with `.state-pill-draft` or `.state-pill-published`.
 24. Settings and account deletion follow section 14 of `docs/UI_DESIGN_CONSTITUTION.md`. Use `.settings-page`, `.settings-section`, `.settings-row`, `.account-identity`, `.switch`, and `.danger-zone`. Do not invent settings the product does not have. Do not use a danger button for sign out.

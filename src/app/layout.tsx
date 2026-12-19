@@ -10,6 +10,7 @@ import { ScrollToTop } from "@/components/navigation/scroll-to-top";
 import { SiteFooter, SiteHeader } from "@/components/navigation/site-header";
 import { getCurrentUser } from "@/lib/auth/session";
 import "@/design-system/components.css";
+import "@/design-system/reviewer-taste.css";
 
 const sourceSans = Source_Sans_3({ subsets: ["latin"], variable: "--font-source-sans" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });

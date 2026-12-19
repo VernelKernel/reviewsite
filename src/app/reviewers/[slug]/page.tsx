@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FollowReviewerButton } from "@/components/comparison/follow-reviewer-button";
+import { ReviewerProfileNav } from "@/components/taste/profile-nav";
 import { LandscapeMarks } from "@/components/works/landscape-marks";
 import { getCurrentUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db/client";
@@ -55,6 +56,9 @@ export default async function ReviewerPage({ params }: { params: Promise<{ slug:
     <main className="page shell">
       <p className="kicker">Reviewer</p>
       <h1>{reviewer.displayName}</h1>
+      <div className="reviewer-taste">
+        <ReviewerProfileNav slug={reviewer.slug} current="reviews" />
+      </div>
       {viewer && !isSelf ? (
         <div className="hero-actions">
           <FollowReviewerButton reviewerId={reviewer.id} following={following} />
